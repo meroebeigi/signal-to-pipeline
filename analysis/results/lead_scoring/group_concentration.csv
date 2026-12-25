@@ -1,0 +1,4 @@
+partition,largest_profile_records,partition_share,largest_profile_conversion_rate,lead_origin,lead_source
+train,119,0.021762984637893196,0.9831932773109243,Lead Add Form,Welingak Website
+validation,405,0.22240527182866557,0.9209876543209876,Lead Add Form,Reference
+test,1602,0.8211173757047668,0.2421972534332085,API,Olark Chat

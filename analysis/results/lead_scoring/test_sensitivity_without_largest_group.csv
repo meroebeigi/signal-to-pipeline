@@ -1,0 +1,4 @@
+model,records,prevalence,average_precision,roc_auc
+Rule-based,349,0.928367,0.961153,0.726975
+Logistic regression,349,0.928367,0.979214,0.787407
+PyTorch MLP,349,0.928367,0.976982,0.780370

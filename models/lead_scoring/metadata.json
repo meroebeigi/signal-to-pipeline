@@ -1,0 +1,63 @@
+{
+  "model_version": "1.0",
+  "dataset": "X Education lead conversion (enrollment proxy)",
+  "features": [
+    "lead_origin",
+    "lead_source",
+    "total_visits",
+    "total_time_spent_on_website",
+    "page_views_per_visit"
+  ],
+  "target": "converted",
+  "seed": 42,
+  "input_width": 25,
+  "hidden_widths": [
+    64,
+    32
+  ],
+  "dropout": [
+    0.15,
+    0.1
+  ],
+  "best_epoch": 23,
+  "thresholds": {
+    "Rule-based": 0.2,
+    "Logistic regression": 0.023895669728517532,
+    "PyTorch MLP": 0.4236753284931183
+  },
+  "validation_selected_model": "PyTorch MLP",
+  "rule_definitions": {
+    "total_visits": {
+      "threshold": 3,
+      "points": 20
+    },
+    "total_time_spent_on_website": {
+      "threshold": 300,
+      "points": 35
+    },
+    "page_views_per_visit": {
+      "threshold": 2,
+      "points": 15
+    },
+    "lead_origin": {
+      "allowed": [
+        "Landing Page Submission",
+        "Lead Add Form"
+      ],
+      "points": 15
+    },
+    "lead_source": {
+      "allowed": [
+        "Google",
+        "Organic Search",
+        "Reference",
+        "Referral Sites"
+      ],
+      "points": 15
+    }
+  },
+  "sklearn_version": "1.10.0",
+  "torch_version": "2.16.0+cpu",
+  "test_records": 1951,
+  "test_prevalence": 0.3649410558687852
+}

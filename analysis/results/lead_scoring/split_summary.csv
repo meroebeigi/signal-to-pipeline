@@ -1,0 +1,4 @@
+partition,records,groups,converted,conversion_rate_pct
+train,5468,4884,2137,39.0819
+validation,1821,1333,712,39.0994
+test,1951,324,712,36.4941

@@ -16,7 +16,7 @@ A solo TechLabs Copenhagen project combining data science, deep learning, market
 - [Step 1: Data cleaning and exploratory data analysis](docs/phase-2-data-cleaning-and-eda.md)
 - [Analysis notebook](analysis/data_cleaning_and_eda.ipynb)
 - [Step 2: Customer segmentation using K-means](docs/phase-2-customer-segmentation.md) — [notebook](analysis/customer_segmentation.ipynb)
-- Step 3: Lead scoring baselines and deep learning (planned)
+- [Step 3: Predictive lead scoring and deep learning](docs/phase-2-predictive-lead-scoring.md) — [notebook](analysis/lead_scoring.ipynb)
 
 ### Phase 3 — Platform development
 Planned.
