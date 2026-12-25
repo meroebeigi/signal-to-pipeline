@@ -76,9 +76,16 @@
     },
     {
       "id": "kkbox",
-      "status": "pending_access_and_terms",
+      "status": "provenance_and_terms_verified_access_blocked_quality_pending",
       "source": "https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge",
-      "purpose": "Independent subscription renewal/churn benchmark",
+      "purpose": "Optional restricted academic subscription renewal/churn benchmark pending authorized acquisition and measured quality audit",
+      "publisher_license": "Subject to Competition Rules; research and education after acceptance; restricted redistribution",
+      "rules": "https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge/rules",
+      "audit_document": "../docs/phase-1-kkbox-data-audit.md",
+      "access_status": "sign_in_and_terms_acceptance_required_no_local_authorized_files",
+      "quality_audit_status": "pending_authorized_files",
+      "training_eligibility": "blocked_pending_authorized_access_and_file_quality_audit",
+      "public_release_eligibility": "not_approved_requires_separate_rights_review",
       "operational": false
     },
     {
