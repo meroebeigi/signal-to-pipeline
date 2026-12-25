@@ -1,0 +1,23 @@
+feature,category,customers,churned,churn_pct
+Complains,0,2909,295,10.1409
+Complains,1,241,200,82.9876
+Status,1,2368,125,5.2787
+Status,2,782,370,47.3146
+Tariff Plan,1,2905,489,16.833
+Tariff Plan,2,245,6,2.449
+Age Group,1,123,0,0.0
+Age Group,2,1037,184,17.7435
+Age Group,3,1425,230,16.1404
+Age Group,4,395,79,20.0
+Age Group,5,170,2,1.1765
+Charge  Amount,0,1768,421,23.8122
+Charge  Amount,1,617,43,6.9692
+Charge  Amount,2,395,23,5.8228
+Charge  Amount,3,199,7,3.5176
+Charge  Amount,4,76,1,1.3158
+Charge  Amount,5,30,0,0.0
+Charge  Amount,6,11,0,0.0
+Charge  Amount,7,14,0,0.0
+Charge  Amount,8,19,0,0.0
+Charge  Amount,9,14,0,0.0
+Charge  Amount,10,7,0,0.0

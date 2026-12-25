@@ -1,0 +1,4 @@
+contract,features,distinct_signatures,rows_in_repeated_signatures,repeated_rows_after_first,conflicting_outcome_signatures,rows_in_conflicting_signatures
+all_13_inputs_diagnostic,13,2836,476,314,14,64
+conservative_9_inputs,9,2785,533,365,18,116
+conservative_plus_status,10,2798,527,352,18,92

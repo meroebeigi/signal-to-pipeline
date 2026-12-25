@@ -49,12 +49,16 @@
     },
     {
       "id": "uci_iranian_churn",
-      "status": "verified_real_benchmark_audit_pending",
-      "files": ["raw/iranian-churn/Customer Churn.csv"],
+      "status": "audited_independent_research_benchmark",
+      "files": ["raw/iranian-churn/source.zip", "raw/iranian-churn/Customer Churn.csv"],
       "source": "https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset",
-      "publisher_license": "Review original terms and attribution before publication",
-      "purpose": "Telecommunications churn benchmark with first nine months of aggregate features and later outcome",
+      "publisher_license": "CC BY 4.0",
+      "purpose": "Independent telecommunications churn benchmark with first-nine-month features, month-12 endpoint and conservative feature contract",
       "sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+      "archive_sha256": "696c3a1812267980751f30d19193a1b430ac4ad76172bb089e664c96813ead66",
+      "audit_document": "../docs/phase-1-iranian-churn-data-audit.md",
+      "public_release_eligibility": "license_permits_attributed_reuse_subject_to_artifact_privacy_and_scope_review",
+      "training_eligibility": "eligible_independent_telecom_churn_benchmark_with_nine_month_cutoff_and_signature_disjoint_evaluation",
       "operational": false
     },
     {
