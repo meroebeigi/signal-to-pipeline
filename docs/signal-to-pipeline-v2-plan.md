@@ -85,7 +85,7 @@ The user-provided 28-item plan is the authoritative roadmap. Checkpoints below a
 ### Phase 1 — Scope and data architecture
 
 - [x] Revise project requirements and architecture plan.
-- [ ] Complete provenance, license and data-quality audit for the approved training sources.
+- [x] Complete provenance, license and data-quality audit for the six available historical benchmark sources. Each source retains its documented eligibility conditions. Authorized operational company data will require an independent audit.
 - [ ] Remove synthetic and unverified datasets from active pipeline selection; enforce allowlist/mode in executable ingestion and model loading.
 - [ ] Implement detailed multi-company database design and data contracts.
 

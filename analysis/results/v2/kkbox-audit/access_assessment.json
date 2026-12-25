@@ -29,20 +29,36 @@
     "user_logs_v2.csv.7z"
   ],
   "access_gate": "Kaggle sign-in or registration and competition rule acceptance required",
-  "browser_authenticated": false,
-  "local_kkbox_folder_present": false,
+  "browser_authenticated": true,
+  "local_kkbox_folder_present": true,
   "local_kaggle_cli_present": false,
   "local_kaggle_package_present": false,
   "local_kaggle_credential_or_token_present": false,
   "terms_accepted_during_audit": false,
-  "download_performed": false,
-  "archive_sha256": null,
-  "quality_audit_executed": false,
-  "quality_checks_status": "blocked_pending_authorized_official_files",
-  "class_prevalence": null,
-  "verified_row_counts": null,
+  "download_performed": true,
+  "archive_sha256": "b9c3ec4fa5a44b91e71267f44f0988a372853750e3248f17dd943e82b3ae6543",
+  "quality_audit_executed": true,
+  "quality_checks_status": "completed_for_all_nine_authorized_csv_files",
+  "class_prevalence": {
+    "train": 6.3923,
+    "train_v2": 8.9942
+  },
+  "verified_row_counts": {
+    "train": 992931,
+    "train_v2": 970960,
+    "sample_submission_zero": 970960,
+    "sample_submission_v2": 907471,
+    "members_v3": 6769473,
+    "transactions": 21547746,
+    "transactions_v2": 1431009,
+    "user_logs": 392106543,
+    "user_logs_v2": 18396362
+  },
   "model_training_performed": false,
-  "training_eligibility": "blocked_pending_authorized_access_and_file_quality_audit",
+  "training_eligibility": "conditional_restricted_academic_churn_benchmark_verified_cohort_and_feature_window",
   "operational_eligibility": false,
-  "public_release_eligibility": "not_approved_requires_separate_rights_review"
+  "public_release_eligibility": "not_approved_requires_separate_rights_review",
+  "initial_access_gate_observed": true,
+  "user_confirmed_rules_accepted": true,
+  "authorized_download_completed": true
 }

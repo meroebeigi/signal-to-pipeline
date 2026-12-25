@@ -1,0 +1,103 @@
+{
+  "source_archive_name": "kkbox-churn-prediction-challenge.zip",
+  "source_archive_bytes": 8953290156,
+  "source_archive_sha256": "b9c3ec4fa5a44b91e71267f44f0988a372853750e3248f17dd943e82b3ae6543",
+  "members": [
+    {
+      "archive_member": "WSDMChurnLabeller.scala",
+      "bytes": 7050,
+      "sha256": "cd93cb64e6a82c983e3e8b4be2534adf291213f5f5efc82409fb578fe1a03693",
+      "zip_crc_verified": true
+    },
+    {
+      "archive_member": "sample_submission_v2.csv.7z",
+      "bytes": 30666957,
+      "sha256": "329dfe694ccc76c785d85b413997954d3f2128512789ad461d2766b84b96339f",
+      "zip_crc_verified": true,
+      "csv": "sample_submission_v2.csv",
+      "csv_bytes": 42651151,
+      "csv_sha256": "99700c19be1aec0fb4afa731a65c22e4c5e5e87f6f863fdec4026cba89241374",
+      "nested_extraction_success": true
+    },
+    {
+      "archive_member": "train_v2.csv.7z",
+      "bytes": 32818991,
+      "sha256": "683158156862e2267af20fd279ca9c21a129d4b4c27da9445bdb1a1314387e69",
+      "zip_crc_verified": true,
+      "csv": "train_v2.csv",
+      "csv_bytes": 45635134,
+      "csv_sha256": "1f7590a3467174f5a147db3fb85dd1393074b6c13da0fd6e70af31bf37dee5cc",
+      "nested_extraction_success": true
+    },
+    {
+      "archive_member": "sample_submission_zero.csv.7z",
+      "bytes": 32828332,
+      "sha256": "8d709c30a1e7dc523751bc376ce45240c013726f4a053c333bcbd1fc81df8f49",
+      "zip_crc_verified": true,
+      "csv": "sample_submission_zero.csv",
+      "csv_bytes": 45635134,
+      "csv_sha256": "d51b809e91b156b9d24ef8f75e56667230f7e92d010ff32bc76990e1cb9def5a",
+      "nested_extraction_success": true
+    },
+    {
+      "archive_member": "train.csv.7z",
+      "bytes": 33563098,
+      "sha256": "e2e7cec3392158ada4e53460ee4da3c7f1c56e80288e38bb173afe945b19b913",
+      "zip_crc_verified": true,
+      "csv": "train.csv",
+      "csv_bytes": 46667771,
+      "csv_sha256": "14140a13139b9952686a85b70378c106da4cef43180a3cd50a2962ce64724767",
+      "nested_extraction_success": true
+    },
+    {
+      "archive_member": "transactions_v2.csv.7z",
+      "bytes": 48850410,
+      "sha256": "78d01c8e90b864793a9c442daef0f307e3295b00a62cede412d733f34b3f3358",
+      "zip_crc_verified": true,
+      "csv": "transactions_v2.csv",
+      "csv_bytes": 115394513,
+      "csv_sha256": "1d3015e32ed1661e9cfe813a9779b1b33e9d1d0829f1203633440045d4c6ea36",
+      "nested_extraction_success": true
+    },
+    {
+      "archive_member": "members_v3.csv.7z",
+      "bytes": 242308558,
+      "sha256": "a0e0b92b2ef9cc11d748c7499121670923ea19ec7702790c8d0a25174feb159f",
+      "zip_crc_verified": true,
+      "csv": "members_v3.csv",
+      "csv_bytes": 427921437,
+      "csv_sha256": "5bacf7d28ee97b7f017feca8650f84169cfcd97bad8995e81344c41e31989edd",
+      "nested_extraction_success": true
+    },
+    {
+      "archive_member": "user_logs_v2.csv.7z",
+      "bytes": 685951221,
+      "sha256": "5e7b1d2b6fce3ff0656d088237ce24eb2859fe5ead53d426e5d43ec57c21f472",
+      "zip_crc_verified": true,
+      "csv": "user_logs_v2.csv",
+      "csv_bytes": 1431465728,
+      "csv_sha256": "0188c4111de1c4fa4dc3fb6253542f14e142e4d05bbf2f3a4c1c345f0014bdce",
+      "nested_extraction_success": true
+    },
+    {
+      "archive_member": "transactions.csv.7z",
+      "bytes": 707508779,
+      "sha256": "ff273f50f8e690c7ec94b05ab2bc34cc54aba3652fb3df981c6dcdaeb76b42f6",
+      "zip_crc_verified": true,
+      "csv": "transactions.csv",
+      "csv_bytes": 1729298376,
+      "csv_sha256": "537c269140742fc74b28ba83941dff7b0ca00974dd48b80994948b8917adddef",
+      "nested_extraction_success": true
+    },
+    {
+      "archive_member": "user_logs.csv.7z",
+      "bytes": 7136060375,
+      "sha256": "2d21a83ddeeaf508ebce4508d0a86a541ce4cec45c054cde8e73ff1f3f58ff35",
+      "zip_crc_verified": true,
+      "csv": "user_logs.csv",
+      "csv_bytes": 30514081415,
+      "csv_sha256": "32d83038c86f7974b8f346bb7da1876a186248aa42c74a432517e70cf514d729",
+      "nested_extraction_success": true
+    }
+  ]
+}

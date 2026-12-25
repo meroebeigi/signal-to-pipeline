@@ -11,7 +11,7 @@ AI-powered B2B marketing automation and revenue intelligence platform. The revis
 - [Phase 1 Step 2: completed Bank Marketing audit](docs/phase-1-bank-marketing-data-audit.md)
 - [Phase 1 Step 2: completed Online Shoppers audit](docs/phase-1-online-shoppers-data-audit.md)
 - [Phase 1 Step 2: completed Iranian Churn audit](docs/phase-1-iranian-churn-data-audit.md)
-- [Phase 1 Step 2: KKBox provenance and access assessment (quality audit pending)](docs/phase-1-kkbox-data-audit.md)
+- [Phase 1 Step 2: completed KKBox restricted-source audit](docs/phase-1-kkbox-data-audit.md)
 - [Dataset eligibility registry](data/dataset-registry-v2.json)
 - [Legacy 1.x experiments and disposition](docs/legacy-experiments.md)
 
@@ -19,4 +19,4 @@ The active policy excludes fictional/synthetic records and unverified sources. H
 
 ## Current milestone
 
-Phase 1: revise scope/architecture (complete as a plan); Olist, Bank Marketing, Online Shoppers and Iranian Churn provenance/quality/eligibility audits complete; KKBox provenance and terms verified, file audit blocked pending authorized access; finish the remaining source audits, enforce source eligibility in pipelines and design the multi-company database/API contracts before retraining. The first operational vertical workflow is approved prospect discovery â†’ enrichment â†’ qualification â†’ AI outreach draft â†’ human approval â†’ authorized execution â†’ actual campaign analytics.
+Phase 1: revise scope/architecture (complete as a plan); Historical source provenance, quality and eligibility audits complete for Olist, Bank Marketing, Online Shoppers, Iranian Churn and KKBox; enforce source eligibility in pipelines and design the multi-company database/API contracts before retraining. The first operational vertical workflow is approved prospect discovery â†’ enrichment â†’ qualification â†’ AI outreach draft â†’ human approval â†’ authorized execution â†’ actual campaign analytics.

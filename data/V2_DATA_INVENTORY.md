@@ -11,12 +11,12 @@ The fictional/hybrid-synthetic datasets and unverified X Education source are ex
 | UCI Online Shoppers | Public real retail purchase benchmark | Audited; independent historical session purchase benchmark, CC BY 4.0; live prediction requires event-time data |
 | UCI Iranian Churn | Telecom dataset with first-nine-month features and month-12 outcome | Audited; independent telecom churn benchmark, CC BY 4.0; signature-disjoint evaluation |
 | UCI Bank Marketing | Real Portuguese bank telephone campaign records | Audited; independent historical response benchmark, CC BY 4.0; scope and privacy review for publication |
-| KKBox | KKBox-donated historical subscription churn competition data | Provenance and restricted competition terms verified; Kaggle sign-in and acceptance required; file quality audit pending |
+| KKBox | KKBox-donated historical subscription churn competition data | Audited after authorized download; restricted academic benchmark conditional on verified cohort and feature window |
 | Authorized company data and labelled messages | Real company CRM, GA4, campaign activity, customer messages and pilots | Access and documented authorization pending |
 
 Sources: [Olist Funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist), [Olist E-commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), [Online Shoppers](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset), [Iranian Churn](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset), [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), [KKBox](https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge).
 
-Publisher metadata retrieved directly from the Kaggle dataset view API lists CC BY-NC-SA 4.0 for each Olist dataset. The archives and original metadata are stored locally under data/raw. They are intended as noncommercial research benchmarks; verify rights for public-facing derived artifacts and any commercial use before release. Bank Marketing, Online Shoppers and Iranian Churn license and attribution are verified in their audits. KKBox competition terms are verified; authorized access and the dataset quality audit remain pending. No source raw records are committed.
+Publisher metadata retrieved directly from the Kaggle dataset view API lists CC BY-NC-SA 4.0 for each Olist dataset. The archives and original metadata are stored locally under data/raw. They are intended as noncommercial research benchmarks; verify rights for public-facing derived artifacts and any commercial use before release. Bank Marketing, Online Shoppers and Iranian Churn license and attribution are verified in their audits. KKBox competition terms, authorized acquisition, archive integrity and measured file quality are documented in its completed audit. No source raw records are committed.
 
 ## Newly downloaded records
 
@@ -62,9 +62,9 @@ See the [completed Online Shoppers audit](../docs/phase-1-online-shoppers-data-a
 
 See the [completed Iranian Churn audit](../docs/phase-1-iranian-churn-data-audit.md). The source contains 495 churned observations, zero parsed missing cells and 300 exact repeated rows. Use the publisher’s nine-month feature window and month-12 outcome; exclude Status, Age/Age Group and undocumented Customer Value from the conservative baseline, and keep identical feature signatures in the same partition. Customer identities and exact timestamps are unavailable.
 
-## KKBox provenance, access and terms assessment
+## Completed KKBox audit
 
-See the [KKBox assessment](../docs/phase-1-kkbox-data-audit.md). The publisher lists ten restricted files totaling 8.95 GB. The signed-out Kaggle page requires sign-in and acceptance of competition rules before access. The project has no authorized local files, so source checksums, actual data quality and model eligibility remain blocked. Academic and educational research may be considered after authorized access; commercial and public data reuse are not approved.
+See the [KKBox assessment](../docs/phase-1-kkbox-data-audit.md). The official authorized download was completed after competition rule acceptance. All ten archive members were verified and all nine CSV tables were audited, totaling 444,093,455 observations across distinct table grains. Keep raw records local. Academic research eligibility is conditional on verified cohort timing and quality handling. Commercial and public data reuse remain unapproved.
 
 ## Excluded and pending source decisions
 
@@ -76,4 +76,4 @@ See the [KKBox assessment](../docs/phase-1-kkbox-data-audit.md). The publisher l
 
 ## Next audit actions
 
-Completed audits: [Olist](../docs/phase-1-olist-data-audit.md), [Bank Marketing](../docs/phase-1-bank-marketing-data-audit.md) [Online Shoppers](../docs/phase-1-online-shoppers-data-audit.md) and [Iranian Churn](../docs/phase-1-iranian-churn-data-audit.md). Repeat per-file hashes, column distributions, null/key checks, source rights review, row-grain contracts, feature windows and outcome definitions for the remaining sources. Implement an ingestion/model eligibility guard so new pipelines cannot select synthetic or unverified inputs. Complete KKBox file-level quality audit after authorized access and collect authorized real B2B messages and company records; if unavailable, record that limitation, do not fabricate substitutes.
+Completed audits: [Olist](../docs/phase-1-olist-data-audit.md), [Bank Marketing](../docs/phase-1-bank-marketing-data-audit.md) [Online Shoppers](../docs/phase-1-online-shoppers-data-audit.md) [Iranian Churn](../docs/phase-1-iranian-churn-data-audit.md) and [KKBox](../docs/phase-1-kkbox-data-audit.md). Repeat per-file hashes, column distributions, null/key checks, source rights review, row-grain contracts, feature windows and outcome definitions for the remaining sources. Implement an ingestion/model eligibility guard so new pipelines cannot select synthetic or unverified inputs. The historical benchmark audit set is complete. Collect and independently audit authorized real B2B messages and company records; if unavailable, record that limitation, do not fabricate substitutes.
