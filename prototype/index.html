@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal to Pipeline | Interactive prototype</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i></div><div>Signal<span>to Pipeline</span></div></div>
+ <div class="workspace"><span class="workspace-icon">S</span><div><strong>Signal workspace</strong><small>Demo environment</small></div></div>
+ <nav id="navigation" aria-label="Main navigation"></nav>
+ <div class="sidebar-bottom"><div class="avatar">MA</div><div><strong>Marketing workspace</strong><small>Solo project prototype</small></div></div>
+</aside>
+<main>
+ <header class="topbar"><div id="breadcrumb">Workspace / Overview</div><div class="top-actions"><span class="demo"><i></i> Fictional data</span><button class="secondary" id="reset">Reset demo</button></div></header>
+ <div class="content" id="screen" tabindex="-1"></div>
+ <div class="toast" id="toast" role="status" hidden></div>
+</main>
+</div>
+</body>
+</html>

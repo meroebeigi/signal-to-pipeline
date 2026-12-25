@@ -10,7 +10,7 @@ A solo TechLabs Copenhagen project combining data science, deep learning, market
 - [Step 2: Dataset inventory and quality audit](data/README.md)
 - [Step 3: Customer journey and automation specification](docs/customer-journey-and-automation.md)
 - [Step 4: Database and system architecture](docs/system-architecture-and-database.md)
-- Step 5: UI/UX prototype (planned)
+- [Step 5: UI/UX prototype](docs/ui-ux-prototype.md) — [interactive source](prototype/index.html)
 
 ### Phase 2 — Data science and deep learning
 Planned.
