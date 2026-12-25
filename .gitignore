@@ -5,3 +5,6 @@ __pycache__/
 *.db
 data/processed/
 .deps/
+artifacts/
+*.part
+.pytest_cache/

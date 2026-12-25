@@ -1,7 +1,0 @@
-,precision,recall,f1-score,support
-demo_request,1.0,1.0,1.0,8.0
-pricing_question,1.0,1.0,1.0,8.0
-product_research,1.0,0.875,0.9333333333333333,8.0
-support,1.0,0.875,0.9333333333333333,8.0
-renewal_cancellation,1.0,1.0,1.0,8.0
-unknown,0.8,1.0,0.8888888888888888,8.0

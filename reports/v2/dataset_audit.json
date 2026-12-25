@@ -1,0 +1,173 @@
+[
+  {
+    "archive_bytes": 284562,
+    "id": "olist-funnel",
+    "local_status": "available",
+    "provenance": "Publisher describes anonymized sampled records of real seller acquisition.",
+    "sha256": "d476efe8d16ab267ce10535859ed3dd2d6e186bbb50c9d405a1e7bc05c200171",
+    "source": "https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist",
+    "status": "approved",
+    "tables": [
+      {
+        "columns": 4,
+        "duplicate_rows": 0,
+        "member": "olist_marketing_qualified_leads_dataset.csv",
+        "missing_by_column": {
+          "origin": 60
+        },
+        "rows": 8000
+      },
+      {
+        "columns": 14,
+        "duplicate_rows": 0,
+        "member": "olist_closed_deals_dataset.csv",
+        "missing_by_column": {
+          "average_stock": 776,
+          "business_segment": 1,
+          "business_type": 10,
+          "declared_product_catalog_size": 773,
+          "has_company": 779,
+          "has_gtin": 778,
+          "lead_behaviour_profile": 177,
+          "lead_type": 6
+        },
+        "rows": 842
+      }
+    ],
+    "workspace": "olist"
+  },
+  {
+    "archive_bytes": 44717580,
+    "id": "olist-ecommerce",
+    "local_status": "available",
+    "provenance": "Publisher describes anonymized real commercial orders. Do not use altered review text for NLP.",
+    "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+    "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "status": "approved",
+    "tables": [
+      {
+        "columns": 8,
+        "duplicate_rows": 0,
+        "member": "olist_orders_dataset.csv",
+        "missing_by_column": {
+          "order_approved_at": 160,
+          "order_delivered_carrier_date": 1783,
+          "order_delivered_customer_date": 2965
+        },
+        "rows": 99441
+      },
+      {
+        "columns": 7,
+        "duplicate_rows": 0,
+        "member": "olist_order_items_dataset.csv",
+        "missing_by_column": {},
+        "rows": 112650
+      },
+      {
+        "columns": 4,
+        "duplicate_rows": 0,
+        "member": "olist_sellers_dataset.csv",
+        "missing_by_column": {},
+        "rows": 3095
+      }
+    ],
+    "workspace": "olist"
+  },
+  {
+    "archive_bytes": 1072219,
+    "id": "online-shoppers",
+    "local_status": "available",
+    "provenance": "Observed retail browsing sessions; CC BY 4.0.",
+    "sha256": "2972e6184d3ad7beaaa831d9fc2b059dc3ee29df69d1ec593c466a5cd8485d14",
+    "source": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "status": "approved",
+    "tables": [
+      {
+        "columns": 18,
+        "duplicate_rows": 125,
+        "member": "online_shoppers_intention.csv",
+        "missing_by_column": {},
+        "rows": 12330
+      }
+    ],
+    "workspace": "online-retailer"
+  },
+  {
+    "archive_bytes": 41943,
+    "id": "iranian-churn",
+    "local_status": "available",
+    "provenance": "Observed Iranian telecom account records; first nine months of features; CC BY 4.0.",
+    "sha256": "696c3a1812267980751f30d19193a1b430ac4ad76172bb089e664c96813ead66",
+    "source": "https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset",
+    "status": "approved",
+    "tables": [
+      {
+        "columns": 14,
+        "duplicate_rows": 300,
+        "member": "Customer Churn.csv",
+        "missing_by_column": {},
+        "rows": 3150
+      }
+    ],
+    "workspace": "iranian-telecom"
+  },
+  {
+    "archive_bytes": 1023843,
+    "id": "bank-marketing",
+    "local_status": "available",
+    "provenance": "Observed Portuguese bank telephone campaigns; CC BY 4.0.",
+    "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+    "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "status": "approved",
+    "tables": [
+      {
+        "columns": 21,
+        "duplicate_rows": 12,
+        "member": "bank-additional.zip::bank-additional/bank-additional-full.csv",
+        "missing_by_column": {},
+        "rows": 41188
+      }
+    ],
+    "workspace": "portuguese-bank"
+  },
+  {
+    "id": "x-education",
+    "local_status": "not_ingested",
+    "provenance": "Primary-source real-world provenance not yet confirmed.",
+    "source": "https://www.kaggle.com/datasets/ashydv/leads-dataset",
+    "status": "blocked",
+    "workspace": "education"
+  },
+  {
+    "id": "kkbox",
+    "local_status": "not_ingested",
+    "provenance": "Real subscription challenge; accept competition terms and confirm permitted use.",
+    "source": "https://www.kaggle.com/c/kkbox-churn-prediction-challenge/data",
+    "status": "access_required",
+    "workspace": "kkbox"
+  },
+  {
+    "id": "ga4",
+    "local_status": "not_ingested",
+    "provenance": "Require authorized actual business event exports; obfuscated demo has placeholders and is excluded.",
+    "source": "https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset",
+    "status": "access_required",
+    "workspace": null
+  },
+  {
+    "id": "bitext",
+    "local_status": "not_ingested",
+    "provenance": "Publisher describes hybrid synthetic generation; excluded from v2.",
+    "source": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "status": "excluded",
+    "workspace": null
+  },
+  {
+    "id": "real-intent",
+    "local_status": "not_ingested",
+    "provenance": "Require real de-identified inbound/reply messages with human-reviewed intent labels, approved source and permission.",
+    "source": null,
+    "status": "access_required",
+    "workspace": null
+  }
+]
