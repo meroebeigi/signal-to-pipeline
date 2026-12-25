@@ -6,8 +6,8 @@ The fictional/hybrid-synthetic datasets and unverified X Education source are ex
 
 | Source | Primary provenance and scope | Status |
 |---|---|---|
-| Olist Marketing Funnel | Olist states that these are sampled, anonymized real seller acquisition records | Downloaded; primary provenance verified; full analysis/licensing review pending |
-| Olist E-commerce | Olist states that these are anonymized real marketplace orders | Downloaded; primary provenance verified; full analysis/licensing review pending |
+| Olist Marketing Funnel | Olist states that these are sampled, anonymized real seller acquisition records | Audited; restricted private noncommercial benchmark; public release rights pending |
+| Olist E-commerce | Olist states that these are anonymized real marketplace orders | Audited; restricted private noncommercial benchmark; public release rights pending |
 | UCI Online Shoppers | Public real retail purchase benchmark | Existing local file; independent 2.0 audit pending |
 | UCI Iranian Churn | Telecom dataset with first-nine-month features and month-12 outcome | Existing local file; independent 2.0 audit pending |
 | UCI Bank Marketing | Real Portuguese bank telephone campaign records | Downloaded; primary provenance verified; full audit pending |
@@ -38,7 +38,7 @@ Publisher metadata retrieved directly from the Kaggle dataset view API lists CC 
 
 Archive checksums are recorded in the source registry. Bank full and bank-additional-full are alternative editions, not independent customer populations to join.
 
-## Preliminary Olist relationship check
+## Completed Olist audit and relationship check
 
 - All 8,000 marketing-qualified lead IDs and all 842 recorded closed-deal MQL IDs are unique. Every closed-deal MQL exists in the source lead table.
 - 380 of the 842 closed-deal seller IDs appear in the published commerce seller table. Unmatched records must stay unmatched; commerce coverage is partial.
@@ -62,4 +62,4 @@ The full CSV contains 45,211 examples and 17 fields including target y. The addi
 
 ## Next audit actions
 
-Complete per-file hashes, column distributions, null/key checks, source rights review, row-grain contracts, approved feature windows and outcome definitions. Implement an ingestion/model eligibility guard so new pipelines cannot select synthetic or unverified inputs. Confirm KKBox access and terms and collect authorized real B2B messages and company records; if unavailable, record that limitation, do not fabricate substitutes.
+Olist checks are documented in the [completed audit](../docs/phase-1-olist-data-audit.md). Repeat per-file hashes, column distributions, null/key checks, source rights review, row-grain contracts, feature windows and outcome definitions for the remaining sources. Implement an ingestion/model eligibility guard so new pipelines cannot select synthetic or unverified inputs. Confirm KKBox access and terms and collect authorized real B2B messages and company records; if unavailable, record that limitation, do not fabricate substitutes.

@@ -1,0 +1,12 @@
+child,child_key,parent,parent_key,relationship,child_rows,null_child_keys,matched_child_rows,unmatched_non_null_child_rows,distinct_unmatched_non_null_child_keys,parent_repeated_keys_after_first
+deals,mql_id,mql,mql_id,documented funnel key,842,0,842,0,0,0
+deals,seller_id,sellers,seller_id,documented funnel-commerce link; partial,842,0,380,462,462,0
+items,order_id,orders,order_id,order-item parent,112650,0,112650,0,0,0
+items,seller_id,sellers,seller_id,seller parent,112650,0,112650,0,0,0
+items,product_id,products,product_id,product parent,112650,0,112650,0,0,0
+orders,customer_id,customers,customer_id,customer parent,99441,0,99441,0,0,0
+payments,order_id,orders,order_id,payment parent,103886,0,103886,0,0,0
+reviews,order_id,orders,order_id,review parent,99224,0,99224,0,0,0
+products,product_category_name,categories,product_category_name,translation lookup,32951,610,32328,13,2,0
+customers,customer_zip_code_prefix,geolocation,geolocation_zip_code_prefix,optional many-to-many lookup,99441,0,99163,278,157,981148
+sellers,seller_zip_code_prefix,geolocation,geolocation_zip_code_prefix,optional many-to-many lookup,3095,0,3088,7,7,981148

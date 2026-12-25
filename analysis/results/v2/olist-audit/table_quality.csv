@@ -1,0 +1,12 @@
+table,rows,columns,exact_duplicate_rows,missing_cells,candidate_key,null_key_rows,repeated_key_rows_after_first,distinct_candidate_keys
+deals,842,14,0,3300,mql_id,0,0,842
+mql,8000,4,0,60,mql_id,0,0,8000
+customers,99441,5,0,0,customer_id,0,0,99441
+geolocation,1000163,5,261831,0,geolocation_zip_code_prefix,0,981148,19015
+items,112650,7,0,0,order_id + order_item_id,0,0,112650
+payments,103886,5,0,0,order_id + payment_sequential,0,0,103886
+reviews,99224,7,0,145903,review_id,0,814,98410
+orders,99441,8,0,4908,order_id,0,0,99441
+products,32951,9,0,2448,product_id,0,0,32951
+sellers,3095,4,0,0,seller_id,0,0,3095
+categories,71,2,0,0,product_category_name,0,0,71

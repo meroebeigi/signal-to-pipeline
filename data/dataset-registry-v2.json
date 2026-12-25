@@ -7,23 +7,29 @@
   "sources": [
     {
       "id": "olist_funnel",
-      "status": "verified_real_benchmark_audit_pending",
+      "status": "audited_restricted_noncommercial_benchmark",
       "files": ["raw/olist-funnel/source.zip"],
       "source": "https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist",
       "publisher_license": "CC BY-NC-SA 4.0",
       "purpose": "Noncommercial research benchmark for seller acquisition and conversion; review public artifact rights separately",
       "sha256": "d476efe8d16ab267ce10535859ed3dd2d6e186bbb50c9d405a1e7bc05c200171",
+      "audit_document": "../docs/phase-1-olist-data-audit.md",
+      "public_release_eligibility": "pending_rights_review",
+      "training_eligibility": "conditional_recorded_win_target_and_coverage_review",
       "join_context": "olist",
       "operational": false
     },
     {
       "id": "olist_ecommerce",
-      "status": "verified_real_benchmark_audit_pending",
+      "status": "audited_restricted_noncommercial_benchmark",
       "files": ["raw/olist-ecommerce/source.zip"],
       "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
       "publisher_license": "CC BY-NC-SA 4.0",
       "purpose": "Noncommercial research benchmark for segmentation, transaction analysis and forecasting; review public artifact rights separately",
       "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+      "audit_document": "../docs/phase-1-olist-data-audit.md",
+      "public_release_eligibility": "pending_rights_review",
+      "training_eligibility": "conditional_noncommercial_segmentation_and_forecasting_subject_to_grain_and_temporal_contracts",
       "join_context": "olist",
       "operational": false
     },
