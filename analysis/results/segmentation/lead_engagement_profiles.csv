@@ -1,0 +1,3 @@
+segment,records,median_total_visits,median_total_time_spent_on_website,median_page_views_per_visit,share_pct,converted,conversion_rate_pct,zero_visits
+Lower recorded engagement,2201,0.0,0.0,0.0,23.82,916,41.62,2189
+Higher recorded engagement,7039,4.0,405.0,3.0,76.18,2645,37.58,0

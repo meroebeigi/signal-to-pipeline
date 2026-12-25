@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "minimum_cluster_share": 0.05,
+  "scikit_learn_version": "1.10.0",
+  "models": {
+    "account_size": {
+      "k": 3,
+      "records": 85,
+      "silhouette": 0.5409515369169277,
+      "mean_seed_ari": 1.0,
+      "minimum_cluster_share": 0.08235294117647059
+    },
+    "lead_engagement": {
+      "k": 2,
+      "records": 9240,
+      "silhouette": 0.7275216091388451,
+      "mean_seed_ari": 1.0,
+      "minimum_cluster_share": 0.2382034632034632
+    }
+  }
+}

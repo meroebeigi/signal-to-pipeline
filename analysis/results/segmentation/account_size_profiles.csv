@@ -1,0 +1,4 @@
+segment,records,median_employees,median_revenue,share_pct,dominant_sector
+Smaller accounts,7,142.0,52.5,8.24,finance
+Mid-sized accounts,39,1299.0,647.18,45.88,retail
+Larger accounts,39,6472.0,2819.5,45.88,retail
