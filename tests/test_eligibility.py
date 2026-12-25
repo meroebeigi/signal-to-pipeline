@@ -37,6 +37,17 @@ class EligibilityTests(unittest.TestCase):
             with self.subTest(source=source, contract=contract), self.assertRaises(EligibilityError):
                 self.guard.load_training_data(source, contract)
 
+    def test_olist_derived_research_is_separate_from_active_loading(self):
+        for source, contract in [('olist_ecommerce', 'seller_segmentation'),
+                                 ('olist_ecommerce', 'customer_segmentation'),
+                                 ('olist_funnel', 'observed_record_linkage_90d')]:
+            with self.subTest(contract=contract):
+                self.assertEqual(self.guard.authorize_derived_research(source, contract)['kind'], 'derived_research')
+                with self.assertRaises(EligibilityError):
+                    self.guard.load_training_data(source, contract)
+        with self.assertRaises(EligibilityError):
+            self.guard.authorize_derived_research('olist_funnel', 'seller_recorded_win_90d')
+
     def test_file_selection_is_exact_and_denies_legacy_paths(self):
         for file in ('../../processed/lead_model_candidates.csv', 'raw/online-shoppers/online_shoppers_intention.csv', 'sessions'):
             with self.subTest(file=file), self.assertRaises(EligibilityError):

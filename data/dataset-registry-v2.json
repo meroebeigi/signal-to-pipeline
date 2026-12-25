@@ -41,6 +41,24 @@
         "seller_recorded_win_90d": {
           "enabled": false,
           "reason": "Outcome capture and censoring remain unverified; 90-day recorded-win training is conditional."
+        },
+        "observed_record_linkage_90d": {
+          "enabled": true,
+          "kind": "derived_research",
+          "inputs": [
+            "mql",
+            "deals"
+          ],
+          "features": [
+            "origin",
+            "landing_page_id",
+            "contact_weekday",
+            "contact_month"
+          ],
+          "target": "observed_recorded_win_90d",
+          "grain": "mql_id",
+          "constraints": "Exploratory classification of released record linkage only. Missing recorded wins are unknown actual dispositions. True conversion contract remains disabled. No operational or public model use.",
+          "split_policy": "Train contacts before 2018-02-01; 90-day separation; test contacts from 2018-05-02 onward."
         }
       }
     },
@@ -120,12 +138,40 @@
       },
       "contracts": {
         "seller_segmentation": {
-          "enabled": false,
-          "reason": "Implement audited grain, cutoff and derived feature schema before model fitting."
+          "enabled": true,
+          "kind": "derived_research",
+          "inputs": [
+            "items",
+            "orders",
+            "sellers"
+          ],
+          "features": [
+            "recency_days",
+            "frequency_orders",
+            "merchandise_value"
+          ],
+          "target": null,
+          "grain": "seller_id",
+          "cutoff": "2018-09-01",
+          "constraints": "Observed purchases and deliveries before cutoff; one row per entity; noncommercial descriptive research only."
         },
         "customer_segmentation": {
-          "enabled": false,
-          "reason": "Implement audited grain, cutoff and derived feature schema before model fitting."
+          "enabled": true,
+          "kind": "derived_research",
+          "inputs": [
+            "items",
+            "orders",
+            "customers"
+          ],
+          "features": [
+            "recency_days",
+            "frequency_orders",
+            "merchandise_value"
+          ],
+          "target": null,
+          "grain": "customer_unique_id",
+          "cutoff": "2018-09-01",
+          "constraints": "Observed purchases and deliveries before cutoff; one row per entity; noncommercial descriptive research only."
         },
         "merchandise_forecasting": {
           "enabled": false,

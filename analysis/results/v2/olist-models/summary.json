@@ -1,0 +1,47 @@
+{
+  "scope": "private noncommercial research; no operational use",
+  "segmentation": {
+    "cutoff": "2018-09-01",
+    "observation_start": "2017-01-01",
+    "item_rows": 109811,
+    "distinct_orders": 96145,
+    "populations": {
+      "seller": {
+        "total_source_entities": 3095,
+        "included": 2944,
+        "excluded": 151,
+        "selected_k": 2,
+        "silhouette": 0.4079790748039955,
+        "seed_stability_ari": 1.0
+      },
+      "customer": {
+        "total_source_entities": 96096,
+        "included": 93040,
+        "excluded": 3056,
+        "selected_k": 2,
+        "silhouette": 0.7138413269911792,
+        "seed_stability_ari": 1.0
+      }
+    }
+  },
+  "observed_scoring": {
+    "valid_records": 7999,
+    "recorded_wins_90d": 690,
+    "excluded_invalid_elapsed": 1,
+    "training_records": 3143,
+    "training_recorded_wins": 142,
+    "gap_records": 3578,
+    "test_records": 1278,
+    "test_recorded_wins": 108,
+    "capacity": 256,
+    "target": "released record linkage; unknown actual disposition for unrecorded outcomes",
+    "test_start": "2018-05-02",
+    "train_end": "2018-01-31"
+  },
+  "local_artifact_sha256": {
+    "customer_kmeans.joblib": "6cdd38662b42c72ea128bacbabe2a8c46bb0e10188a8f72b69096ab688d68e5e",
+    "observed_mlp.pt": "a1baf7a7d4bf644b94d487b3ed367e1606f4852f660db4cf3ded6011752d7d4c",
+    "observed_scoring.joblib": "7c2e15c0910b57125f9e27b61440c19b245a10e0bb4b41c8218067a338749f08",
+    "seller_kmeans.joblib": "66cebe210d343af0ee677dd4db379a44c5dd0f235b661504bc0b27b5499e0cc8"
+  }
+}

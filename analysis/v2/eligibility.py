@@ -170,6 +170,8 @@ class EligibilityGuard:
             raise EligibilityError(f'Unregistered training contract {contract_id!r} for {source_id}')
         if contract.get('enabled') is not True:
             raise EligibilityError(f'Training contract {contract_id} denied: {contract.get("reason", "not approved")}')
+        if contract.get('kind') == 'derived_research':
+            raise EligibilityError('Derived research requires its dedicated feature builder; generic training and model serving denied')
         features = contract.get('features')
         target = contract.get('target')
         categories = contract.get('categorical_features')
@@ -181,6 +183,18 @@ class EligibilityGuard:
                 or not contract.get('constraints')):
             raise EligibilityError('Incomplete or invalid approved feature/target contract')
         self.file_record(source_id, contract.get('input'), mode)
+        return contract
+
+    def authorize_derived_research(self, source_id, contract_id):
+        """Authorize a named derived research builder, never a generic training projection."""
+        source = self.authorize_source(source_id, 'benchmark')
+        contract = source.get('contracts', {}).get(contract_id, {})
+        if contract.get('enabled') is not True or contract.get('kind') != 'derived_research':
+            raise EligibilityError('Derived research contract is not approved')
+        if not contract.get('inputs') or not contract.get('features') or not contract.get('constraints'):
+            raise EligibilityError('Incomplete derived research contract')
+        for file_id in contract['inputs']:
+            self.inspect_file(source_id, file_id)
         return contract
 
     def load_training_data(self, source_id, contract_id, mode='benchmark'):
@@ -258,7 +272,10 @@ class EligibilityGuard:
                 files.append(self.inspect_file(source_id, file_id))
             for contract_id, contract in source['contracts'].items():
                 if contract.get('enabled') is True:
-                    batches.append(self.load_training_data(source_id, contract_id).summary())
+                    if contract.get('kind') == 'derived_research':
+                        self.authorize_derived_research(source_id, contract_id)
+                    else:
+                        batches.append(self.load_training_data(source_id, contract_id).summary())
         return {'policy_version': '2.0', 'all_verified': True, 'audited_files_verified': len(files),
                 'verified_inputs': files, 'enabled_training_projections': batches}
 

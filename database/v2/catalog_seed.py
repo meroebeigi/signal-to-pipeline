@@ -37,7 +37,7 @@ def render_catalog(guard=None):
             lines.append(insert('source_files',['source_id','mode','file_id','content_sha256','bytes','storage_ref'],
                 [*map(sql_string,[source_id,'benchmark',file_id,file['sha256']]),str(file['bytes']),sql_string('data/'+file['path'])]))
         for contract_id, contract in source['contracts'].items():
-            if contract.get('enabled') is not True:
+            if contract.get('enabled') is not True or contract.get('kind') == 'derived_research':
                 continue
             contract = guard.authorize_contract(source_id,contract_id,'benchmark')
             feature_window,outcome_window = WINDOWS[contract_id]

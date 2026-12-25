@@ -91,7 +91,8 @@ The user-provided 28-item plan is the authoritative roadmap. Checkpoints below a
 
 ### Phase 2 — Machine learning and data science
 
-- [ ] Retrain customer segmentation and lead scoring using Olist (and X Education only after provenance verification).
+- [x] Train Olist customer and seller segmentation and evaluate exploratory recorded-win linkage scoring. See [results and limitations](phase-2-olist-models.md).
+  - [ ] Confirm outcome coverage before true lead-conversion training. X Education remains subject to provenance verification.
 - [ ] Implement conversion and campaign response prediction.
 - [ ] Implement Iranian Churn and, if access and research use are approved, KKBox models.
 - [ ] Develop revenue forecasting.
