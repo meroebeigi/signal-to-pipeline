@@ -5,6 +5,8 @@ A solo TechLabs Copenhagen project combining data science, deep learning, market
 
 ## Project documentation
 
+- [Expanded requirements and roadmap](docs/expanded-project-scope.md) (AI Automation Specialist focus)
+
 ### Phase 1 — Research and design
 - [Step 1: Business problem and requirements](docs/project-requirements.md)
 - [Step 2: Dataset inventory and quality audit](data/README.md)
@@ -18,8 +20,15 @@ A solo TechLabs Copenhagen project combining data science, deep learning, market
 - [Step 2: Customer segmentation using K-means](docs/phase-2-customer-segmentation.md) — [notebook](analysis/customer_segmentation.ipynb)
 - [Step 3: Predictive lead scoring and deep learning](docs/phase-2-predictive-lead-scoring.md) — [notebook](analysis/lead_scoring.ipynb)
 
+- [Step 4: Additional intent and churn dataset audit](data/ADDITIONAL_DATASETS.md)
+- Step 5: XGBoost and grouped cross-validation (planned)
+- Step 6: SHAP explainability (planned)
+- Step 7: Intent classification (planned)
+- Step 8: Churn prediction (planned)
+- Step 9: Model registry and dashboard design (planned)
+
 ### Phase 3 — Platform development
-Planned.
+Expanded implementation order is defined in the [scope revision](docs/expanded-project-scope.md).
 
 ### Phase 4 — Testing and finalization
 Planned.

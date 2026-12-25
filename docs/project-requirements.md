@@ -19,3 +19,6 @@ How can predictive analytics and AI-powered marketing automation improve lead pr
 
 ## Development approach
 The solo project uses Python, FastAPI, SQLite, Pandas, Scikit-learn, PyTorch, an LLM API, Plotly, Streamlit and Figma. The data sources and simulation boundaries are documented in the dataset inventory.
+
+## Requirements revision
+The project owner has approved an expanded B2B SaaS, multi-brand scope with role-based access, ABM, intent/churn prediction, XGBoost/SHAP, Apollo enrichment, AI workflow creation and public deployment. See the [expanded requirements and roadmap](expanded-project-scope.md) for precise acceptance criteria and planned work.
