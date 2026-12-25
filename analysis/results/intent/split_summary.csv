@@ -1,0 +1,4 @@
+partition,records,template_groups,classes
+test,4815,2891,27
+validation,4814,2892,27
+train,14443,8673,27

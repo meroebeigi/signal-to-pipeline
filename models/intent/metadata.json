@@ -1,0 +1,72 @@
+{
+  "model_version": "1.0",
+  "dataset": "Bitext customer support intent (hybrid synthetic)",
+  "input": "instruction text only",
+  "classes": [
+    "cancel_order",
+    "change_order",
+    "change_shipping_address",
+    "check_cancellation_fee",
+    "check_invoice",
+    "check_payment_methods",
+    "check_refund_policy",
+    "complaint",
+    "contact_customer_service",
+    "contact_human_agent",
+    "create_account",
+    "delete_account",
+    "delivery_options",
+    "delivery_period",
+    "edit_account",
+    "get_invoice",
+    "get_refund",
+    "newsletter_subscription",
+    "payment_issue",
+    "place_order",
+    "recover_password",
+    "registration_problems",
+    "review",
+    "set_up_shipping_address",
+    "switch_account",
+    "track_order",
+    "track_refund"
+  ],
+  "normalization": "NFKC, casefold, placeholder type, punctuation and whitespace",
+  "selected_model": "Word + character TF-IDF + logistic regression",
+  "validation_target_accuracy": 0.9,
+  "minimum_confidence_floor": 0.5,
+  "validation_target_met": true,
+  "confidence_threshold": 0.5,
+  "test_records": 4815,
+  "test_coverage": 0.9804776739356179,
+  "test_accepted_accuracy": 0.9985172632916754,
+  "test_review_records": 94,
+  "b2b_router": "transparent phrase rules; all B2B outputs require review",
+  "b2b_patterns": {
+    "demo_request": [
+      "\\b(demo|demonstration|walkthrough)\\b",
+      "\\b(guided|product|hands-on)\\s+tour\\b",
+      "\\blive session\\b"
+    ],
+    "pricing_question": [
+      "\\b(price|pricing|quote|discount|cost|fees|budget)\\b",
+      "\\bcharge per\\b"
+    ],
+    "product_research": [
+      "\\b(integrat\\w*|features|api|capabilities|certifications)\\b",
+      "\\bhow does\\b",
+      "\\bconnect to\\b",
+      "\\bplatform support\\b"
+    ],
+    "support": [
+      "\\b(log in|login|password|error|failed|blocked|cannot access|troubleshoot|broken|fix this issue|stopped syncing)\\b"
+    ],
+    "renewal_cancellation": [
+      "\\b(renew\\w*|cancel\\w*|downgrad\\w*|terminat\\w*)\\b",
+      "\\bextend\\b.*\\bcontract\\b",
+      "\\bcontract expires\\b"
+    ]
+  },
+  "sklearn_version": "1.10.0",
+  "source_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434"
+}

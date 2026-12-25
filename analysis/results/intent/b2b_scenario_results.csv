@@ -1,0 +1,49 @@
+scenario_id,expected_intent,message,support_model_label,support_model_confidence,support_benchmark_accepted,predicted_route,decision_reason,matched_intent_families,review_required
+B2B-01,demo_request,Could we schedule a product demo for our marketing team next Tuesday?,review,0.346042,False,demo_request,single explicit phrase family; review,demo_request,True
+B2B-02,demo_request,We would like a live demonstration of your analytics workspace.,place_order,0.179710,False,demo_request,single explicit phrase family; review,demo_request,True
+B2B-03,demo_request,Can you book a walkthrough with our procurement team?,contact_human_agent,0.219189,False,demo_request,single explicit phrase family; review,demo_request,True
+B2B-04,demo_request,Please arrange a demo for the head of sales.,get_refund,0.084129,False,demo_request,single explicit phrase family; review,demo_request,True
+B2B-05,demo_request,Could your team show us the tool in a live session?,check_refund_policy,0.152326,False,demo_request,single explicit phrase family; review,demo_request,True
+B2B-06,demo_request,We are ready to see a guided product tour.,place_order,0.184445,False,demo_request,single explicit phrase family; review,demo_request,True
+B2B-07,demo_request,I want to request a demonstration.,get_refund,0.605745,True,demo_request,single explicit phrase family; review,demo_request,True
+B2B-08,demo_request,Can we meet your team for a hands-on tour of the platform?,edit_account,0.175030,False,demo_request,single explicit phrase family; review,demo_request,True
+B2B-09,pricing_question,What is the monthly price for twenty seats?,delivery_period,0.100116,False,pricing_question,single explicit phrase family; review,pricing_question,True
+B2B-10,pricing_question,Could I get a quote for the annual enterprise plan?,get_refund,0.182898,False,pricing_question,single explicit phrase family; review,pricing_question,True
+B2B-11,pricing_question,Is there a volume discount for sixty users?,review,0.204931,False,pricing_question,single explicit phrase family; review,pricing_question,True
+B2B-12,pricing_question,How much does the professional subscription cost?,newsletter_subscription,0.229681,False,pricing_question,single explicit phrase family; review,pricing_question,True
+B2B-13,pricing_question,Please share your licensing fees for a Nordic team.,review,0.229736,False,pricing_question,single explicit phrase family; review,pricing_question,True
+B2B-14,pricing_question,What is included in your pricing tiers?,check_refund_policy,0.138015,False,pricing_question,single explicit phrase family; review,pricing_question,True
+B2B-15,pricing_question,Does the solution fit a budget of five thousand euros?,track_refund,0.090711,False,pricing_question,single explicit phrase family; review,pricing_question,True
+B2B-16,pricing_question,Do you charge per user or per workspace?,check_cancellation_fee,0.149656,False,pricing_question,single explicit phrase family; review,pricing_question,True
+B2B-17,product_research,Does the platform integrate with our CRM?,contact_human_agent,0.079927,False,product_research,single explicit phrase family; review,product_research,True
+B2B-18,product_research,What features are available for multi-brand reporting?,delivery_options,0.136937,False,product_research,single explicit phrase family; review,product_research,True
+B2B-19,product_research,Can your software support German and Danish teams?,contact_customer_service,0.318631,False,unknown,no explicit phrase family; review,,True
+B2B-20,product_research,How does the automation builder work?,delivery_period,0.091997,False,product_research,single explicit phrase family; review,product_research,True
+B2B-21,product_research,Is there an API for importing product events?,review,0.368794,False,product_research,single explicit phrase family; review,product_research,True
+B2B-22,product_research,What security certifications does your product have?,place_order,0.332137,False,product_research,single explicit phrase family; review,product_research,True
+B2B-23,product_research,I need to compare your reporting capabilities.,registration_problems,0.092832,False,product_research,single explicit phrase family; review,product_research,True
+B2B-24,product_research,Will it connect to our existing analytics tools?,delivery_period,0.145880,False,product_research,single explicit phrase family; review,product_research,True
+B2B-25,support,I cannot log in to our existing workspace.,check_refund_policy,0.179185,False,support,single explicit phrase family; review,support,True
+B2B-26,support,Our CSV import failed and we need technical help.,place_order,0.086916,False,support,single explicit phrase family; review,support,True
+B2B-27,support,Can you help me reset my password?,recover_password,0.861421,True,support,single explicit phrase family; review,support,True
+B2B-28,support,The dashboard is throwing an error when I export.,delivery_period,0.162184,False,support,single explicit phrase family; review,support,True
+B2B-29,support,Our account is blocked and I cannot access reports.,delete_account,0.157170,False,support,single explicit phrase family; review,support,True
+B2B-30,support,The integration stopped syncing yesterday.,check_cancellation_fee,0.338756,False,unknown,multiple competing intent families; review,"product_research,support",True
+B2B-31,support,I need someone to troubleshoot a broken workflow.,contact_human_agent,0.643252,True,support,single explicit phrase family; review,support,True
+B2B-32,support,Could somebody help fix this issue in our current workspace?,contact_human_agent,0.207592,False,support,single explicit phrase family; review,support,True
+B2B-33,renewal_cancellation,We need to discuss renewing our annual contract.,place_order,0.085203,False,renewal_cancellation,single explicit phrase family; review,renewal_cancellation,True
+B2B-34,renewal_cancellation,How do we cancel our subscription at the end of the month?,newsletter_subscription,0.206741,False,renewal_cancellation,single explicit phrase family; review,renewal_cancellation,True
+B2B-35,renewal_cancellation,Can we extend our existing contract?,check_cancellation_fee,0.098944,False,renewal_cancellation,single explicit phrase family; review,renewal_cancellation,True
+B2B-36,renewal_cancellation,Please tell us the renewal deadline.,check_cancellation_fee,0.109689,False,renewal_cancellation,single explicit phrase family; review,renewal_cancellation,True
+B2B-37,renewal_cancellation,We are considering downgrading our current plan.,track_refund,0.182170,False,renewal_cancellation,single explicit phrase family; review,renewal_cancellation,True
+B2B-38,renewal_cancellation,I want to terminate the current agreement.,track_refund,0.183484,False,renewal_cancellation,single explicit phrase family; review,renewal_cancellation,True
+B2B-39,renewal_cancellation,What is the process for not renewing our SaaS subscription?,newsletter_subscription,0.148119,False,renewal_cancellation,single explicit phrase family; review,renewal_cancellation,True
+B2B-40,renewal_cancellation,Our contract expires soon and we want to continue.,delivery_period,0.125078,False,renewal_cancellation,single explicit phrase family; review,renewal_cancellation,True
+B2B-41,unknown,"Hello, thanks for reaching out.",review,0.263375,False,unknown,no explicit phrase family; review,,True
+B2B-42,unknown,I received your message but need to check with a colleague.,check_refund_policy,0.168371,False,unknown,no explicit phrase family; review,,True
+B2B-43,unknown,Please send me the brochure sometime.,get_invoice,0.297294,False,unknown,no explicit phrase family; review,,True
+B2B-44,unknown,We may revisit this next quarter.,get_refund,0.104570,False,unknown,no explicit phrase family; review,,True
+B2B-45,unknown,Could you share more details?,edit_account,0.240173,False,unknown,no explicit phrase family; review,,True
+B2B-46,unknown,Book a demo and tell me the price first.,check_cancellation_fee,0.076347,False,unknown,multiple competing intent families; review,"demo_request,pricing_question",True
+B2B-47,unknown,I cannot log in and we might cancel the subscription.,newsletter_subscription,0.351441,False,unknown,multiple competing intent families; review,"support,renewal_cancellation",True
+B2B-48,unknown,What do you recommend for our team?,review,0.229919,False,unknown,no explicit phrase family; review,,True

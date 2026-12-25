@@ -1,0 +1,8 @@
+{
+  "records": 48,
+  "accuracy": 0.9583333333333334,
+  "macro_f1": 0.9592592592592594,
+  "unknown_predictions": 10,
+  "support_benchmark_accepted_on_b2b": 3,
+  "review_required": 48
+}

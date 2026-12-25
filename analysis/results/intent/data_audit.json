@@ -1,0 +1,13 @@
+{
+  "source_rows": 26872,
+  "exact_duplicate_instructions": 2237,
+  "normalized_conflicting_texts": 0,
+  "conflicting_rows_removed": 0,
+  "duplicates_removed_after_normalization": 2800,
+  "cleaned_unique_instructions": 24072,
+  "intent_classes": 27,
+  "template_groups": 14456,
+  "multi_label_template_groups": 2,
+  "largest_template_group": 39,
+  "source_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434"
+}

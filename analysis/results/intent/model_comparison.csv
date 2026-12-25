@@ -1,0 +1,5 @@
+model,partition,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1
+Word TF-IDF + logistic regression,validation,0.98940590,0.98960036,0.98844510,0.98889518,0.98942094
+Word + character TF-IDF + logistic regression,validation,0.99646863,0.99653561,0.99650902,0.99650625,0.99646750
+Word TF-IDF + logistic regression,test,0.98920042,0.98954329,0.98641004,0.98766378,0.98914558
+Word + character TF-IDF + logistic regression,test,0.99501558,0.99511625,0.99344703,0.99420765,0.99500124
