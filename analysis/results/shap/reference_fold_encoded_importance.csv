@@ -1,0 +1,29 @@
+encoded_feature,mean_absolute_shap,mean_signed_shap
+numeric__total_time_spent_on_website,0.42217031,-0.08578349
+categorical__lead_origin_Lead Add Form,0.32076703,-0.28654556
+numeric__total_visits,0.14798031,-0.12327134
+numeric__page_views_per_visit,0.06702904,0.05857616
+categorical__lead_origin_API,0.06405696,-0.06356613
+categorical__lead_origin_Landing Page Submission,0.03579399,0.03160242
+categorical__lead_source_Welingak Website,0.02115854,-0.02009170
+categorical__lead_source_Direct Traffic,0.02042860,0.01720416
+categorical__lead_source_Reference,0.01679842,0.01340987
+categorical__lead_source_Referral Sites,0.00721277,0.00545265
+categorical__lead_source_Google,0.00568714,-0.00155595
+categorical__lead_origin_Lead Import,0.00493620,0.00493620
+categorical__lead_source_Olark Chat,0.00319443,-0.00311213
+categorical__lead_source_Organic Search,0.00120262,-0.00076865
+categorical__lead_source_Bing,0.00000000,0.00000000
+categorical__lead_source_Click2call,0.00000000,0.00000000
+categorical__lead_source_Facebook,0.00000000,0.00000000
+categorical__lead_source_Live Chat,0.00000000,0.00000000
+categorical__lead_source_Press_Release,0.00000000,0.00000000
+categorical__lead_source_NC_EDM,0.00000000,0.00000000
+categorical__lead_source_Pay per Click Ads,0.00000000,0.00000000
+categorical__lead_source_Social Media,0.00000000,0.00000000
+categorical__lead_source_Unknown,0.00000000,0.00000000
+categorical__lead_source_WeLearn,0.00000000,0.00000000
+categorical__lead_source_blog,0.00000000,0.00000000
+categorical__lead_source_testone,0.00000000,0.00000000
+categorical__lead_source_welearnblog_Home,0.00000000,0.00000000
+categorical__lead_source_youtubechannel,0.00000000,0.00000000
