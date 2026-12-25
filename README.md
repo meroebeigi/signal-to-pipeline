@@ -1,0 +1,24 @@
+# Signal to Pipeline
+AI-powered B2B marketing automation and revenue intelligence platform.
+
+A solo TechLabs Copenhagen project combining data science, deep learning, marketing automation, CRM and UI/UX design.
+
+## Project documentation
+
+### Phase 1 — Research and design
+- [Step 1: Business problem and requirements](docs/project-requirements.md)
+- [Step 2: Dataset inventory and quality audit](data/README.md)
+- [Step 3: Customer journey and automation specification](docs/customer-journey-and-automation.md)
+- Step 4: Database and system architecture (planned)
+- Step 5: UI/UX prototype (planned)
+
+### Phase 2 — Data science and deep learning
+Planned.
+
+### Phase 3 — Platform development
+Planned.
+
+### Phase 4 — Testing and finalization
+Planned.
+
+Raw public dataset archives are stored locally. Source links and reproducible dataset inventory are in the data documentation.
