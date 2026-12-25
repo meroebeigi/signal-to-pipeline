@@ -3,12 +3,14 @@
   "default": "deny_unregistered_or_ineligible_sources",
   "synthetic_data_allowed": false,
   "operational_training_requires_authorized_real_business_data": true,
-  "note": "Planning registry. An executable ingestion/model compatibility guard remains pending. Benchmark eligibility is separate from rights to publish or deploy.",
+  "note": "Executable source registry. Benchmark eligibility is separate from rights to publish or deploy. Verified input fingerprints and training contracts enforce default-deny selection.",
   "sources": [
     {
       "id": "olist_funnel",
       "status": "audited_restricted_noncommercial_benchmark",
-      "files": ["raw/olist-funnel/source.zip"],
+      "files": [
+        "raw/olist-funnel/source.zip"
+      ],
       "source": "https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist",
       "publisher_license": "CC BY-NC-SA 4.0",
       "purpose": "Noncommercial research benchmark for seller acquisition and conversion; review public artifact rights separately",
@@ -17,12 +19,37 @@
       "public_release_eligibility": "pending_rights_review",
       "training_eligibility": "conditional_recorded_win_target_and_coverage_review",
       "join_context": "olist",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [
+        "benchmark"
+      ],
+      "audited_inputs": {
+        "deals": {
+          "path": "raw/olist-funnel/olist_closed_deals_dataset.csv",
+          "sha256": "1433f402d8fff00ca167579de641d9525f6e846368958c166f699ef1b0c31f3d",
+          "bytes": 171352,
+          "delimiter": ","
+        },
+        "mql": {
+          "path": "raw/olist-funnel/olist_marketing_qualified_leads_dataset.csv",
+          "sha256": "5537753b7549ce4068e52e2402c29f2773c5375fc0575520ae8f3f301f666573",
+          "bytes": 703836,
+          "delimiter": ","
+        }
+      },
+      "contracts": {
+        "seller_recorded_win_90d": {
+          "enabled": false,
+          "reason": "Outcome capture and censoring remain unverified; 90-day recorded-win training is conditional."
+        }
+      }
     },
     {
       "id": "olist_ecommerce",
       "status": "audited_restricted_noncommercial_benchmark",
-      "files": ["raw/olist-ecommerce/source.zip"],
+      "files": [
+        "raw/olist-ecommerce/source.zip"
+      ],
       "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
       "publisher_license": "CC BY-NC-SA 4.0",
       "purpose": "Noncommercial research benchmark for segmentation, transaction analysis and forecasting; review public artifact rights separately",
@@ -31,12 +58,88 @@
       "public_release_eligibility": "pending_rights_review",
       "training_eligibility": "conditional_noncommercial_segmentation_and_forecasting_subject_to_grain_and_temporal_contracts",
       "join_context": "olist",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [
+        "benchmark"
+      ],
+      "audited_inputs": {
+        "customers": {
+          "path": "raw/olist-ecommerce/olist_customers_dataset.csv",
+          "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+          "bytes": 9033957,
+          "delimiter": ","
+        },
+        "geolocation": {
+          "path": "raw/olist-ecommerce/olist_geolocation_dataset.csv",
+          "sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+          "bytes": 61273883,
+          "delimiter": ","
+        },
+        "items": {
+          "path": "raw/olist-ecommerce/olist_order_items_dataset.csv",
+          "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+          "bytes": 15438671,
+          "delimiter": ","
+        },
+        "payments": {
+          "path": "raw/olist-ecommerce/olist_order_payments_dataset.csv",
+          "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+          "bytes": 5777138,
+          "delimiter": ","
+        },
+        "reviews": {
+          "path": "raw/olist-ecommerce/olist_order_reviews_dataset.csv",
+          "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+          "bytes": 14451670,
+          "delimiter": ","
+        },
+        "orders": {
+          "path": "raw/olist-ecommerce/olist_orders_dataset.csv",
+          "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+          "bytes": 17654914,
+          "delimiter": ","
+        },
+        "products": {
+          "path": "raw/olist-ecommerce/olist_products_dataset.csv",
+          "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+          "bytes": 2379446,
+          "delimiter": ","
+        },
+        "sellers": {
+          "path": "raw/olist-ecommerce/olist_sellers_dataset.csv",
+          "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+          "bytes": 174703,
+          "delimiter": ","
+        },
+        "categories": {
+          "path": "raw/olist-ecommerce/product_category_name_translation.csv",
+          "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+          "bytes": 2613,
+          "delimiter": ","
+        }
+      },
+      "contracts": {
+        "seller_segmentation": {
+          "enabled": false,
+          "reason": "Implement audited grain, cutoff and derived feature schema before model fitting."
+        },
+        "customer_segmentation": {
+          "enabled": false,
+          "reason": "Implement audited grain, cutoff and derived feature schema before model fitting."
+        },
+        "merchandise_forecasting": {
+          "enabled": false,
+          "reason": "Establish complete historical period and leakage-safe temporal feature contract before fitting."
+        }
+      }
     },
     {
       "id": "uci_online_shoppers",
       "status": "audited_independent_research_benchmark",
-      "files": ["raw/online-shoppers/source.zip", "raw/online-shoppers/online_shoppers_intention.csv"],
+      "files": [
+        "raw/online-shoppers/source.zip",
+        "raw/online-shoppers/online_shoppers_intention.csv"
+      ],
       "source": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
       "publisher_license": "CC BY 4.0",
       "purpose": "Independent historical retail session purchase benchmark; conservative arrival-context and retrospective session-summary contracts exclude leakage-prone analytics",
@@ -45,12 +148,98 @@
       "audit_document": "../docs/phase-1-online-shoppers-data-audit.md",
       "public_release_eligibility": "license_permits_attributed_reuse_subject_to_artifact_privacy_and_scope_review",
       "training_eligibility": "eligible_independent_historical_purchase_benchmark_with_feature_contract_and_signature_disjoint_evaluation_live_prediction_requires_event_history",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [
+        "benchmark"
+      ],
+      "audited_inputs": {
+        "sessions": {
+          "path": "raw/online-shoppers/online_shoppers_intention.csv",
+          "sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+          "bytes": 1072063,
+          "delimiter": ","
+        }
+      },
+      "contracts": {
+        "purchase_arrival_context": {
+          "enabled": true,
+          "input": "sessions",
+          "features": [
+            "SpecialDay",
+            "Month",
+            "OperatingSystems",
+            "Browser",
+            "Region",
+            "TrafficType",
+            "VisitorType",
+            "Weekend"
+          ],
+          "categorical_features": [
+            "Month",
+            "OperatingSystems",
+            "Browser",
+            "Region",
+            "TrafficType",
+            "VisitorType",
+            "Weekend"
+          ],
+          "target": "Revenue",
+          "target_values": [
+            false,
+            true
+          ],
+          "split_policy": "stratified_signature_disjoint",
+          "constraints": "Historical arrival-context benchmark conditional on field timing; no live claim."
+        },
+        "purchase_session_summary": {
+          "enabled": true,
+          "input": "sessions",
+          "features": [
+            "Administrative",
+            "Administrative_Duration",
+            "Informational",
+            "Informational_Duration",
+            "ProductRelated",
+            "ProductRelated_Duration",
+            "SpecialDay",
+            "Month",
+            "OperatingSystems",
+            "Browser",
+            "Region",
+            "TrafficType",
+            "VisitorType",
+            "Weekend"
+          ],
+          "categorical_features": [
+            "Month",
+            "OperatingSystems",
+            "Browser",
+            "Region",
+            "TrafficType",
+            "VisitorType",
+            "Weekend"
+          ],
+          "target": "Revenue",
+          "target_values": [
+            false,
+            true
+          ],
+          "split_policy": "stratified_signature_disjoint",
+          "constraints": "Historical retrospective session-summary evaluation; no early-session claim."
+        },
+        "purchase_live_session": {
+          "enabled": false,
+          "reason": "Requires authorized time-stamped event histories and verified as-of snapshots."
+        }
+      }
     },
     {
       "id": "uci_iranian_churn",
       "status": "audited_independent_research_benchmark",
-      "files": ["raw/iranian-churn/source.zip", "raw/iranian-churn/Customer Churn.csv"],
+      "files": [
+        "raw/iranian-churn/source.zip",
+        "raw/iranian-churn/Customer Churn.csv"
+      ],
       "source": "https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset",
       "publisher_license": "CC BY 4.0",
       "purpose": "Independent telecommunications churn benchmark with first-nine-month features, month-12 endpoint and conservative feature contract",
@@ -59,12 +248,58 @@
       "audit_document": "../docs/phase-1-iranian-churn-data-audit.md",
       "public_release_eligibility": "license_permits_attributed_reuse_subject_to_artifact_privacy_and_scope_review",
       "training_eligibility": "eligible_independent_telecom_churn_benchmark_with_nine_month_cutoff_and_signature_disjoint_evaluation",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [
+        "benchmark"
+      ],
+      "audited_inputs": {
+        "customers": {
+          "path": "raw/iranian-churn/Customer Churn.csv",
+          "sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+          "bytes": 131728,
+          "delimiter": ","
+        }
+      },
+      "contracts": {
+        "telecom_churn_9month": {
+          "enabled": true,
+          "input": "customers",
+          "features": [
+            "Call  Failure",
+            "Complains",
+            "Subscription  Length",
+            "Charge  Amount",
+            "Seconds of Use",
+            "Frequency of use",
+            "Frequency of SMS",
+            "Distinct Called Numbers",
+            "Tariff Plan"
+          ],
+          "categorical_features": [
+            "Complains",
+            "Charge  Amount",
+            "Tariff Plan"
+          ],
+          "target": "Churn",
+          "target_values": [
+            0,
+            1
+          ],
+          "split_policy": "stratified_signature_disjoint",
+          "constraints": "Use publisher first-nine-month features and month-12 endpoint; handle charge code 10 and call-count anomalies without rewriting raw data."
+        },
+        "telecom_churn_status_sensitivity": {
+          "enabled": false,
+          "reason": "Status timing and meaning require separate validation before enabling."
+        }
+      }
     },
     {
       "id": "uci_bank_marketing",
       "status": "audited_independent_research_benchmark",
-      "files": ["raw/bank-marketing/source.zip"],
+      "files": [
+        "raw/bank-marketing/source.zip"
+      ],
       "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
       "publisher_license": "CC BY 4.0",
       "purpose": "Independent historical telephone campaign response benchmark; bank-full.csv is primary; exclude post-contact and last-contact fields from conservative baseline",
@@ -72,7 +307,63 @@
       "audit_document": "../docs/phase-1-bank-marketing-data-audit.md",
       "public_release_eligibility": "license_permits_attributed_reuse_subject_to_artifact_privacy_and_scope_review",
       "training_eligibility": "eligible_independent_response_benchmark_with_prospective_feature_contract_and_chronological_evaluation",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [
+        "benchmark"
+      ],
+      "audited_inputs": {
+        "full": {
+          "path": "raw/bank-marketing/bank-full.csv",
+          "sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+          "bytes": 4610348,
+          "delimiter": ";"
+        },
+        "additional_full": {
+          "path": "raw/bank-marketing/bank-additional-full.csv",
+          "sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+          "bytes": 5834924,
+          "delimiter": ";"
+        }
+      },
+      "contracts": {
+        "campaign_response_pre_contact": {
+          "enabled": true,
+          "input": "full",
+          "features": [
+            "age",
+            "job",
+            "marital",
+            "education",
+            "default",
+            "balance",
+            "housing",
+            "loan",
+            "pdays",
+            "previous",
+            "poutcome"
+          ],
+          "categorical_features": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "poutcome"
+          ],
+          "target": "y",
+          "target_values": [
+            "no",
+            "yes"
+          ],
+          "split_policy": "chronological_60_20_20",
+          "constraints": "Use publisher row order, fit on development only, preserve prior-contact sentinel and unknown categories; demographic/financial sensitivity required."
+        },
+        "campaign_response_additional": {
+          "enabled": false,
+          "reason": "Alternative edition requires a separately reviewed feature and sentinel contract."
+        }
+      }
     },
     {
       "id": "kkbox",
@@ -82,65 +373,300 @@
       "publisher_license": "Subject to Competition Rules; research and education after acceptance; restricted redistribution",
       "rules": "https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge/rules",
       "archive_sha256": "b9c3ec4fa5a44b91e71267f44f0988a372853750e3248f17dd943e82b3ae6543",
-      "files": ["raw/kkbox/archives/train.csv.7z", "raw/kkbox/archives/train_v2.csv.7z", "raw/kkbox/archives/sample_submission_zero.csv.7z", "raw/kkbox/archives/sample_submission_v2.csv.7z", "raw/kkbox/archives/members_v3.csv.7z", "raw/kkbox/archives/transactions.csv.7z", "raw/kkbox/archives/transactions_v2.csv.7z", "raw/kkbox/archives/user_logs.csv.7z", "raw/kkbox/archives/user_logs_v2.csv.7z", "raw/kkbox/archives/WSDMChurnLabeller.scala"],
+      "files": [
+        "raw/kkbox/archives/train.csv.7z",
+        "raw/kkbox/archives/train_v2.csv.7z",
+        "raw/kkbox/archives/sample_submission_zero.csv.7z",
+        "raw/kkbox/archives/sample_submission_v2.csv.7z",
+        "raw/kkbox/archives/members_v3.csv.7z",
+        "raw/kkbox/archives/transactions.csv.7z",
+        "raw/kkbox/archives/transactions_v2.csv.7z",
+        "raw/kkbox/archives/user_logs.csv.7z",
+        "raw/kkbox/archives/user_logs_v2.csv.7z",
+        "raw/kkbox/archives/WSDMChurnLabeller.scala"
+      ],
       "audit_document": "../docs/phase-1-kkbox-data-audit.md",
       "access_status": "authorized_official_download_completed",
       "quality_audit_status": "completed_all_nine_csv_files",
       "training_eligibility": "conditional_restricted_academic_churn_benchmark_verified_cohort_and_feature_window",
       "public_release_eligibility": "not_approved_requires_separate_rights_review",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [
+        "benchmark"
+      ],
+      "audited_inputs": {
+        "sample_submission_v2": {
+          "path": "raw/kkbox/csv/sample_submission_v2.csv",
+          "sha256": "99700c19be1aec0fb4afa731a65c22e4c5e5e87f6f863fdec4026cba89241374",
+          "bytes": 42651151,
+          "delimiter": ","
+        },
+        "train_v2": {
+          "path": "raw/kkbox/csv/train_v2.csv",
+          "sha256": "1f7590a3467174f5a147db3fb85dd1393074b6c13da0fd6e70af31bf37dee5cc",
+          "bytes": 45635134,
+          "delimiter": ","
+        },
+        "sample_submission_zero": {
+          "path": "raw/kkbox/csv/sample_submission_zero.csv",
+          "sha256": "d51b809e91b156b9d24ef8f75e56667230f7e92d010ff32bc76990e1cb9def5a",
+          "bytes": 45635134,
+          "delimiter": ","
+        },
+        "train": {
+          "path": "raw/kkbox/csv/train.csv",
+          "sha256": "14140a13139b9952686a85b70378c106da4cef43180a3cd50a2962ce64724767",
+          "bytes": 46667771,
+          "delimiter": ","
+        },
+        "transactions_v2": {
+          "path": "raw/kkbox/csv/transactions_v2.csv",
+          "sha256": "1d3015e32ed1661e9cfe813a9779b1b33e9d1d0829f1203633440045d4c6ea36",
+          "bytes": 115394513,
+          "delimiter": ","
+        },
+        "members_v3": {
+          "path": "raw/kkbox/csv/members_v3.csv",
+          "sha256": "5bacf7d28ee97b7f017feca8650f84169cfcd97bad8995e81344c41e31989edd",
+          "bytes": 427921437,
+          "delimiter": ","
+        },
+        "user_logs_v2": {
+          "path": "raw/kkbox/csv/user_logs_v2.csv",
+          "sha256": "0188c4111de1c4fa4dc3fb6253542f14e142e4d05bbf2f3a4c1c345f0014bdce",
+          "bytes": 1431465728,
+          "delimiter": ","
+        },
+        "transactions": {
+          "path": "raw/kkbox/csv/transactions.csv",
+          "sha256": "537c269140742fc74b28ba83941dff7b0ca00974dd48b80994948b8917adddef",
+          "bytes": 1729298376,
+          "delimiter": ","
+        },
+        "user_logs": {
+          "path": "raw/kkbox/csv/user_logs.csv",
+          "sha256": "32d83038c86f7974b8f346bb7da1876a186248aa42c74a432517e70cf514d729",
+          "bytes": 30514081415,
+          "delimiter": ","
+        }
+      },
+      "contracts": {
+        "subscription_churn": {
+          "enabled": false,
+          "reason": "Resolve cohort mapping, feature cutoff and duration quality before model fitting; restricted academic use only."
+        }
+      }
     },
     {
       "id": "x_education",
       "status": "blocked_provenance_unverified",
-      "files": ["raw/lead-scoring/Leads.csv"],
+      "files": [
+        "raw/lead-scoring/Leads.csv"
+      ],
       "source": "https://www.kaggle.com/datasets/ashydv/leads-dataset",
       "purpose": "Legacy education enrollment experiments only",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [],
+      "audited_inputs": {},
+      "contracts": {}
     },
     {
       "id": "maven_crm_sales",
       "status": "excluded_fictional",
-      "files": ["raw/crm-sales/source.zip"],
+      "files": [
+        "raw/crm-sales/source.zip"
+      ],
       "source": "https://mavenanalytics.io/data-playground/crm-sales-opportunities",
       "purpose": "Legacy only",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [],
+      "audited_inputs": {},
+      "contracts": {}
     },
     {
       "id": "synthetic_saas_churn",
       "status": "excluded_synthetic",
-      "files": ["raw/saas-churn/source.zip"],
+      "files": [
+        "raw/saas-churn/source.zip"
+      ],
       "source": "https://www.kaggle.com/datasets/mpsynthetics/b2b-saas-churn-dataset",
       "purpose": "Legacy inventory only; no model trained",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [],
+      "audited_inputs": {},
+      "contracts": {}
     },
     {
       "id": "bitext_intent",
       "status": "excluded_hybrid_synthetic",
-      "files": ["raw/support-intent/intent.csv"],
+      "files": [
+        "raw/support-intent/intent.csv"
+      ],
       "source": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
       "purpose": "Legacy NLP methodology only",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [],
+      "audited_inputs": {},
+      "contracts": {}
     },
     {
       "id": "fictional_intent_scenarios",
       "status": "excluded_fictional",
-      "files": ["demo/b2b_intent_scenarios.csv"],
+      "files": [
+        "demo/b2b_intent_scenarios.csv"
+      ],
       "purpose": "Legacy illustrative exercise only",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [],
+      "audited_inputs": {},
+      "contracts": {}
     },
     {
       "id": "ga4_public_obfuscated_demo",
       "status": "excluded_obfuscated_placeholders",
       "source": "https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset",
       "purpose": "Not eligible for 2.0 training",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [],
+      "audited_inputs": {},
+      "contracts": {}
     },
     {
       "id": "authorized_company_data",
       "status": "pending_authorized_access",
       "purpose": "Company-specific CRM, GA4 exports, customer messages, campaign outcomes and pilots; verify rights, schema and observation window",
-      "operational": false
+      "operational": false,
+      "allowed_modes": [],
+      "audited_inputs": {},
+      "contracts": {}
+    }
+  ],
+  "permitted_relationships": [
+    {
+      "left": [
+        "olist_funnel",
+        "deals"
+      ],
+      "right": [
+        "olist_funnel",
+        "mql"
+      ],
+      "keys": [
+        "mql_id"
+      ],
+      "constraint": "One-to-one measured relationship."
+    },
+    {
+      "left": [
+        "olist_funnel",
+        "deals"
+      ],
+      "right": [
+        "olist_ecommerce",
+        "sellers"
+      ],
+      "keys": [
+        "seller_id"
+      ],
+      "constraint": "Partial documented seller link; preserve unmatched."
+    },
+    {
+      "left": [
+        "olist_ecommerce",
+        "items"
+      ],
+      "right": [
+        "olist_ecommerce",
+        "orders"
+      ],
+      "keys": [
+        "order_id"
+      ],
+      "constraint": "Many-to-one measured relationship; preserve order-item grain."
+    },
+    {
+      "left": [
+        "olist_ecommerce",
+        "items"
+      ],
+      "right": [
+        "olist_ecommerce",
+        "sellers"
+      ],
+      "keys": [
+        "seller_id"
+      ],
+      "constraint": "Many-to-one measured relationship; preserve order-item grain."
+    },
+    {
+      "left": [
+        "olist_ecommerce",
+        "items"
+      ],
+      "right": [
+        "olist_ecommerce",
+        "products"
+      ],
+      "keys": [
+        "product_id"
+      ],
+      "constraint": "Many-to-one measured relationship; preserve order-item grain."
+    },
+    {
+      "left": [
+        "olist_ecommerce",
+        "orders"
+      ],
+      "right": [
+        "olist_ecommerce",
+        "customers"
+      ],
+      "keys": [
+        "customer_id"
+      ],
+      "constraint": "Many-to-one measured relationship."
+    },
+    {
+      "left": [
+        "olist_ecommerce",
+        "payments"
+      ],
+      "right": [
+        "olist_ecommerce",
+        "orders"
+      ],
+      "keys": [
+        "order_id"
+      ],
+      "constraint": "Aggregate payment facts before combining with other fact tables."
+    },
+    {
+      "left": [
+        "olist_ecommerce",
+        "reviews"
+      ],
+      "right": [
+        "olist_ecommerce",
+        "orders"
+      ],
+      "keys": [
+        "order_id"
+      ],
+      "constraint": "Aggregate review facts before combining with other fact tables."
+    },
+    {
+      "left": [
+        "olist_ecommerce",
+        "products"
+      ],
+      "right": [
+        "olist_ecommerce",
+        "categories"
+      ],
+      "keys": [
+        "product_category_name"
+      ],
+      "constraint": "Preserve unmatched and unknown categories."
     }
   ]
 }

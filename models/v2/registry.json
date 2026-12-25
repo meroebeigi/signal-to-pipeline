@@ -1,0 +1,5 @@
+{
+  "policy_version": "2.0",
+  "default": "deny_unregistered_or_incompatible_models",
+  "models": []
+}

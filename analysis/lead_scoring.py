@@ -3,6 +3,14 @@
 Run after prepare_and_explore.py: python analysis/lead_scoring.py
 The education enrollment label is a proxy, not a SaaS-qualified lead outcome.
 """
+
+# Archived 1.x code. Block execution before imports, reads or artifact loading.
+if __package__:
+    from .v2.eligibility import reject_legacy_pipeline
+else:
+    from v2.eligibility import reject_legacy_pipeline
+reject_legacy_pipeline("lead_scoring")
+
 from pathlib import Path
 import copy
 import hashlib

@@ -1,0 +1,361 @@
+{
+  "policy_version": "2.0",
+  "all_verified": true,
+  "audited_files_verified": 24,
+  "verified_inputs": [
+    {
+      "source_id": "olist_funnel",
+      "file_id": "deals",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-funnel/olist_closed_deals_dataset.csv",
+      "sha256": "1433f402d8fff00ca167579de641d9525f6e846368958c166f699ef1b0c31f3d",
+      "bytes": 171352,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_funnel",
+      "file_id": "mql",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-funnel/olist_marketing_qualified_leads_dataset.csv",
+      "sha256": "5537753b7549ce4068e52e2402c29f2773c5375fc0575520ae8f3f301f666573",
+      "bytes": 703836,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "file_id": "customers",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-ecommerce/olist_customers_dataset.csv",
+      "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "bytes": 9033957,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "file_id": "geolocation",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-ecommerce/olist_geolocation_dataset.csv",
+      "sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+      "bytes": 61273883,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "file_id": "items",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-ecommerce/olist_order_items_dataset.csv",
+      "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "bytes": 15438671,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "file_id": "payments",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-ecommerce/olist_order_payments_dataset.csv",
+      "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+      "bytes": 5777138,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "file_id": "reviews",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-ecommerce/olist_order_reviews_dataset.csv",
+      "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+      "bytes": 14451670,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "file_id": "orders",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-ecommerce/olist_orders_dataset.csv",
+      "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "bytes": 17654914,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "file_id": "products",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-ecommerce/olist_products_dataset.csv",
+      "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+      "bytes": 2379446,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "file_id": "sellers",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-ecommerce/olist_sellers_dataset.csv",
+      "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+      "bytes": 174703,
+      "delimiter": ","
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "file_id": "categories",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/olist-ecommerce/product_category_name_translation.csv",
+      "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+      "bytes": 2613,
+      "delimiter": ","
+    },
+    {
+      "source_id": "uci_online_shoppers",
+      "file_id": "sessions",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/online-shoppers/online_shoppers_intention.csv",
+      "sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+      "bytes": 1072063,
+      "delimiter": ","
+    },
+    {
+      "source_id": "uci_iranian_churn",
+      "file_id": "customers",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/iranian-churn/Customer Churn.csv",
+      "sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+      "bytes": 131728,
+      "delimiter": ","
+    },
+    {
+      "source_id": "uci_bank_marketing",
+      "file_id": "full",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/bank-marketing/bank-full.csv",
+      "sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+      "bytes": 4610348,
+      "delimiter": ";"
+    },
+    {
+      "source_id": "uci_bank_marketing",
+      "file_id": "additional_full",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/bank-marketing/bank-additional-full.csv",
+      "sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+      "bytes": 5834924,
+      "delimiter": ";"
+    },
+    {
+      "source_id": "kkbox",
+      "file_id": "sample_submission_v2",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/kkbox/csv/sample_submission_v2.csv",
+      "sha256": "99700c19be1aec0fb4afa731a65c22e4c5e5e87f6f863fdec4026cba89241374",
+      "bytes": 42651151,
+      "delimiter": ","
+    },
+    {
+      "source_id": "kkbox",
+      "file_id": "train_v2",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/kkbox/csv/train_v2.csv",
+      "sha256": "1f7590a3467174f5a147db3fb85dd1393074b6c13da0fd6e70af31bf37dee5cc",
+      "bytes": 45635134,
+      "delimiter": ","
+    },
+    {
+      "source_id": "kkbox",
+      "file_id": "sample_submission_zero",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/kkbox/csv/sample_submission_zero.csv",
+      "sha256": "d51b809e91b156b9d24ef8f75e56667230f7e92d010ff32bc76990e1cb9def5a",
+      "bytes": 45635134,
+      "delimiter": ","
+    },
+    {
+      "source_id": "kkbox",
+      "file_id": "train",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/kkbox/csv/train.csv",
+      "sha256": "14140a13139b9952686a85b70378c106da4cef43180a3cd50a2962ce64724767",
+      "bytes": 46667771,
+      "delimiter": ","
+    },
+    {
+      "source_id": "kkbox",
+      "file_id": "transactions_v2",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/kkbox/csv/transactions_v2.csv",
+      "sha256": "1d3015e32ed1661e9cfe813a9779b1b33e9d1d0829f1203633440045d4c6ea36",
+      "bytes": 115394513,
+      "delimiter": ","
+    },
+    {
+      "source_id": "kkbox",
+      "file_id": "members_v3",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/kkbox/csv/members_v3.csv",
+      "sha256": "5bacf7d28ee97b7f017feca8650f84169cfcd97bad8995e81344c41e31989edd",
+      "bytes": 427921437,
+      "delimiter": ","
+    },
+    {
+      "source_id": "kkbox",
+      "file_id": "user_logs_v2",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/kkbox/csv/user_logs_v2.csv",
+      "sha256": "0188c4111de1c4fa4dc3fb6253542f14e142e4d05bbf2f3a4c1c345f0014bdce",
+      "bytes": 1431465728,
+      "delimiter": ","
+    },
+    {
+      "source_id": "kkbox",
+      "file_id": "transactions",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/kkbox/csv/transactions.csv",
+      "sha256": "537c269140742fc74b28ba83941dff7b0ca00974dd48b80994948b8917adddef",
+      "bytes": 1729298376,
+      "delimiter": ","
+    },
+    {
+      "source_id": "kkbox",
+      "file_id": "user_logs",
+      "mode": "benchmark",
+      "verified": true,
+      "path": "raw/kkbox/csv/user_logs.csv",
+      "sha256": "32d83038c86f7974b8f346bb7da1876a186248aa42c74a432517e70cf514d729",
+      "bytes": 30514081415,
+      "delimiter": ","
+    }
+  ],
+  "enabled_training_projections": [
+    {
+      "source_id": "uci_online_shoppers",
+      "contract_id": "purchase_arrival_context",
+      "mode": "benchmark",
+      "rows": 12330,
+      "features": [
+        "SpecialDay",
+        "Month",
+        "OperatingSystems",
+        "Browser",
+        "Region",
+        "TrafficType",
+        "VisitorType",
+        "Weekend"
+      ],
+      "target": "Revenue",
+      "target_counts": {
+        "False": 10422,
+        "True": 1908
+      },
+      "input_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+      "split_policy": "stratified_signature_disjoint",
+      "constraints": "Historical arrival-context benchmark conditional on field timing; no live claim."
+    },
+    {
+      "source_id": "uci_online_shoppers",
+      "contract_id": "purchase_session_summary",
+      "mode": "benchmark",
+      "rows": 12330,
+      "features": [
+        "Administrative",
+        "Administrative_Duration",
+        "Informational",
+        "Informational_Duration",
+        "ProductRelated",
+        "ProductRelated_Duration",
+        "SpecialDay",
+        "Month",
+        "OperatingSystems",
+        "Browser",
+        "Region",
+        "TrafficType",
+        "VisitorType",
+        "Weekend"
+      ],
+      "target": "Revenue",
+      "target_counts": {
+        "False": 10422,
+        "True": 1908
+      },
+      "input_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+      "split_policy": "stratified_signature_disjoint",
+      "constraints": "Historical retrospective session-summary evaluation; no early-session claim."
+    },
+    {
+      "source_id": "uci_iranian_churn",
+      "contract_id": "telecom_churn_9month",
+      "mode": "benchmark",
+      "rows": 3150,
+      "features": [
+        "Call  Failure",
+        "Complains",
+        "Subscription  Length",
+        "Charge  Amount",
+        "Seconds of Use",
+        "Frequency of use",
+        "Frequency of SMS",
+        "Distinct Called Numbers",
+        "Tariff Plan"
+      ],
+      "target": "Churn",
+      "target_counts": {
+        "0": 2655,
+        "1": 495
+      },
+      "input_sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+      "split_policy": "stratified_signature_disjoint",
+      "constraints": "Use publisher first-nine-month features and month-12 endpoint; handle charge code 10 and call-count anomalies without rewriting raw data."
+    },
+    {
+      "source_id": "uci_bank_marketing",
+      "contract_id": "campaign_response_pre_contact",
+      "mode": "benchmark",
+      "rows": 45211,
+      "features": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "balance",
+        "housing",
+        "loan",
+        "pdays",
+        "previous",
+        "poutcome"
+      ],
+      "target": "y",
+      "target_counts": {
+        "no": 39922,
+        "yes": 5289
+      },
+      "input_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+      "split_policy": "chronological_60_20_20",
+      "constraints": "Use publisher row order, fit on development only, preserve prior-contact sentinel and unknown categories; demographic/financial sensitivity required."
+    }
+  ],
+  "unit_tests_passed": 11,
+  "legacy_entrypoints_disabled": 7,
+  "legacy_notebooks_read_only": 6,
+  "approved_active_models": 0,
+  "model_training_performed": false,
+  "operational_sources_approved": 0
+}

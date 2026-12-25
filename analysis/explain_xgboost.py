@@ -3,6 +3,14 @@
 Run after lead_scoring_cv.py: python analysis/explain_xgboost.py
 The five model/preprocessor pairs are never refit for this analysis.
 """
+
+# Archived 1.x code. Block execution before imports, reads or artifact loading.
+if __package__:
+    from .v2.eligibility import reject_legacy_pipeline
+else:
+    from v2.eligibility import reject_legacy_pipeline
+reject_legacy_pipeline("explain_xgboost")
+
 from pathlib import Path
 import json
 

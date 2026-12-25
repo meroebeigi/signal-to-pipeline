@@ -3,6 +3,14 @@
 Run after prepare_and_explore.py: python analysis/lead_scoring_cv.py
 This is a new cross-validation experiment on the existing education proxy.
 """
+
+# Archived 1.x code. Block execution before imports, reads or artifact loading.
+if __package__:
+    from .v2.eligibility import reject_legacy_pipeline
+else:
+    from v2.eligibility import reject_legacy_pipeline
+reject_legacy_pipeline("lead_scoring_cv")
+
 from pathlib import Path
 import copy
 import json

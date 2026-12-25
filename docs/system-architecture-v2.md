@@ -24,7 +24,7 @@ A workspace has an organization, one or more brands, membership roles and allowe
 | Workflow definitions and runs | Versioned structured graph, typed node contracts, execution/step status, error, idempotency, dry-run side-effect flag |
 | Customer health and analytics | Observed retention events, risk/forecast model scope, workflow recommendation and recorded action, source-level metrics and units |
 
-The next schema-design task will specify keys, foreign keys, PostgreSQL constraints, row/tenant policy, API contracts and migrations. An allowlist guard will default-deny unapproved dataset selections. Benchmarks and operational data use distinct stores or enforced source/workspace scopes.
+The next schema-design task will specify keys, foreign keys, PostgreSQL constraints, row/tenant policy, API contracts and migrations. The [implemented eligibility guard](phase-1-eligibility-guard.md) default-denies unapproved source, feature-contract, mode and model selections in the current research interfaces. Database/API services must invoke the same guard and enforce workspace authorization in Step 4 and later phases. Benchmarks and operational data use distinct stores or enforced source/workspace scopes.
 
 ## Tool and workflow boundaries
 

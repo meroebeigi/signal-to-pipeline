@@ -3,6 +3,14 @@
 Run: python analysis/customer_segmentation.py
 Input: cleaned source CSVs from prepare_and_explore.py.
 """
+
+# Archived 1.x code. Block execution before imports, reads or artifact loading.
+if __package__:
+    from .v2.eligibility import reject_legacy_pipeline
+else:
+    from v2.eligibility import reject_legacy_pipeline
+reject_legacy_pipeline("customer_segmentation")
+
 from pathlib import Path
 import json
 import joblib

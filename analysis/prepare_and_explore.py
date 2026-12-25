@@ -3,6 +3,14 @@
 Run from any directory: python analysis/prepare_and_explore.py
 Raw and row-level processed data remain local; aggregate results can be shared.
 """
+
+# Archived 1.x code. Block execution before imports, reads or artifact loading.
+if __package__:
+    from .v2.eligibility import reject_legacy_pipeline
+else:
+    from v2.eligibility import reject_legacy_pipeline
+reject_legacy_pipeline("prepare_and_explore")
+
 from pathlib import Path
 import hashlib
 import json

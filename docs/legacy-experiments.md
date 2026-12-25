@@ -1,6 +1,6 @@
 # Signal to Pipeline 1.x — Historical experiments (superseded)
 
-This index preserves reproducibility and prior design decisions. These experiments and the fictional demo are not approved evidence for Signal to Pipeline 2.0. The active requirements and model eligibility policy are in the [2.0 plan](signal-to-pipeline-v2-plan.md) and [source registry](../data/dataset-registry-v2.json). Existing notebooks and scripts can be studied as historical work but are not an active training workflow.
+This index preserves reproducibility and prior design decisions. These experiments and the fictional demo are not approved evidence for Signal to Pipeline 2.0. The active requirements and model eligibility policy are in the [2.0 plan](signal-to-pipeline-v2-plan.md) and [source registry](../data/dataset-registry-v2.json). Step 3 enforces this separation in code. The seven legacy Python entry points reject execution and imports, and the six notebooks display historical aggregate results, figures and metadata only. Direct model deserialization and training calls have been removed from the notebooks. The archived method implementations remain available for study and careful reuse in reviewed 2.0 code. See the [executable guard](phase-1-eligibility-guard.md) and [empty active model registry](../models/v2/registry.json).
 
 | Legacy document or component | Disposition |
 |---|---|

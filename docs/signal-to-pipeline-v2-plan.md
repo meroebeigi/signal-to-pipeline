@@ -86,7 +86,7 @@ The user-provided 28-item plan is the authoritative roadmap. Checkpoints below a
 
 - [x] Revise project requirements and architecture plan.
 - [x] Complete provenance, license and data-quality audit for the six available historical benchmark sources. Each source retains its documented eligibility conditions. Authorized operational company data will require an independent audit.
-- [ ] Remove synthetic and unverified datasets from active pipeline selection; enforce allowlist/mode in executable ingestion and model loading.
+- [x] Remove synthetic and unverified datasets from active pipeline selection and enforce source/contract/mode allowlisting and model-loading compatibility in current executable research interfaces. See [eligibility guard](phase-1-eligibility-guard.md).
 - [ ] Implement detailed multi-company database design and data contracts.
 
 ### Phase 2 — Machine learning and data science

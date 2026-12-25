@@ -4,6 +4,14 @@ Run: python analysis/intent_classification.py
 Source instructions are retained locally; aggregate metrics and model artifacts
 are shareable without source messages.
 """
+
+# Archived 1.x code. Block execution before imports, reads or artifact loading.
+if __package__:
+    from .v2.eligibility import reject_legacy_pipeline
+else:
+    from v2.eligibility import reject_legacy_pipeline
+reject_legacy_pipeline("intent_classification")
+
 from pathlib import Path
 import hashlib
 import json
