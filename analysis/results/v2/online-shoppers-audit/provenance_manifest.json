@@ -1,0 +1,13 @@
+{
+  "publisher": "UCI Machine Learning Repository",
+  "dataset_doi": "10.24432/C5F88Q",
+  "publisher_url": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+  "publisher_license": "CC BY 4.0",
+  "donated": "2018-08-30",
+  "archive_sha256": "2972e6184d3ad7beaaa831d9fc2b059dc3ee29df69d1ec593c466a5cd8485d14",
+  "archive_bytes": 1072219,
+  "member": "online_shoppers_intention.csv",
+  "member_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+  "member_bytes": 1072063,
+  "local_extracted_match": true
+}

@@ -8,7 +8,7 @@ The fictional/hybrid-synthetic datasets and unverified X Education source are ex
 |---|---|---|
 | Olist Marketing Funnel | Olist states that these are sampled, anonymized real seller acquisition records | Audited; restricted private noncommercial benchmark; public release rights pending |
 | Olist E-commerce | Olist states that these are anonymized real marketplace orders | Audited; restricted private noncommercial benchmark; public release rights pending |
-| UCI Online Shoppers | Public real retail purchase benchmark | Existing local file; independent 2.0 audit pending |
+| UCI Online Shoppers | Public real retail purchase benchmark | Audited; independent historical session purchase benchmark, CC BY 4.0; live prediction requires event-time data |
 | UCI Iranian Churn | Telecom dataset with first-nine-month features and month-12 outcome | Existing local file; independent 2.0 audit pending |
 | UCI Bank Marketing | Real Portuguese bank telephone campaign records | Audited; independent historical response benchmark, CC BY 4.0; scope and privacy review for publication |
 | KKBox | Donated subscription churn competition data | Access, competition terms and allowed reuse pending; no download attempted |
@@ -16,7 +16,7 @@ The fictional/hybrid-synthetic datasets and unverified X Education source are ex
 
 Sources: [Olist Funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist), [Olist E-commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), [Online Shoppers](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset), [Iranian Churn](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset), [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), [KKBox](https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge).
 
-Publisher metadata retrieved directly from the Kaggle dataset view API lists CC BY-NC-SA 4.0 for each Olist dataset. The archives and original metadata are stored locally under data/raw. They are intended as noncommercial research benchmarks; verify rights for public-facing derived artifacts and any commercial use before release. Bank Marketing license and attribution are verified in its audit. Remaining UCI license/attribution and KKBox competition terms must be included in their audits. No source raw records are committed.
+Publisher metadata retrieved directly from the Kaggle dataset view API lists CC BY-NC-SA 4.0 for each Olist dataset. The archives and original metadata are stored locally under data/raw. They are intended as noncommercial research benchmarks; verify rights for public-facing derived artifacts and any commercial use before release. Bank Marketing and Online Shoppers license and attribution are verified in their audits. Remaining UCI license/attribution and KKBox competition terms must be included in their audits. No source raw records are committed.
 
 ## Newly downloaded records
 
@@ -35,6 +35,7 @@ Publisher metadata retrieved directly from the Kaggle dataset view API lists CC 
 | Olist category name translation | 71 | 2 |
 | Bank Marketing full | 45,211 | 17 |
 | Bank Marketing additional full | 41,188 | 21 |
+| Online Shoppers | 12,330 | 18 |
 
 Archive checksums are recorded in the source registry. Bank full and bank-additional-full are alternative editions, not independent customer populations to join.
 
@@ -52,6 +53,10 @@ Archive checksums are recorded in the source registry. Bank full and bank-additi
 
 See the [completed Bank Marketing audit](../docs/phase-1-bank-marketing-data-audit.md). Select bank-full.csv as the primary historical response benchmark. All four archive editions were audited. The smaller files are fully contained in their corresponding full editions. Retain unknown categories, exclude realized call duration and last-contact fields from the conservative baseline, and use the publisher’s chronological row order for evaluation. Customer IDs and exact timestamps are unavailable.
 
+## Completed Online Shoppers audit
+
+See the [completed Online Shoppers audit](../docs/phase-1-online-shoppers-data-audit.md). Historical retail sessions have 1,908 recorded purchases and no parsed missing cells. The 125 exact duplicate rows are reported without inferring duplicate customers. Use group-disjoint input signatures and separate arrival-context and retrospective session-summary contracts. Exclude transaction-derived PageValues and analytics with unverified calculation windows from primary features. Event timestamps and identities are unavailable.
+
 ## Excluded and pending source decisions
 
 - X Education: source origin remains unverified. Historical education models, XGBoost/SHAP and lead segmentation are not active model evidence.
@@ -62,4 +67,4 @@ See the [completed Bank Marketing audit](../docs/phase-1-bank-marketing-data-aud
 
 ## Next audit actions
 
-Completed audits: [Olist](../docs/phase-1-olist-data-audit.md) and [Bank Marketing](../docs/phase-1-bank-marketing-data-audit.md). Repeat per-file hashes, column distributions, null/key checks, source rights review, row-grain contracts, feature windows and outcome definitions for the remaining sources. Implement an ingestion/model eligibility guard so new pipelines cannot select synthetic or unverified inputs. Confirm KKBox access and terms and collect authorized real B2B messages and company records; if unavailable, record that limitation, do not fabricate substitutes.
+Completed audits: [Olist](../docs/phase-1-olist-data-audit.md), [Bank Marketing](../docs/phase-1-bank-marketing-data-audit.md) and [Online Shoppers](../docs/phase-1-online-shoppers-data-audit.md). Repeat per-file hashes, column distributions, null/key checks, source rights review, row-grain contracts, feature windows and outcome definitions for the remaining sources. Implement an ingestion/model eligibility guard so new pipelines cannot select synthetic or unverified inputs. Confirm KKBox access and terms and collect authorized real B2B messages and company records; if unavailable, record that limitation, do not fabricate substitutes.

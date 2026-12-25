@@ -35,11 +35,16 @@
     },
     {
       "id": "uci_online_shoppers",
-      "status": "verified_real_benchmark_audit_pending",
-      "files": ["raw/online-shoppers/online_shoppers_intention.csv"],
+      "status": "audited_independent_research_benchmark",
+      "files": ["raw/online-shoppers/source.zip", "raw/online-shoppers/online_shoppers_intention.csv"],
       "source": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
       "publisher_license": "CC BY 4.0",
-      "purpose": "Independent retail purchase prediction benchmark",
+      "purpose": "Independent historical retail session purchase benchmark; conservative arrival-context and retrospective session-summary contracts exclude leakage-prone analytics",
+      "sha256": "2972e6184d3ad7beaaa831d9fc2b059dc3ee29df69d1ec593c466a5cd8485d14",
+      "csv_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+      "audit_document": "../docs/phase-1-online-shoppers-data-audit.md",
+      "public_release_eligibility": "license_permits_attributed_reuse_subject_to_artifact_privacy_and_scope_review",
+      "training_eligibility": "eligible_independent_historical_purchase_benchmark_with_feature_contract_and_signature_disjoint_evaluation_live_prediction_requires_event_history",
       "operational": false
     },
     {

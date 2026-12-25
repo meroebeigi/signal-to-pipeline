@@ -1,0 +1,4 @@
+contract,input_fields,distinct_signatures,repeated_rows_after_first,rows_in_repeated_signatures,conflicting_outcome_signatures,rows_in_conflicting_signatures
+all_17_inputs,17,12205,125,201,0,0
+session_behavior_and_context_without_analytics,14,12199,131,210,0,0
+arrival_context_only,8,4745,7585,9431,744,5676

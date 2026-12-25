@@ -1,0 +1,28 @@
+{
+  "rows": 12330,
+  "columns": 18,
+  "input_features": 17,
+  "missing_cells": 0,
+  "positive": 1908,
+  "negative": 10422,
+  "positive_pct": 15.4745,
+  "exact_duplicate_rows_after_first": 125,
+  "rows_in_exact_duplicate_groups": 201,
+  "duplicate_positive_rows_after_first": 0,
+  "unexpected_month_values": 0,
+  "missing_month_categories": [
+    "Jan",
+    "Apr"
+  ],
+  "negative_count_or_duration_rows": 0,
+  "noninteger_count_rows": 0,
+  "invalid_rate_or_special_day_rows": 0,
+  "negative_page_value_rows": 0,
+  "bounce_rate_above_exit_rate": 175,
+  "all_page_counts_zero": 6,
+  "all_page_durations_zero": 720,
+  "page_value_zero": 9600,
+  "page_value_zero_positive": 370,
+  "page_value_positive": 2730,
+  "page_value_positive_purchasers": 1538
+}
