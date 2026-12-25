@@ -1,0 +1,65 @@
+# Signal to Pipeline 2.0 — Active source inventory and preliminary audit
+
+The fictional/hybrid-synthetic datasets and unverified X Education source are excluded from active model evaluation/training under the revised data policy. See the [machine-readable source registry](dataset-registry-v2.json). Eligibility here means verified provenance for a proposed benchmark after the remaining audit, not permission for commercial use or public sharing. No 2.0 training has occurred.
+
+## Source verification
+
+| Source | Primary provenance and scope | Status |
+|---|---|---|
+| Olist Marketing Funnel | Olist states that these are sampled, anonymized real seller acquisition records | Downloaded; primary provenance verified; full analysis/licensing review pending |
+| Olist E-commerce | Olist states that these are anonymized real marketplace orders | Downloaded; primary provenance verified; full analysis/licensing review pending |
+| UCI Online Shoppers | Public real retail purchase benchmark | Existing local file; independent 2.0 audit pending |
+| UCI Iranian Churn | Telecom dataset with first-nine-month features and month-12 outcome | Existing local file; independent 2.0 audit pending |
+| UCI Bank Marketing | Real Portuguese bank telephone campaign records | Downloaded; primary provenance verified; full audit pending |
+| KKBox | Donated subscription churn competition data | Access, competition terms and allowed reuse pending; no download attempted |
+| Authorized company data and labelled messages | Real company CRM, GA4, campaign activity, customer messages and pilots | Access and documented authorization pending |
+
+Sources: [Olist Funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist), [Olist E-commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), [Online Shoppers](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset), [Iranian Churn](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset), [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), [KKBox](https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge).
+
+Publisher metadata retrieved directly from the Kaggle dataset view API lists CC BY-NC-SA 4.0 for each Olist dataset. The archives and original metadata are stored locally under data/raw. They are intended as noncommercial research benchmarks; verify rights for public-facing derived artifacts and any commercial use before release. UCI license/attribution and KKBox competition terms must be included in the complete audit. No source raw records are committed.
+
+## Newly downloaded records
+
+| Source file | Rows | Fields |
+|---|---:|---:|
+| Olist marketing qualified leads | 8,000 | 4 |
+| Olist closed deals | 842 | 14 |
+| Olist customers | 99,441 | 5 |
+| Olist orders | 99,441 | 8 |
+| Olist order items | 112,650 | 7 |
+| Olist order payments | 103,886 | 5 |
+| Olist reviews | 99,224 | 7 |
+| Olist products | 32,951 | 9 |
+| Olist sellers | 3,095 | 4 |
+| Olist geolocation | 1,000,163 | 5 |
+| Olist category name translation | 71 | 2 |
+| Bank Marketing full | 45,211 | 17 |
+| Bank Marketing additional full | 41,188 | 21 |
+
+Archive checksums are recorded in the source registry. Bank full and bank-additional-full are alternative editions, not independent customer populations to join.
+
+## Preliminary Olist relationship check
+
+- All 8,000 marketing-qualified lead IDs and all 842 recorded closed-deal MQL IDs are unique. Every closed-deal MQL exists in the source lead table.
+- 380 of the 842 closed-deal seller IDs appear in the published commerce seller table. Unmatched records must stay unmatched; commerce coverage is partial.
+- All 112,650 order-item seller IDs match the seller table.
+- MQL first contact ranges 2017-06-14 through 2018-05-31. Recorded wins range 2017-12-05 through 2018-11-14.
+- The funnel MQL table has four fields, including ID, contact date, landing page and origin. Most firmographics in closed deals are only observed for recorded wins; using them to predict all MQL outcomes would introduce major selection/outcome leakage. Use only prospectively available inputs and clearly define an outcome observation window. No recorded win is not automatically a confirmed loss.
+- Olist commerce joins are within the documented source context via seller_id, order_id and product_id. Respect order-item grain: aggregate payments/reviews to the intended grain before combining; avoid multiplying values in one-to-many joins. Geolocation has 261,831 repeated full rows and needs review if used.
+- Reviews contain anonymization substitutions; do not treat replaced company/partner names as factual records. Do not treat unlabelled reviews as real B2B intent labels.
+
+## Preliminary Bank Marketing check
+
+The full CSV contains 45,211 examples and 17 fields including target y. The additional full CSV contains 41,188 examples and 21 fields, with 12 exact repeated full rows. Select one edition for an independent experiment. Outcome is telephone campaign response (term-deposit subscription). Exclude call duration for a pre-contact prediction; evaluate date-ordered splits where documented and retain unknowns as unknown.
+
+## Excluded and pending source decisions
+
+- X Education: source origin remains unverified. Historical education models, XGBoost/SHAP and lead segmentation are not active model evidence.
+- Maven CRM: fictional. Historical CRM/K-means/EDA and fictional browser records are not current platform data.
+- Bitext: hybrid synthetic. Historical intent classifier and fictional test cases are retired from active model inference/evaluation.
+- Synthetic SaaS Churn: excluded. No churn model was trained before the 2.0 revision.
+- Public GA4 obfuscated sample: Google documents placeholder values and limited consistency; use authorized actual company GA4 exports instead. [Google documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset).
+
+## Next audit actions
+
+Complete per-file hashes, column distributions, null/key checks, source rights review, row-grain contracts, approved feature windows and outcome definitions. Implement an ingestion/model eligibility guard so new pipelines cannot select synthetic or unverified inputs. Confirm KKBox access and terms and collect authorized real B2B messages and company records; if unavailable, record that limitation, do not fabricate substitutes.

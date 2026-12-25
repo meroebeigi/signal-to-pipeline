@@ -1,0 +1,139 @@
+# Signal to Pipeline 2.0 — Product plan and implementation roadmap
+
+## Vision
+
+AI-powered B2B marketing automation and revenue intelligence: acquire, understand, engage, convert, retain and optimize using traceable business records. The platform targets B2B organizations across industries, including SaaS, manufacturing, consulting, enterprise technology, professional services and subscription businesses. Users are Marketing, Sales, Business Development, Partnerships, RevOps, Customer Success, Business Owners and Administrators. Workspaces configure their own brands, ICP, lifecycle definitions, qualification rules and approval workflows.
+
+The application can serve multiple industries. Models are approved for a particular data source, feature schema, observation window and business outcome. A model validated on a consumer dataset is a scientific benchmark, not verified B2B deployment evidence.
+
+## Mandatory data policy
+
+- Use only real, authorized historical or operational business records with traceable provenance and permitted use. Preserve original source identifiers within their authorized workspace.
+- No synthetic customer, financial, campaign or CRM records, no synthetic evaluation scenarios, and no fabricated values to complete missing business information. No SMOTE or artificially generated training samples. Unknown fields remain unknown; any learned numerical preprocessing used for modelling must be documented without rewriting business records.
+- Join records only via documented keys within a common business/source context. Do not mix identities or revenue across independent datasets.
+- Historical benchmarks, restricted integration tests and authorized company pilots are separate environments. The active application must refuse to train on ineligible sources.
+- AI may generate outreach and recommendations grounded in approved source evidence. Scores, observed intent and forecasts come from compatible evaluated models or explicit rules, with provenance and uncertainty.
+- Human approval and checked channel eligibility precede external outreach. Automatic follow-up prepares drafts, then waits for approval.
+- Public deployment shows permitted anonymized historical data and aggregates only, with fictional records removed from the current product. Live credentials, personal prospect information and private company records remain restricted to authorized users.
+- Claims of commercial impact require measured pilot results. Benchmark classification performance cannot establish real sales or retention lift.
+
+## Current vs legacy work
+
+Original code, reports and figures remain intact for reproducibility. The [legacy index](legacy-experiments.md) records the first version's evidence status. The [2.0 source registry](../data/dataset-registry-v2.json) governs new data use. Olist Funnel and E-commerce, UCI Iranian Churn and Online Shoppers, UCI Bank Marketing, and KKBox after access/terms review are proposed real-world benchmarks. Olist is sampled/anonymized real commercial data, licensed CC BY-NC-SA 4.0 according to publisher metadata; treat it as noncommercial benchmark material and verify publication/redistribution terms before public deployment. Actual company data is required for validated B2B operation.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    HIST["Authorized historical datasets"] --> ING["Ingestion & validation"]
+    CSV["Company CSV / CRM / GA4"] --> ING
+    APIS["Apollo / Clay / Lemlist"] --> ING
+    ING --> DATA["Workspace-isolated CRM, warehouse and feature layer"]
+    DATA --> ML["Model registry & compatible predictive models"]
+    DATA --> AG["AI workflow and business intelligence engine"]
+    ML --> AG
+    AG --> APPROVE["Review, rules and permission checks"]
+    APPROVE --> APP["Application: CRM, ABM, workflows, campaigns, sales, customer health, analytics"]
+    APPROVE --> EXEC["Approved external campaign execution"]
+    EXEC --> ING
+```
+
+See the [2.0 architecture and data contracts](system-architecture-v2.md) for the proposed implementation.
+
+## Predictive and analytical engine
+
+| Capability | Methods | Data | Evaluation |
+|---|---|---|---|
+| Customer segmentation | K-means, RFM, hierarchical clustering | Olist seller and transaction data | Silhouette, cluster stability, interpretable segment profiles |
+| Lead scoring | Logistic regression, Random Forest, XGBoost, MLP | Olist Funnel; X Education only if provenance verified | PR-AUC, precision@K, lift; time/cutoff and missing outcome checks |
+| Conversion prediction | Logistic regression, XGBoost, MLP | UCI Online Shoppers, Olist Funnel | PR-AUC, F1, calibration |
+| Intent classification | TF-IDF, logistic regression, transformer | Authorized labelled, anonymized real customer inquiries/sales replies | Macro F1, per-class results, unknown/out-of-domain review |
+| Churn | Logistic regression, Random Forest, XGBoost | UCI Iranian Churn; KKBox if accessible/permitted | PR-AUC, recall, precision, calibrated risk |
+| Revenue forecasting | Seasonal baseline, ETS, lag-based XGBoost | Olist transaction history | Rolling-origin MAE, WAPE, prediction interval coverage |
+| Campaign response | Logistic regression, XGBoost | UCI Bank Marketing; real Lemlist outcomes when sufficient | PR-AUC, lift, calibration, pre-contact leakage check |
+| Explainability | Native TreeSHAP and appropriate model-specific methods | Each separately evaluated model | Additive contribution consistency, uncertainty, source and feature compatibility |
+
+Every Model Lab report must identify fit/validation/test data, feature windows, outcome boundary, model version, validation method, metrics/variability, model explanation where applicable, limitations and supported input schema.
+
+## Product workspaces and AI capabilities
+
+| Workspace | Main purpose |
+|---|---|
+| Overview | Real business KPIs, pipeline, priority tasks; empty state until authorized data arrives |
+| CRM | Company/account/contact records, import jobs, activities and opportunities |
+| ICP & ABM | Analyze actual successful customers, build reviewed target criteria, prioritize accounts |
+| Prospect discovery | Apollo search, Clay enrichment, verified source traceability |
+| Campaigns | Draft personalized outreach, approval queue, Lemlist campaign activity and measured results |
+| Workflow Studio | Natural-language to editable validated workflow; triggers, conditions, APIs, ML, AI, delays, approvals and history |
+| Sales Pipeline | Configurable stages, qualification, Sales handoffs and recorded opportunities |
+| Customer Health | Compatible churn models, risk indicators, reviewed retention recommendations |
+| Model Lab | Registry, training/evaluation, model cards, performance and explainability |
+| Revenue Analytics | Actual revenue, pipeline, attribution, campaign outcomes and forecasts |
+| Integrations | Credential status, imports, provider activity, retries and synchronization |
+| Settings | Tenant/workspace/brand configuration, roles, permissions and audit logs |
+
+AI services generate evidence-backed ICP suggestions, account recommendations, individual messages, approved follow-up drafts, workflow definitions, retention suggestions and campaign improvements. A visual workflow builder validates a constrained structured workflow schema, supports versioning and dry runs on authorized real records without side effects. AI output does not create historical facts or invent model results.
+
+## Proposed technology direction
+
+Retain FastAPI and reusable Python analysis. Move the final platform toward React/TypeScript with Tailwind and React Flow for interactive workflows; PostgreSQL, SQLAlchemy and Alembic for tenant data; Pandas/Polars/SQL; Scikit-learn, XGBoost, PyTorch; Statsmodels for forecasting; an internal registry; structured-output LLM tools; Celery/Redis background execution; Plotly/Recharts; Docker, Pytest and GitHub Actions. This is a proposed 2.0 direction pending implementation validation, not a completed migration.
+
+## Six-phase implementation roadmap
+
+The user-provided 28-item plan is the authoritative roadmap. Checkpoints below are pending until their implementation and verification are evidenced. The prior 1.x work is reusable methodology, not completion of 2.0 requirements.
+
+### Phase 1 — Scope and data architecture
+
+- [x] Revise project requirements and architecture plan.
+- [ ] Complete provenance, license and data-quality audit for the approved training sources.
+- [ ] Remove synthetic and unverified datasets from active pipeline selection; enforce allowlist/mode in executable ingestion and model loading.
+- [ ] Implement detailed multi-company database design and data contracts.
+
+### Phase 2 — Machine learning and data science
+
+- [ ] Retrain customer segmentation and lead scoring using Olist (and X Education only after provenance verification).
+- [ ] Implement conversion and campaign response prediction.
+- [ ] Implement Iranian Churn and, if access and research use are approved, KKBox models.
+- [ ] Develop revenue forecasting.
+- [ ] Collect authorized real labelled messages and train NLP; if unavailable, show real-data collection requirement rather than fabricated evaluation.
+- [ ] Integrate SHAP and Model Lab registry with source-compatible models.
+
+### Phase 3 — Core application
+
+- [ ] Create PostgreSQL database and FastAPI services.
+- [ ] Implement authentication and company workspaces.
+- [ ] Build CRM and sales pipeline interfaces.
+- [ ] Integrate validated predictive models.
+- [ ] Connect Apollo and Clay.
+
+### Phase 4 — AI automation
+
+- [ ] Develop ICP generation and ABM assistant.
+- [ ] Implement personalized outreach and approval queue.
+- [ ] Connect Lemlist and campaign feedback.
+- [ ] Develop automatic follow-up draft and retention recommendations.
+- [ ] Build AI visual workflow editor.
+
+### Phase 5 — Revenue intelligence
+
+- [ ] Build marketing and sales dashboards.
+- [ ] Integrate churn alerts and revenue forecasts.
+- [ ] Add campaign optimization recommendations.
+- [ ] Implement source and model compatibility checks.
+
+### Phase 6 — Testing and deployment
+
+- [ ] Validate on independent eligible real datasets.
+- [ ] Conduct authorized B2B company pilots.
+- [ ] Test permissions, integrations and workflow safeguards.
+- [ ] Deploy application and prepare portfolio documentation.
+
+First complete vertical integration: Apollo prospect discovery → Clay enrichment → qualification using verified signals and compatible models/rules → AI outreach draft → human approval → authorized Lemlist execution → real campaign activity and analytics. Progress must remain demonstrable without inventing results. If a necessary provider is unavailable, the integration status remains pending and the application can operate on permitted imported records.
+
+## Test environments and blockers
+
+1. Historical benchmark workspaces: independent real-source evaluations, read-only by default and noncommercial where required.
+2. Restricted integration workspace: authorized API access, credential handling, credit budgets, explicit approval, deduplication, retries, provider event verification.
+3. Authorized real-company pilots: business-specific permission, compatible input data, observed outcomes, audit logs, impact evaluation.
+
+Still outstanding: full source/license eligibility audit, X Education origin verification, KKBox access and terms, authorized real NLP labels/GA4 exports, actual Apollo/Clay/Lemlist credentials and permissions, and real-company pilot access. Public release rights must be checked for each benchmark or derived artifact.

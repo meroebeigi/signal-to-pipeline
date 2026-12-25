@@ -1,0 +1,119 @@
+{
+  "policy_version": "2.0",
+  "default": "deny_unregistered_or_ineligible_sources",
+  "synthetic_data_allowed": false,
+  "operational_training_requires_authorized_real_business_data": true,
+  "note": "Planning registry. An executable ingestion/model compatibility guard remains pending. Benchmark eligibility is separate from rights to publish or deploy.",
+  "sources": [
+    {
+      "id": "olist_funnel",
+      "status": "verified_real_benchmark_audit_pending",
+      "files": ["raw/olist-funnel/source.zip"],
+      "source": "https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist",
+      "publisher_license": "CC BY-NC-SA 4.0",
+      "purpose": "Noncommercial research benchmark for seller acquisition and conversion; review public artifact rights separately",
+      "sha256": "d476efe8d16ab267ce10535859ed3dd2d6e186bbb50c9d405a1e7bc05c200171",
+      "join_context": "olist",
+      "operational": false
+    },
+    {
+      "id": "olist_ecommerce",
+      "status": "verified_real_benchmark_audit_pending",
+      "files": ["raw/olist-ecommerce/source.zip"],
+      "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+      "publisher_license": "CC BY-NC-SA 4.0",
+      "purpose": "Noncommercial research benchmark for segmentation, transaction analysis and forecasting; review public artifact rights separately",
+      "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+      "join_context": "olist",
+      "operational": false
+    },
+    {
+      "id": "uci_online_shoppers",
+      "status": "verified_real_benchmark_audit_pending",
+      "files": ["raw/online-shoppers/online_shoppers_intention.csv"],
+      "source": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+      "publisher_license": "CC BY 4.0",
+      "purpose": "Independent retail purchase prediction benchmark",
+      "operational": false
+    },
+    {
+      "id": "uci_iranian_churn",
+      "status": "verified_real_benchmark_audit_pending",
+      "files": ["raw/iranian-churn/Customer Churn.csv"],
+      "source": "https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset",
+      "publisher_license": "Review original terms and attribution before publication",
+      "purpose": "Telecommunications churn benchmark with first nine months of aggregate features and later outcome",
+      "sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+      "operational": false
+    },
+    {
+      "id": "uci_bank_marketing",
+      "status": "verified_real_benchmark_audit_pending",
+      "files": ["raw/bank-marketing/source.zip"],
+      "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+      "publisher_license": "Review original terms and attribution before publication",
+      "purpose": "Independent telephone campaign response benchmark; exclude post-contact duration",
+      "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+      "operational": false
+    },
+    {
+      "id": "kkbox",
+      "status": "pending_access_and_terms",
+      "source": "https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge",
+      "purpose": "Independent subscription renewal/churn benchmark",
+      "operational": false
+    },
+    {
+      "id": "x_education",
+      "status": "blocked_provenance_unverified",
+      "files": ["raw/lead-scoring/Leads.csv"],
+      "source": "https://www.kaggle.com/datasets/ashydv/leads-dataset",
+      "purpose": "Legacy education enrollment experiments only",
+      "operational": false
+    },
+    {
+      "id": "maven_crm_sales",
+      "status": "excluded_fictional",
+      "files": ["raw/crm-sales/source.zip"],
+      "source": "https://mavenanalytics.io/data-playground/crm-sales-opportunities",
+      "purpose": "Legacy only",
+      "operational": false
+    },
+    {
+      "id": "synthetic_saas_churn",
+      "status": "excluded_synthetic",
+      "files": ["raw/saas-churn/source.zip"],
+      "source": "https://www.kaggle.com/datasets/mpsynthetics/b2b-saas-churn-dataset",
+      "purpose": "Legacy inventory only; no model trained",
+      "operational": false
+    },
+    {
+      "id": "bitext_intent",
+      "status": "excluded_hybrid_synthetic",
+      "files": ["raw/support-intent/intent.csv"],
+      "source": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "purpose": "Legacy NLP methodology only",
+      "operational": false
+    },
+    {
+      "id": "fictional_intent_scenarios",
+      "status": "excluded_fictional",
+      "files": ["demo/b2b_intent_scenarios.csv"],
+      "purpose": "Legacy illustrative exercise only",
+      "operational": false
+    },
+    {
+      "id": "ga4_public_obfuscated_demo",
+      "status": "excluded_obfuscated_placeholders",
+      "source": "https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset",
+      "purpose": "Not eligible for 2.0 training",
+      "operational": false
+    },
+    {
+      "id": "authorized_company_data",
+      "status": "pending_authorized_access",
+      "purpose": "Company-specific CRM, GA4 exports, customer messages, campaign outcomes and pilots; verify rights, schema and observation window",
+      "operational": false
+    }
+  ]
+}
