@@ -1,0 +1,7 @@
+edition,partition,start_row_zero_based,end_row_exclusive,rows,positive,positive_pct,first_month,last_month
+bank-full.csv,train,0,27126,27126,1367,5.0394,may,nov
+bank-full.csv,validation,27126,36168,9042,1066,11.7894,nov,may
+bank-full.csv,test,36168,45211,9043,2856,31.5824,may,nov
+bank-additional-full.csv,train,0,24712,24712,1188,4.8074,may,nov
+bank-additional-full.csv,validation,24712,32950,8238,912,11.0706,nov,may
+bank-additional-full.csv,test,32950,41188,8238,2540,30.8327,may,nov

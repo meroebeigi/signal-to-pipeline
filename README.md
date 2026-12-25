@@ -8,6 +8,7 @@ AI-powered B2B marketing automation and revenue intelligence platform. The revis
 - [Proposed architecture and data contracts](docs/system-architecture-v2.md)
 - [Real-data inventory and audit status](data/V2_DATA_INVENTORY.md)
 - [Phase 1 Step 2: completed Olist audit](docs/phase-1-olist-data-audit.md)
+- [Phase 1 Step 2: completed Bank Marketing audit](docs/phase-1-bank-marketing-data-audit.md)
 - [Dataset eligibility registry](data/dataset-registry-v2.json)
 - [Legacy 1.x experiments and disposition](docs/legacy-experiments.md)
 
@@ -15,4 +16,4 @@ The active policy excludes fictional/synthetic records and unverified sources. H
 
 ## Current milestone
 
-Phase 1: revise scope/architecture (complete as a plan); Olist provenance/quality/eligibility audit complete; finish the remaining source audits, enforce source eligibility in pipelines and design the multi-company database/API contracts before retraining. The first operational vertical workflow is approved prospect discovery → enrichment → qualification → AI outreach draft → human approval → authorized execution → actual campaign analytics.
+Phase 1: revise scope/architecture (complete as a plan); Olist and Bank Marketing provenance/quality/eligibility audits complete; finish the remaining source audits, enforce source eligibility in pipelines and design the multi-company database/API contracts before retraining. The first operational vertical workflow is approved prospect discovery â†’ enrichment â†’ qualification â†’ AI outreach draft â†’ human approval â†’ authorized execution â†’ actual campaign analytics.

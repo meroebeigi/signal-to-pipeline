@@ -54,12 +54,15 @@
     },
     {
       "id": "uci_bank_marketing",
-      "status": "verified_real_benchmark_audit_pending",
+      "status": "audited_independent_research_benchmark",
       "files": ["raw/bank-marketing/source.zip"],
       "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
-      "publisher_license": "Review original terms and attribution before publication",
-      "purpose": "Independent telephone campaign response benchmark; exclude post-contact duration",
+      "publisher_license": "CC BY 4.0",
+      "purpose": "Independent historical telephone campaign response benchmark; bank-full.csv is primary; exclude post-contact and last-contact fields from conservative baseline",
       "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+      "audit_document": "../docs/phase-1-bank-marketing-data-audit.md",
+      "public_release_eligibility": "license_permits_attributed_reuse_subject_to_artifact_privacy_and_scope_review",
+      "training_eligibility": "eligible_independent_response_benchmark_with_prospective_feature_contract_and_chronological_evaluation",
       "operational": false
     },
     {

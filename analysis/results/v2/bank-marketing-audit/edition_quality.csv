@@ -1,0 +1,5 @@
+edition,rows,columns,null_cells,unknown_cells,rows_with_unknown,exact_duplicate_rows_after_first,duplicate_feature_rows_after_first,positive,negative,positive_pct,never_contacted_sentinel,sentinel_rows,sentinel_with_previous_contacts,non_sentinel_with_zero_previous,duration_zero,duration_zero_positive,invalid_nonnegative_counts,campaign_less_than_one,unexpected_negative_pdays,age_under_18,invalid_month,invalid_day,feature_groups_with_conflicting_outcome
+bank-full.csv,45211,17,0,52124,37369,0,0,5289,39922,11.6985,-1,36954,0,0,3,0,0,0,0,0,0,0,0
+bank.csv,4521,17,0,5254,3757,0,0,521,4000,11.524,-1,3705,0,0,0,0,0,0,0,0,0,0,0
+bank-additional-full.csv,41188,21,0,12718,10700,12,12,4640,36548,11.2654,999,39673,4110,0,4,0,0,0,0,5,0,0,0
+bank-additional.csv,4119,21,0,1230,1029,0,0,451,3668,10.9493,999,3959,436,0,1,0,0,0,0,0,0,0,0

@@ -1,4 +1,4 @@
-# Signal to Pipeline 2.0 — Active source inventory and preliminary audit
+# Signal to Pipeline 2.0 â€” Active source inventory and preliminary audit
 
 The fictional/hybrid-synthetic datasets and unverified X Education source are excluded from active model evaluation/training under the revised data policy. See the [machine-readable source registry](dataset-registry-v2.json). Eligibility here means verified provenance for a proposed benchmark after the remaining audit, not permission for commercial use or public sharing. No 2.0 training has occurred.
 
@@ -10,13 +10,13 @@ The fictional/hybrid-synthetic datasets and unverified X Education source are ex
 | Olist E-commerce | Olist states that these are anonymized real marketplace orders | Audited; restricted private noncommercial benchmark; public release rights pending |
 | UCI Online Shoppers | Public real retail purchase benchmark | Existing local file; independent 2.0 audit pending |
 | UCI Iranian Churn | Telecom dataset with first-nine-month features and month-12 outcome | Existing local file; independent 2.0 audit pending |
-| UCI Bank Marketing | Real Portuguese bank telephone campaign records | Downloaded; primary provenance verified; full audit pending |
+| UCI Bank Marketing | Real Portuguese bank telephone campaign records | Audited; independent historical response benchmark, CC BY 4.0; scope and privacy review for publication |
 | KKBox | Donated subscription churn competition data | Access, competition terms and allowed reuse pending; no download attempted |
 | Authorized company data and labelled messages | Real company CRM, GA4, campaign activity, customer messages and pilots | Access and documented authorization pending |
 
 Sources: [Olist Funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist), [Olist E-commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), [Online Shoppers](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset), [Iranian Churn](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset), [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), [KKBox](https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge).
 
-Publisher metadata retrieved directly from the Kaggle dataset view API lists CC BY-NC-SA 4.0 for each Olist dataset. The archives and original metadata are stored locally under data/raw. They are intended as noncommercial research benchmarks; verify rights for public-facing derived artifacts and any commercial use before release. UCI license/attribution and KKBox competition terms must be included in the complete audit. No source raw records are committed.
+Publisher metadata retrieved directly from the Kaggle dataset view API lists CC BY-NC-SA 4.0 for each Olist dataset. The archives and original metadata are stored locally under data/raw. They are intended as noncommercial research benchmarks; verify rights for public-facing derived artifacts and any commercial use before release. Bank Marketing license and attribution are verified in its audit. Remaining UCI license/attribution and KKBox competition terms must be included in their audits. No source raw records are committed.
 
 ## Newly downloaded records
 
@@ -48,9 +48,9 @@ Archive checksums are recorded in the source registry. Bank full and bank-additi
 - Olist commerce joins are within the documented source context via seller_id, order_id and product_id. Respect order-item grain: aggregate payments/reviews to the intended grain before combining; avoid multiplying values in one-to-many joins. Geolocation has 261,831 repeated full rows and needs review if used.
 - Reviews contain anonymization substitutions; do not treat replaced company/partner names as factual records. Do not treat unlabelled reviews as real B2B intent labels.
 
-## Preliminary Bank Marketing check
+## Completed Bank Marketing audit
 
-The full CSV contains 45,211 examples and 17 fields including target y. The additional full CSV contains 41,188 examples and 21 fields, with 12 exact repeated full rows. Select one edition for an independent experiment. Outcome is telephone campaign response (term-deposit subscription). Exclude call duration for a pre-contact prediction; evaluate date-ordered splits where documented and retain unknowns as unknown.
+See the [completed Bank Marketing audit](../docs/phase-1-bank-marketing-data-audit.md). Select bank-full.csv as the primary historical response benchmark. All four archive editions were audited. The smaller files are fully contained in their corresponding full editions. Retain unknown categories, exclude realized call duration and last-contact fields from the conservative baseline, and use the publisher’s chronological row order for evaluation. Customer IDs and exact timestamps are unavailable.
 
 ## Excluded and pending source decisions
 
@@ -62,4 +62,4 @@ The full CSV contains 45,211 examples and 17 fields including target y. The addi
 
 ## Next audit actions
 
-Olist checks are documented in the [completed audit](../docs/phase-1-olist-data-audit.md). Repeat per-file hashes, column distributions, null/key checks, source rights review, row-grain contracts, feature windows and outcome definitions for the remaining sources. Implement an ingestion/model eligibility guard so new pipelines cannot select synthetic or unverified inputs. Confirm KKBox access and terms and collect authorized real B2B messages and company records; if unavailable, record that limitation, do not fabricate substitutes.
+Completed audits: [Olist](../docs/phase-1-olist-data-audit.md) and [Bank Marketing](../docs/phase-1-bank-marketing-data-audit.md). Repeat per-file hashes, column distributions, null/key checks, source rights review, row-grain contracts, feature windows and outcome definitions for the remaining sources. Implement an ingestion/model eligibility guard so new pipelines cannot select synthetic or unverified inputs. Confirm KKBox access and terms and collect authorized real B2B messages and company records; if unavailable, record that limitation, do not fabricate substitutes.
