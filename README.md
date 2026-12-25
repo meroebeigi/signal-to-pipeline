@@ -21,7 +21,7 @@ A solo TechLabs Copenhagen project combining data science, deep learning, market
 - [Step 3: Predictive lead scoring and deep learning](docs/phase-2-predictive-lead-scoring.md) — [notebook](analysis/lead_scoring.ipynb)
 
 - [Step 4: Additional intent and churn dataset audit](data/ADDITIONAL_DATASETS.md)
-- Step 5: XGBoost and grouped cross-validation (planned)
+- [Step 5: XGBoost and nested group-disjoint cross-validation](docs/phase-2-enhanced-lead-scoring.md) — [notebook](analysis/lead_scoring_cv.ipynb)
 - Step 6: SHAP explainability (planned)
 - Step 7: Intent classification (planned)
 - Step 8: Churn prediction (planned)

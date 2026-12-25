@@ -1,0 +1,113 @@
+{
+  "model_version": "2.0",
+  "outer_fold": 5,
+  "dataset": "X Education enrollment proxy",
+  "seed": 47,
+  "features": [
+    "lead_origin",
+    "lead_source",
+    "total_visits",
+    "total_time_spent_on_website",
+    "page_views_per_visit"
+  ],
+  "target": "converted",
+  "input_width": 27,
+  "hidden_widths": [
+    64,
+    32
+  ],
+  "dropout": [
+    0.15,
+    0.1
+  ],
+  "mlp_epochs": 14,
+  "inner_mlp_epochs": [
+    57,
+    6,
+    14
+  ],
+  "xgb_option": "deeper",
+  "xgb_config": {
+    "max_depth": 5,
+    "n_estimators": 250,
+    "learning_rate": 0.05
+  },
+  "inner_mean_ap": {
+    "Rule-based": 0.5012058290619179,
+    "Logistic regression": 0.5988455126459388,
+    "PyTorch MLP": 0.753368121516322,
+    "XGBoost": 0.7255458898214943
+  },
+  "inner_fold_ap": {
+    "Rule-based": [
+      0.6049458757981789,
+      0.41006992428600586,
+      0.48860168710156915
+    ],
+    "Logistic regression": [
+      0.6456583804201494,
+      0.5180623616454894,
+      0.6328157958721776
+    ],
+    "PyTorch MLP": [
+      0.6605563101807267,
+      0.8121197419833343,
+      0.7874283123849055
+    ],
+    "shallow": [
+      0.6199284693115616,
+      0.8107325780491818,
+      0.7297186679962809
+    ],
+    "deeper": [
+      0.6361263384149429,
+      0.8070154456424767,
+      0.7334958854070632
+    ],
+    "XGBoost": [
+      0.6361263384149429,
+      0.8070154456424767,
+      0.7334958854070632
+    ]
+  },
+  "inner_selected_model": "PyTorch MLP",
+  "thresholds": {
+    "Rule-based": 0.15,
+    "Logistic regression": 0.20023593306541443,
+    "PyTorch MLP": 0.4104892909526825,
+    "XGBoost": 0.36754265427589417
+  },
+  "rule_definitions": {
+    "total_visits": {
+      "threshold": 3,
+      "points": 20
+    },
+    "total_time_spent_on_website": {
+      "threshold": 300,
+      "points": 35
+    },
+    "page_views_per_visit": {
+      "threshold": 2,
+      "points": 15
+    },
+    "lead_origin": {
+      "allowed": [
+        "Landing Page Submission",
+        "Lead Add Form"
+      ],
+      "points": 15
+    },
+    "lead_source": {
+      "allowed": [
+        "Google",
+        "Organic Search",
+        "Reference",
+        "Referral Sites"
+      ],
+      "points": 15
+    }
+  },
+  "sklearn_version": "1.10.0",
+  "torch_version": "2.16.0+cpu",
+  "xgboost_version": "3.5.0"
+}
