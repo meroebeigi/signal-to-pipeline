@@ -1,0 +1,4646 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:signal-to-pipeline:command:v2",
+  "$defs": {
+    "ABMTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "abm_target_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "icp_version_id": {
+          "format": "uuid",
+          "title": "Icp Version Id",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected",
+            "archived"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "icp_version_id",
+        "account_id",
+        "decision",
+        "rationale",
+        "evidence_ref",
+        "reviewed_at"
+      ],
+      "title": "ABMTarget",
+      "type": "object"
+    },
+    "AIGenerationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "ai_generation_request",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "assistant",
+            "icp",
+            "outreach",
+            "workflow",
+            "retention",
+            "campaign_optimization"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "request_key": {
+          "minLength": 1,
+          "title": "Request Key",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "model_ref": {
+          "minLength": 1,
+          "title": "Model Ref",
+          "type": "string"
+        },
+        "input_evidence_ref": {
+          "minLength": 1,
+          "title": "Input Evidence Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "purpose",
+        "request_key",
+        "provider",
+        "model_ref",
+        "input_evidence_ref"
+      ],
+      "title": "AIGenerationRequest",
+      "type": "object"
+    },
+    "AIGenerationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "ai_generation_result",
+          "title": "Kind",
+          "type": "string"
+        },
+        "ai_run_id": {
+          "format": "uuid",
+          "title": "Ai Run Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "output_ref": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Ref"
+        },
+        "output_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Sha256"
+        },
+        "finished_at": {
+          "format": "date-time",
+          "title": "Finished At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "ai_run_id",
+        "status",
+        "finished_at"
+      ],
+      "title": "AIGenerationResult",
+      "type": "object"
+    },
+    "AccountCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "account_upsert",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "account_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Account Id"
+        },
+        "import_job_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Import Job Id"
+        },
+        "external_key": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "External Key"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "industry": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Industry"
+        },
+        "employees": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Employees"
+        },
+        "country_code": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Country Code"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "name"
+      ],
+      "title": "AccountCommand",
+      "type": "object"
+    },
+    "ActivityEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "activity_event",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "contact_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Id"
+        },
+        "opportunity_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opportunity Id"
+        },
+        "external_key": {
+          "minLength": 1,
+          "title": "External Key",
+          "type": "string"
+        },
+        "event_type": {
+          "minLength": 1,
+          "title": "Event Type",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "facts": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Facts",
+          "type": "object"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "account_id",
+        "external_key",
+        "event_type",
+        "occurred_at",
+        "received_at",
+        "facts"
+      ],
+      "title": "ActivityEvent",
+      "type": "object"
+    },
+    "ApprovalNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "human_approval",
+          "title": "Kind",
+          "type": "string"
+        },
+        "review_type": {
+          "const": "outreach",
+          "title": "Review Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "review_type"
+      ],
+      "title": "ApprovalNode",
+      "type": "object"
+    },
+    "AttributionAllocation": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "attribution_allocation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "opportunity_id": {
+          "format": "uuid",
+          "title": "Opportunity Id",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "touchpoint_id": {
+          "format": "uuid",
+          "title": "Touchpoint Id",
+          "type": "string"
+        },
+        "method": {
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "credit_fraction": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "maximum": 1.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Credit Fraction"
+        },
+        "calculated_at": {
+          "format": "date-time",
+          "title": "Calculated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "opportunity_id",
+        "account_id",
+        "touchpoint_id",
+        "method",
+        "version",
+        "credit_fraction",
+        "calculated_at"
+      ],
+      "title": "AttributionAllocation",
+      "type": "object"
+    },
+    "CampaignCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "campaign_create",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "email",
+            "linkedin",
+            "whatsapp",
+            "call",
+            "web",
+            "partner",
+            "other"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Market"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "name",
+        "channel"
+      ],
+      "title": "CampaignCreate",
+      "type": "object"
+    },
+    "CampaignSpend": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "campaign_spend",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "campaign_id": {
+          "format": "uuid",
+          "title": "Campaign Id",
+          "type": "string"
+        },
+        "external_key": {
+          "minLength": 1,
+          "title": "External Key",
+          "type": "string"
+        },
+        "period_start": {
+          "format": "date",
+          "title": "Period Start",
+          "type": "string"
+        },
+        "period_end": {
+          "format": "date",
+          "title": "Period End",
+          "type": "string"
+        },
+        "amount_minor": {
+          "minimum": 0,
+          "title": "Amount Minor",
+          "type": "integer"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "campaign_id",
+        "external_key",
+        "period_start",
+        "period_end",
+        "amount_minor",
+        "currency"
+      ],
+      "title": "CampaignSpend",
+      "type": "object"
+    },
+    "ConditionNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "condition",
+          "title": "Kind",
+          "type": "string"
+        },
+        "field": {
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "eq",
+            "ne",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "exists"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "field",
+        "operator"
+      ],
+      "title": "ConditionNode",
+      "type": "object"
+    },
+    "ContactCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "contact_upsert",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "contact_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Id"
+        },
+        "import_job_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Import Job Id"
+        },
+        "external_key": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "External Key"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "email": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email"
+        },
+        "job_title": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Job Title"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "account_id"
+      ],
+      "title": "ContactCommand",
+      "type": "object"
+    },
+    "DelayNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "delay",
+          "title": "Kind",
+          "type": "string"
+        },
+        "seconds": {
+          "maximum": 2592000,
+          "minimum": 1,
+          "title": "Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "seconds"
+      ],
+      "title": "DelayNode",
+      "type": "object"
+    },
+    "DispatchNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "enqueue_outreach",
+          "title": "Kind",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "email",
+            "linkedin",
+            "whatsapp",
+            "call"
+          ],
+          "title": "Channel",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "channel"
+      ],
+      "title": "DispatchNode",
+      "type": "object"
+    },
+    "DispatchRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "outreach_dispatch",
+          "title": "Kind",
+          "type": "string"
+        },
+        "draft_id": {
+          "format": "uuid",
+          "title": "Draft Id",
+          "type": "string"
+        },
+        "contact_id": {
+          "format": "uuid",
+          "title": "Contact Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "email",
+            "linkedin",
+            "whatsapp",
+            "call"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "review_id": {
+          "format": "uuid",
+          "title": "Review Id",
+          "type": "string"
+        },
+        "permission_event_id": {
+          "format": "uuid",
+          "title": "Permission Event Id",
+          "type": "string"
+        },
+        "delivery_mode": {
+          "enum": [
+            "manual",
+            "provider"
+          ],
+          "title": "Delivery Mode",
+          "type": "string"
+        },
+        "connection_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Connection Id"
+        },
+        "idempotency_key": {
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "draft_id",
+        "contact_id",
+        "channel",
+        "review_id",
+        "permission_event_id",
+        "delivery_mode",
+        "idempotency_key"
+      ],
+      "title": "DispatchRequest",
+      "type": "object"
+    },
+    "DispatchResult": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "outreach_dispatch_result",
+          "title": "Kind",
+          "type": "string"
+        },
+        "dispatch_id": {
+          "format": "uuid",
+          "title": "Dispatch Id",
+          "type": "string"
+        },
+        "delivery_mode": {
+          "enum": [
+            "manual",
+            "provider"
+          ],
+          "title": "Delivery Mode",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "sending",
+            "sent",
+            "failed",
+            "cancelled"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "provider_event_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Event Id"
+        },
+        "external_message_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "External Message Id"
+        },
+        "sent_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sent At"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "dispatch_id",
+        "delivery_mode",
+        "state"
+      ],
+      "title": "DispatchResult",
+      "type": "object"
+    },
+    "DraftNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "ai_draft",
+          "title": "Kind",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "email",
+            "linkedin",
+            "whatsapp",
+            "call"
+          ],
+          "title": "Channel",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "channel"
+      ],
+      "title": "DraftNode",
+      "type": "object"
+    },
+    "EndNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "end",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "title": "EndNode",
+      "type": "object"
+    },
+    "EnrichmentCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "enrichment_evidence",
+          "title": "Kind",
+          "type": "string"
+        },
+        "provider_event_id": {
+          "format": "uuid",
+          "title": "Provider Event Id",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "contact_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Id"
+        },
+        "fields": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Fields",
+          "type": "object"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "match_status": {
+          "enum": [
+            "candidate",
+            "verified",
+            "rejected"
+          ],
+          "title": "Match Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "provider_event_id",
+        "account_id",
+        "fields",
+        "observed_at",
+        "match_status",
+        "evidence_ref"
+      ],
+      "title": "EnrichmentCommand",
+      "type": "object"
+    },
+    "FeatureSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Brand Id"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "benchmark",
+            "operational"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "feature_snapshot",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "contract_id": {
+          "minLength": 1,
+          "title": "Contract Id",
+          "type": "string"
+        },
+        "schema_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Schema Sha256",
+          "type": "string"
+        },
+        "account_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Account Id"
+        },
+        "opportunity_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opportunity Id"
+        },
+        "subscription_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subscription Id"
+        },
+        "benchmark_record_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Benchmark Record Id"
+        },
+        "observed_through": {
+          "format": "date-time",
+          "title": "Observed Through",
+          "type": "string"
+        },
+        "cutoff_at": {
+          "format": "date-time",
+          "title": "Cutoff At",
+          "type": "string"
+        },
+        "feature_values": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Feature Values",
+          "type": "object"
+        },
+        "lineage_ref": {
+          "minLength": 1,
+          "title": "Lineage Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "contract_id",
+        "schema_sha256",
+        "observed_through",
+        "cutoff_at",
+        "feature_values",
+        "lineage_ref"
+      ],
+      "title": "FeatureSnapshot",
+      "type": "object"
+    },
+    "ForecastPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "forecast_point",
+          "title": "Kind",
+          "type": "string"
+        },
+        "prediction_id": {
+          "format": "uuid",
+          "title": "Prediction Id",
+          "type": "string"
+        },
+        "period_start": {
+          "format": "date",
+          "title": "Period Start",
+          "type": "string"
+        },
+        "period_end": {
+          "format": "date",
+          "title": "Period End",
+          "type": "string"
+        },
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "estimate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Estimate"
+        },
+        "lower_bound": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Bound"
+        },
+        "upper_bound": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Bound"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "prediction_id",
+        "period_start",
+        "period_end",
+        "metric",
+        "estimate"
+      ],
+      "title": "ForecastPoint",
+      "type": "object"
+    },
+    "HandoffDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "handoff_decision",
+          "title": "Kind",
+          "type": "string"
+        },
+        "handoff_id": {
+          "format": "uuid",
+          "title": "Handoff Id",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "cancelled"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "decided_at": {
+          "format": "date-time",
+          "title": "Decided At",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "handoff_id",
+        "decision",
+        "decided_at",
+        "reason"
+      ],
+      "title": "HandoffDecision",
+      "type": "object"
+    },
+    "HandoffRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "handoff_request",
+          "title": "Kind",
+          "type": "string"
+        },
+        "opportunity_id": {
+          "format": "uuid",
+          "title": "Opportunity Id",
+          "type": "string"
+        },
+        "trigger_event_id": {
+          "format": "uuid",
+          "title": "Trigger Event Id",
+          "type": "string"
+        },
+        "assigned_to": {
+          "format": "uuid",
+          "title": "Assigned To",
+          "type": "string"
+        },
+        "team": {
+          "enum": [
+            "sales",
+            "partnerships"
+          ],
+          "title": "Team",
+          "type": "string"
+        },
+        "routing_rule_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Routing Rule Id"
+        },
+        "assigned_at": {
+          "format": "date-time",
+          "title": "Assigned At",
+          "type": "string"
+        },
+        "due_at": {
+          "format": "date-time",
+          "title": "Due At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "opportunity_id",
+        "trigger_event_id",
+        "assigned_to",
+        "team",
+        "assigned_at",
+        "due_at"
+      ],
+      "title": "HandoffRequest",
+      "type": "object"
+    },
+    "HealthAlert": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "health_alert",
+          "title": "Kind",
+          "type": "string"
+        },
+        "subscription_id": {
+          "format": "uuid",
+          "title": "Subscription Id",
+          "type": "string"
+        },
+        "prediction_id": {
+          "format": "uuid",
+          "title": "Prediction Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "subscription_id",
+        "prediction_id"
+      ],
+      "title": "HealthAlert",
+      "type": "object"
+    },
+    "ICPReview": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "icp_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "profile_key": {
+          "format": "uuid",
+          "title": "Profile Key",
+          "type": "string"
+        },
+        "version": {
+          "exclusiveMinimum": 0,
+          "title": "Version",
+          "type": "integer"
+        },
+        "criteria": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Criteria",
+          "type": "object"
+        },
+        "evidence_ref": {
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "ai_run_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ai Run Id"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "profile_key",
+        "version",
+        "criteria",
+        "evidence_ref",
+        "reviewed_at"
+      ],
+      "title": "ICPReview",
+      "type": "object"
+    },
+    "ImportCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Brand Id"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "benchmark",
+            "operational"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "import",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "csv",
+            "manual",
+            "api",
+            "webhook"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "file_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Id"
+        },
+        "file_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Sha256"
+        },
+        "idempotency_key": {
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "origin",
+        "idempotency_key"
+      ],
+      "title": "ImportCommand",
+      "type": "object"
+    },
+    "IntegrationRegistration": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "integration_registration",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "provider": {
+          "enum": [
+            "apollo",
+            "clay",
+            "lemlist",
+            "ga4",
+            "crm",
+            "custom"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "external_account_ref": {
+          "minLength": 1,
+          "title": "External Account Ref",
+          "type": "string"
+        },
+        "credential_ref": {
+          "minLength": 1,
+          "title": "Credential Ref",
+          "type": "string"
+        },
+        "scopes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Scopes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "provider",
+        "external_account_ref",
+        "credential_ref",
+        "scopes"
+      ],
+      "title": "IntegrationRegistration",
+      "type": "object"
+    },
+    "IntentObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "intent_observation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "contact_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Id"
+        },
+        "event_id": {
+          "format": "uuid",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "prediction_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prediction Id"
+        },
+        "method": {
+          "enum": [
+            "human",
+            "rule",
+            "model"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "account_id",
+        "event_id",
+        "method",
+        "label",
+        "observed_at"
+      ],
+      "title": "IntentObservation",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "OpportunityOpen": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "opportunity_open",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "contact_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Id"
+        },
+        "first_touch_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Touch Id"
+        },
+        "stage_id": {
+          "format": "uuid",
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "expected_value_minor": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Value Minor"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "account_id",
+        "stage_id",
+        "currency"
+      ],
+      "title": "OpportunityOpen",
+      "type": "object"
+    },
+    "OutreachDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "outreach_draft",
+          "title": "Kind",
+          "type": "string"
+        },
+        "draft_group": {
+          "format": "uuid",
+          "title": "Draft Group",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "contact_id": {
+          "format": "uuid",
+          "title": "Contact Id",
+          "type": "string"
+        },
+        "campaign_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Campaign Id"
+        },
+        "channel": {
+          "enum": [
+            "email",
+            "linkedin",
+            "whatsapp",
+            "call"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "body": {
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        },
+        "supporting_evidence_ref": {
+          "minLength": 1,
+          "title": "Supporting Evidence Ref",
+          "type": "string"
+        },
+        "author_kind": {
+          "enum": [
+            "human",
+            "ai"
+          ],
+          "title": "Author Kind",
+          "type": "string"
+        },
+        "generator_ref": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generator Ref"
+        },
+        "ai_run_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ai Run Id"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "draft_group",
+        "revision",
+        "contact_id",
+        "channel",
+        "body",
+        "supporting_evidence_ref",
+        "author_kind"
+      ],
+      "title": "OutreachDraft",
+      "type": "object"
+    },
+    "OutreachReview": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "outreach_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "draft_id": {
+          "format": "uuid",
+          "title": "Draft Id",
+          "type": "string"
+        },
+        "contact_id": {
+          "format": "uuid",
+          "title": "Contact Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "email",
+            "linkedin",
+            "whatsapp",
+            "call"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "draft_id",
+        "contact_id",
+        "channel",
+        "decision",
+        "reason",
+        "reviewed_at"
+      ],
+      "title": "OutreachReview",
+      "type": "object"
+    },
+    "PartnerCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "partner_create",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "external_key": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "External Key"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "name"
+      ],
+      "title": "PartnerCreate",
+      "type": "object"
+    },
+    "PermissionEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "permission_event",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "contact_id": {
+          "format": "uuid",
+          "title": "Contact Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "email",
+            "linkedin",
+            "whatsapp",
+            "call"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "eligible",
+            "unknown",
+            "suppressed",
+            "revoked"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "contact_id",
+        "channel",
+        "state",
+        "evidence_ref",
+        "occurred_at"
+      ],
+      "title": "PermissionEvidence",
+      "type": "object"
+    },
+    "PredictNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "predict",
+          "title": "Kind",
+          "type": "string"
+        },
+        "contract_id": {
+          "minLength": 1,
+          "title": "Contract Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "contract_id"
+      ],
+      "title": "PredictNode",
+      "type": "object"
+    },
+    "PredictionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Brand Id"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "benchmark",
+            "operational"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "prediction",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "contract_id": {
+          "minLength": 1,
+          "title": "Contract Id",
+          "type": "string"
+        },
+        "schema_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Schema Sha256",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "format": "uuid",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "model_version_id": {
+          "format": "uuid",
+          "title": "Model Version Id",
+          "type": "string"
+        },
+        "registry_model_id": {
+          "minLength": 1,
+          "title": "Registry Model Id",
+          "type": "string"
+        },
+        "target_name": {
+          "minLength": 1,
+          "title": "Target Name",
+          "type": "string"
+        },
+        "result": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Result",
+          "type": "object"
+        },
+        "probability": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Probability"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        },
+        "predicted_at": {
+          "format": "date-time",
+          "title": "Predicted At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "contract_id",
+        "schema_sha256",
+        "snapshot_id",
+        "model_version_id",
+        "registry_model_id",
+        "target_name",
+        "result",
+        "predicted_at"
+      ],
+      "title": "PredictionRecord",
+      "type": "object"
+    },
+    "ProspectReview": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "prospect_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "candidate_id": {
+          "format": "uuid",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "verified",
+            "rejected",
+            "linked"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "account_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Account Id"
+        },
+        "contact_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Id"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "candidate_id",
+        "decision",
+        "reviewed_at"
+      ],
+      "title": "ProspectReview",
+      "type": "object"
+    },
+    "ProviderEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "provider_event",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "connection_id": {
+          "format": "uuid",
+          "title": "Connection Id",
+          "type": "string"
+        },
+        "external_event_id": {
+          "minLength": 1,
+          "title": "External Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "minLength": 1,
+          "title": "Event Type",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "payload_ref": {
+          "minLength": 1,
+          "title": "Payload Ref",
+          "type": "string"
+        },
+        "payload_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Payload Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "connection_id",
+        "external_event_id",
+        "event_type",
+        "occurred_at",
+        "received_at",
+        "payload_ref",
+        "payload_sha256"
+      ],
+      "title": "ProviderEvent",
+      "type": "object"
+    },
+    "RevenueEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "revenue_event",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "opportunity_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opportunity Id"
+        },
+        "subscription_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subscription Id"
+        },
+        "external_key": {
+          "minLength": 1,
+          "title": "External Key",
+          "type": "string"
+        },
+        "event_kind": {
+          "enum": [
+            "invoice",
+            "payment",
+            "refund",
+            "credit"
+          ],
+          "title": "Event Kind",
+          "type": "string"
+        },
+        "amount_minor": {
+          "minimum": 0,
+          "title": "Amount Minor",
+          "type": "integer"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "account_id",
+        "external_key",
+        "event_kind",
+        "amount_minor",
+        "currency",
+        "occurred_at",
+        "evidence_ref"
+      ],
+      "title": "RevenueEvent",
+      "type": "object"
+    },
+    "RoutingRule": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "routing_rule",
+          "title": "Kind",
+          "type": "string"
+        },
+        "rule_key": {
+          "format": "uuid",
+          "title": "Rule Key",
+          "type": "string"
+        },
+        "version": {
+          "exclusiveMinimum": 0,
+          "title": "Version",
+          "type": "integer"
+        },
+        "market": {
+          "minLength": 1,
+          "title": "Market",
+          "type": "string"
+        },
+        "acquisition_type": {
+          "enum": [
+            "direct",
+            "partner",
+            "any"
+          ],
+          "title": "Acquisition Type",
+          "type": "string"
+        },
+        "team": {
+          "enum": [
+            "sales",
+            "partnerships"
+          ],
+          "title": "Team",
+          "type": "string"
+        },
+        "assigned_to": {
+          "format": "uuid",
+          "title": "Assigned To",
+          "type": "string"
+        },
+        "priority": {
+          "minimum": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "sla_minutes": {
+          "exclusiveMinimum": 0,
+          "title": "Sla Minutes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "rule_key",
+        "version",
+        "market",
+        "acquisition_type",
+        "team",
+        "assigned_to",
+        "priority",
+        "sla_minutes"
+      ],
+      "title": "RoutingRule",
+      "type": "object"
+    },
+    "StageNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "update_stage",
+          "title": "Kind",
+          "type": "string"
+        },
+        "stage_id": {
+          "format": "uuid",
+          "title": "Stage Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "stage_id"
+      ],
+      "title": "StageNode",
+      "type": "object"
+    },
+    "StageTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "stage_transition",
+          "title": "Kind",
+          "type": "string"
+        },
+        "opportunity_id": {
+          "format": "uuid",
+          "title": "Opportunity Id",
+          "type": "string"
+        },
+        "event_id": {
+          "format": "uuid",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "previous_stage_id": {
+          "format": "uuid",
+          "title": "Previous Stage Id",
+          "type": "string"
+        },
+        "next_stage_id": {
+          "format": "uuid",
+          "title": "Next Stage Id",
+          "type": "string"
+        },
+        "changed_at": {
+          "format": "date-time",
+          "title": "Changed At",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "opportunity_id",
+        "event_id",
+        "previous_stage_id",
+        "next_stage_id",
+        "changed_at",
+        "reason"
+      ],
+      "title": "StageTransition",
+      "type": "object"
+    },
+    "SubscriptionEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "subscription_event",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "subscription_id": {
+          "format": "uuid",
+          "title": "Subscription Id",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "trial_started",
+            "activated",
+            "renewed",
+            "paused",
+            "cancelled",
+            "expired",
+            "reactivated",
+            "plan_changed"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "external_key": {
+          "minLength": 1,
+          "title": "External Key",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "subscription_id",
+        "event_type",
+        "external_key",
+        "occurred_at",
+        "received_at",
+        "evidence_ref"
+      ],
+      "title": "SubscriptionEvent",
+      "type": "object"
+    },
+    "SubscriptionUpsert": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "subscription_upsert",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "external_key": {
+          "minLength": 1,
+          "title": "External Key",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "trial",
+            "active",
+            "paused",
+            "cancelled",
+            "expired"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ended At"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "account_id",
+        "external_key",
+        "state",
+        "started_at"
+      ],
+      "title": "SubscriptionUpsert",
+      "type": "object"
+    },
+    "TaskNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "create_task",
+          "title": "Kind",
+          "type": "string"
+        },
+        "task_kind": {
+          "minLength": 1,
+          "title": "Task Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "task_kind"
+      ],
+      "title": "TaskNode",
+      "type": "object"
+    },
+    "TouchpointRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "touchpoint",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_authorization_id": {
+          "format": "uuid",
+          "title": "Source Authorization Id",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "contact_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Id"
+        },
+        "campaign_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Campaign Id"
+        },
+        "partner_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Partner Id"
+        },
+        "external_key": {
+          "minLength": 1,
+          "title": "External Key",
+          "type": "string"
+        },
+        "channel": {
+          "minLength": 1,
+          "title": "Channel",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "source_id",
+        "source_authorization_id",
+        "account_id",
+        "external_key",
+        "channel",
+        "occurred_at",
+        "received_at"
+      ],
+      "title": "TouchpointRecord",
+      "type": "object"
+    },
+    "TriggerNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "trigger",
+          "title": "Kind",
+          "type": "string"
+        },
+        "event_type": {
+          "minLength": 1,
+          "title": "Event Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "event_type"
+      ],
+      "title": "TriggerNode",
+      "type": "object"
+    },
+    "WorkflowEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "branch": {
+          "anyOf": [
+            {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Branch"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "WorkflowEdge",
+      "type": "object"
+    },
+    "WorkflowGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "ai_draft": "#/$defs/DraftNode",
+                "condition": "#/$defs/ConditionNode",
+                "create_task": "#/$defs/TaskNode",
+                "delay": "#/$defs/DelayNode",
+                "end": "#/$defs/EndNode",
+                "enqueue_outreach": "#/$defs/DispatchNode",
+                "human_approval": "#/$defs/ApprovalNode",
+                "predict": "#/$defs/PredictNode",
+                "trigger": "#/$defs/TriggerNode",
+                "update_stage": "#/$defs/StageNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/TriggerNode"
+              },
+              {
+                "$ref": "#/$defs/ConditionNode"
+              },
+              {
+                "$ref": "#/$defs/DelayNode"
+              },
+              {
+                "$ref": "#/$defs/PredictNode"
+              },
+              {
+                "$ref": "#/$defs/DraftNode"
+              },
+              {
+                "$ref": "#/$defs/ApprovalNode"
+              },
+              {
+                "$ref": "#/$defs/DispatchNode"
+              },
+              {
+                "$ref": "#/$defs/TaskNode"
+              },
+              {
+                "$ref": "#/$defs/StageNode"
+              },
+              {
+                "$ref": "#/$defs/EndNode"
+              }
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/WorkflowEdge"
+          },
+          "maxItems": 300,
+          "title": "Edges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "title": "WorkflowGraph",
+      "type": "object"
+    },
+    "WorkflowRelease": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "workflow_release",
+          "title": "Kind",
+          "type": "string"
+        },
+        "version_id": {
+          "format": "uuid",
+          "title": "Version Id",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "version_id",
+        "decision",
+        "reviewed_at"
+      ],
+      "title": "WorkflowRelease",
+      "type": "object"
+    },
+    "WorkflowRun": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "workflow_run",
+          "title": "Kind",
+          "type": "string"
+        },
+        "version_id": {
+          "format": "uuid",
+          "title": "Version Id",
+          "type": "string"
+        },
+        "release_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Release Id"
+        },
+        "run_mode": {
+          "enum": [
+            "dry_run",
+            "live"
+          ],
+          "title": "Run Mode",
+          "type": "string"
+        },
+        "trigger_event_id": {
+          "format": "uuid",
+          "title": "Trigger Event Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "version_id",
+        "run_mode",
+        "trigger_event_id",
+        "idempotency_key"
+      ],
+      "title": "WorkflowRun",
+      "type": "object"
+    },
+    "WorkflowStep": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "workflow_step",
+          "title": "Kind",
+          "type": "string"
+        },
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "run_mode": {
+          "enum": [
+            "dry_run",
+            "live"
+          ],
+          "title": "Run Mode",
+          "type": "string"
+        },
+        "node_key": {
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Node Key",
+          "type": "string"
+        },
+        "attempt": {
+          "exclusiveMinimum": 0,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "operation": {
+          "minLength": 1,
+          "title": "Operation",
+          "type": "string"
+        },
+        "side_effect": {
+          "title": "Side Effect",
+          "type": "boolean"
+        },
+        "dispatch_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dispatch Id"
+        },
+        "outcome": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Outcome",
+          "type": "object"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "run_id",
+        "run_mode",
+        "node_key",
+        "attempt",
+        "operation",
+        "side_effect",
+        "outcome"
+      ],
+      "title": "WorkflowStep",
+      "type": "object"
+    },
+    "WorkflowVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "format": "uuid",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "brand_id": {
+          "format": "uuid",
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "mode": {
+          "const": "operational",
+          "title": "Mode",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "workflow_version",
+          "title": "Kind",
+          "type": "string"
+        },
+        "workflow_key": {
+          "format": "uuid",
+          "title": "Workflow Key",
+          "type": "string"
+        },
+        "version": {
+          "exclusiveMinimum": 0,
+          "title": "Version",
+          "type": "integer"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "graph": {
+          "$ref": "#/$defs/WorkflowGraph"
+        },
+        "ai_run_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ai Run Id"
+        }
+      },
+      "required": [
+        "workspace_id",
+        "brand_id",
+        "actor_id",
+        "mode",
+        "schema_version",
+        "kind",
+        "workflow_key",
+        "version",
+        "name",
+        "graph"
+      ],
+      "title": "WorkflowVersion",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "abm_target_review": "#/$defs/ABMTarget",
+      "account_upsert": "#/$defs/AccountCommand",
+      "activity_event": "#/$defs/ActivityEvent",
+      "ai_generation_request": "#/$defs/AIGenerationRequest",
+      "ai_generation_result": "#/$defs/AIGenerationResult",
+      "attribution_allocation": "#/$defs/AttributionAllocation",
+      "campaign_create": "#/$defs/CampaignCreate",
+      "campaign_spend": "#/$defs/CampaignSpend",
+      "contact_upsert": "#/$defs/ContactCommand",
+      "enrichment_evidence": "#/$defs/EnrichmentCommand",
+      "feature_snapshot": "#/$defs/FeatureSnapshot",
+      "forecast_point": "#/$defs/ForecastPoint",
+      "handoff_decision": "#/$defs/HandoffDecision",
+      "handoff_request": "#/$defs/HandoffRequest",
+      "health_alert": "#/$defs/HealthAlert",
+      "icp_review": "#/$defs/ICPReview",
+      "import": "#/$defs/ImportCommand",
+      "integration_registration": "#/$defs/IntegrationRegistration",
+      "intent_observation": "#/$defs/IntentObservation",
+      "opportunity_open": "#/$defs/OpportunityOpen",
+      "outreach_dispatch": "#/$defs/DispatchRequest",
+      "outreach_dispatch_result": "#/$defs/DispatchResult",
+      "outreach_draft": "#/$defs/OutreachDraft",
+      "outreach_review": "#/$defs/OutreachReview",
+      "partner_create": "#/$defs/PartnerCreate",
+      "permission_event": "#/$defs/PermissionEvidence",
+      "prediction": "#/$defs/PredictionRecord",
+      "prospect_review": "#/$defs/ProspectReview",
+      "provider_event": "#/$defs/ProviderEvent",
+      "revenue_event": "#/$defs/RevenueEvent",
+      "routing_rule": "#/$defs/RoutingRule",
+      "stage_transition": "#/$defs/StageTransition",
+      "subscription_event": "#/$defs/SubscriptionEvent",
+      "subscription_upsert": "#/$defs/SubscriptionUpsert",
+      "touchpoint": "#/$defs/TouchpointRecord",
+      "workflow_release": "#/$defs/WorkflowRelease",
+      "workflow_run": "#/$defs/WorkflowRun",
+      "workflow_step": "#/$defs/WorkflowStep",
+      "workflow_version": "#/$defs/WorkflowVersion"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ImportCommand"
+    },
+    {
+      "$ref": "#/$defs/AccountCommand"
+    },
+    {
+      "$ref": "#/$defs/ContactCommand"
+    },
+    {
+      "$ref": "#/$defs/PartnerCreate"
+    },
+    {
+      "$ref": "#/$defs/CampaignCreate"
+    },
+    {
+      "$ref": "#/$defs/TouchpointRecord"
+    },
+    {
+      "$ref": "#/$defs/OpportunityOpen"
+    },
+    {
+      "$ref": "#/$defs/ActivityEvent"
+    },
+    {
+      "$ref": "#/$defs/IntegrationRegistration"
+    },
+    {
+      "$ref": "#/$defs/ProviderEvent"
+    },
+    {
+      "$ref": "#/$defs/EnrichmentCommand"
+    },
+    {
+      "$ref": "#/$defs/ProspectReview"
+    },
+    {
+      "$ref": "#/$defs/ICPReview"
+    },
+    {
+      "$ref": "#/$defs/ABMTarget"
+    },
+    {
+      "$ref": "#/$defs/StageTransition"
+    },
+    {
+      "$ref": "#/$defs/RoutingRule"
+    },
+    {
+      "$ref": "#/$defs/HandoffRequest"
+    },
+    {
+      "$ref": "#/$defs/HandoffDecision"
+    },
+    {
+      "$ref": "#/$defs/FeatureSnapshot"
+    },
+    {
+      "$ref": "#/$defs/PredictionRecord"
+    },
+    {
+      "$ref": "#/$defs/IntentObservation"
+    },
+    {
+      "$ref": "#/$defs/HealthAlert"
+    },
+    {
+      "$ref": "#/$defs/ForecastPoint"
+    },
+    {
+      "$ref": "#/$defs/SubscriptionUpsert"
+    },
+    {
+      "$ref": "#/$defs/SubscriptionEvent"
+    },
+    {
+      "$ref": "#/$defs/RevenueEvent"
+    },
+    {
+      "$ref": "#/$defs/CampaignSpend"
+    },
+    {
+      "$ref": "#/$defs/AttributionAllocation"
+    },
+    {
+      "$ref": "#/$defs/AIGenerationRequest"
+    },
+    {
+      "$ref": "#/$defs/AIGenerationResult"
+    },
+    {
+      "$ref": "#/$defs/PermissionEvidence"
+    },
+    {
+      "$ref": "#/$defs/OutreachDraft"
+    },
+    {
+      "$ref": "#/$defs/OutreachReview"
+    },
+    {
+      "$ref": "#/$defs/DispatchRequest"
+    },
+    {
+      "$ref": "#/$defs/DispatchResult"
+    },
+    {
+      "$ref": "#/$defs/WorkflowVersion"
+    },
+    {
+      "$ref": "#/$defs/WorkflowRelease"
+    },
+    {
+      "$ref": "#/$defs/WorkflowRun"
+    },
+    {
+      "$ref": "#/$defs/WorkflowStep"
+    }
+  ]
+}

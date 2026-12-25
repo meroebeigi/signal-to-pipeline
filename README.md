@@ -13,6 +13,7 @@ AI-powered B2B marketing automation and revenue intelligence platform. The revis
 - [Phase 1 Step 2: completed Iranian Churn audit](docs/phase-1-iranian-churn-data-audit.md)
 - [Phase 1 Step 2: completed KKBox restricted-source audit](docs/phase-1-kkbox-data-audit.md)
 - [Phase 1 Step 3: executable data and model eligibility guard](docs/phase-1-eligibility-guard.md)
+- [Phase 1 Step 4: multi-company PostgreSQL schema and data contracts](docs/phase-1-multi-company-database.md)
 - [Dataset eligibility registry](data/dataset-registry-v2.json)
 - [Active model registry](models/v2/registry.json)
 - [Legacy 1.x experiments and disposition](docs/legacy-experiments.md)
@@ -21,4 +22,4 @@ The active policy excludes fictional/synthetic records and unverified sources. H
 
 ## Current milestone
 
-Phase 1: revise scope/architecture (complete as a plan); Historical source audits and executable eligibility enforcement are complete. The next step is multi-company database/API design and implementation before retraining. The first operational vertical workflow is approved prospect discovery â†’ enrichment â†’ qualification â†’ AI outreach draft â†’ human approval â†’ authorized execution â†’ actual campaign analytics.
+Phase 1 complete: scope, historical source audits, executable eligibility enforcement, multi-company schema design and data contracts. Phase 2 is the real-data model implementation and evaluation. Native PostgreSQL deployment and FastAPI services are planned for Phase 3. The first operational vertical workflow is approved prospect discovery â†’ enrichment â†’ qualification â†’ AI outreach draft â†’ human approval â†’ authorized execution â†’ actual campaign analytics.

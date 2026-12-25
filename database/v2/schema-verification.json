@@ -1,0 +1,304 @@
+{
+  "engine": "PostgreSQL 19.0 (PGlite 0.6.4) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "schema_tables": 54,
+  "catalog": {
+    "benchmark_sources": 6,
+    "verified_file_refs": 24,
+    "enabled_contracts": 4,
+    "operational_sources": 0
+  },
+  "rls_tables": 47,
+  "policies": 110,
+  "tests": [
+    {
+      "name": "migration creates 54 tables and row-security policies",
+      "passed": true
+    },
+    {
+      "name": "catalog seed has six audited benchmark sources, 24 files, four enabled contracts and no operational approval",
+      "passed": true
+    },
+    {
+      "name": "blocked source cannot receive active authorization",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "independent source cannot join Olist benchmark workspace",
+      "passed": true,
+      "sqlstate": "23503"
+    },
+    {
+      "name": "benchmark workspace cannot contain brand CRM",
+      "passed": true,
+      "sqlstate": "23503"
+    },
+    {
+      "name": "unscoped runtime cannot read CRM",
+      "passed": true
+    },
+    {
+      "name": "brand-scoped member sees only that brand and tenant",
+      "passed": true
+    },
+    {
+      "name": "security-invoker analytics uses same tenant scope",
+      "passed": true
+    },
+    {
+      "name": "no direct membership table access",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "no cross-tenant create",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "brand-restricted user cannot write sibling brand",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "workspace owner sees both brands and no external tenant",
+      "passed": true
+    },
+    {
+      "name": "composite FK blocks cross-brand contact account",
+      "passed": true,
+      "sqlstate": "23503"
+    },
+    {
+      "name": "composite FK blocks source authorization of different brand",
+      "passed": true,
+      "sqlstate": "23503"
+    },
+    {
+      "name": "opportunity cannot be assigned to viewer",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "scope cannot be changed after creation",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "viewer can read granted brand",
+      "passed": true
+    },
+    {
+      "name": "viewer cannot insert",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "cross-brand link requires access to both brands",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "reviewed cross-brand link is allowed for owner",
+      "passed": true
+    },
+    {
+      "name": "duplicate provider/activity event is rejected",
+      "passed": true,
+      "sqlstate": "23505"
+    },
+    {
+      "name": "stage cannot change without matching history",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "stage transition has exact opportunity history",
+      "passed": true
+    },
+    {
+      "name": "recorded lifecycle actor cannot be impersonated",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "immutable activity history cannot be updated",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "benchmark analyst is read-only",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "trusted benchmark service can register an authorized import",
+      "passed": true
+    },
+    {
+      "name": "benchmark record references exact import source and file",
+      "passed": true
+    },
+    {
+      "name": "deferred feature contract blocks snapshot",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "snapshot cannot include non-contract features",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "enabled contract allows matching historical snapshot",
+      "passed": true
+    },
+    {
+      "name": "unapproved model blocks prediction",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "wrong target blocks compatible model prediction",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "approved compatible artifact metadata permits prediction record",
+      "passed": true
+    },
+    {
+      "name": "benchmark predictions invisible to operational workspace",
+      "passed": true
+    },
+    {
+      "name": "cross-workspace prediction artifact rejected",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "dispatch cannot reference missing human approval",
+      "passed": true,
+      "sqlstate": "23503"
+    },
+    {
+      "name": "service cannot approve outreach",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "human approved revision and current permission allow queued metadata",
+      "passed": true
+    },
+    {
+      "name": "cannot skip send transition",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "revoked permission blocks previously queued dispatch",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "live workflow requires approved exact release",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "dry run allowed without live release",
+      "passed": true
+    },
+    {
+      "name": "existing dry run cannot be converted into live",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "dry-run workflow cannot record a side effect",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "handoff cannot misstate the reviewed route team",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "handoff assignee must match referenced route",
+      "passed": true,
+      "sqlstate": "23503"
+    },
+    {
+      "name": "handoff references versioned route and explicit SLA",
+      "passed": true
+    },
+    {
+      "name": "unassigned salesperson cannot accept partner handoff",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "assigned Partnerships owner can accept handoff",
+      "passed": true
+    },
+    {
+      "name": "AI draft cannot use an unfinished generation run",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "AI draft links to completed matching source evidence run",
+      "passed": true
+    },
+    {
+      "name": "approved exact workflow version can run live",
+      "passed": true
+    },
+    {
+      "name": "attribution credit within one is accepted",
+      "passed": true
+    },
+    {
+      "name": "attribution credit above one is rejected",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "initial touchpoint cannot be rewritten",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "wrong provider cannot queue automated email",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "authorized provider and approval permit queued dispatch metadata",
+      "passed": true
+    },
+    {
+      "name": "provider completion requires matching provider evidence",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "revoked provider source blocks execution of queued email",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "revoked source denies new CRM ingestion",
+      "passed": true,
+      "sqlstate": "23514"
+    },
+    {
+      "name": "revocation preserves historical account visibility",
+      "passed": true
+    }
+  ],
+  "passed": 62,
+  "fixture_persistence": "none; transaction rolled back",
+  "native_postgresql_server_tested": false
+}

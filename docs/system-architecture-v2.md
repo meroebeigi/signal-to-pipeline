@@ -24,7 +24,7 @@ A workspace has an organization, one or more brands, membership roles and allowe
 | Workflow definitions and runs | Versioned structured graph, typed node contracts, execution/step status, error, idempotency, dry-run side-effect flag |
 | Customer health and analytics | Observed retention events, risk/forecast model scope, workflow recommendation and recorded action, source-level metrics and units |
 
-The next schema-design task will specify keys, foreign keys, PostgreSQL constraints, row/tenant policy, API contracts and migrations. The [implemented eligibility guard](phase-1-eligibility-guard.md) default-denies unapproved source, feature-contract, mode and model selections in the current research interfaces. Database/API services must invoke the same guard and enforce workspace authorization in Step 4 and later phases. Benchmarks and operational data use distinct stores or enforced source/workspace scopes.
+The [implemented multi-company schema and data contracts](phase-1-multi-company-database.md) specify composite keys, foreign keys, PostgreSQL constraints, row-level policies, versioned request contracts and migrations. The migration and catalog were validated in an isolated embedded PostgreSQL engine; native database deployment and API integration remain Phase 3. The [implemented eligibility guard](phase-1-eligibility-guard.md) default-denies unapproved source, feature-contract, mode and model selections in the current research interfaces. Database/API services must invoke the same guard and enforce workspace authorization during the future application integration phase. Benchmarks and operational data use distinct stores or enforced source/workspace scopes.
 
 ## Tool and workflow boundaries
 
@@ -32,7 +32,7 @@ Apollo performs approved prospect discovery. Clay may enrich authorized records 
 
 Models predict only compatible outcomes and input schema/time window. SHAP explains a fitted model rather than asserting causality. User-facing views show source, timestamp, model version and uncertainty. If data or rights are missing, render Awaiting data or Unavailable with the concrete reason.
 
-## Data contracts to implement
+## Implemented design contracts for application integration
 
 - Company data import: validated input fields, stable import/event identifiers, normalized field values without inventing missing data, row-result report.
 - Historical model records: source key, workspace scope, feature cutoff and outcome observation window. For Olist, join only documented mql_id/seller_id within the Olist context; maintain order-item grain and avoid payment/review fanout.
