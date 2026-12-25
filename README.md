@@ -13,7 +13,10 @@ A solo TechLabs Copenhagen project combining data science, deep learning, market
 - [Step 5: UI/UX prototype](docs/ui-ux-prototype.md) — [interactive source](prototype/index.html)
 
 ### Phase 2 — Data science and deep learning
-Planned.
+- [Step 1: Data cleaning and exploratory data analysis](docs/phase-2-data-cleaning-and-eda.md)
+- [Analysis notebook](analysis/data_cleaning_and_eda.ipynb)
+- Step 2: Customer segmentation (planned)
+- Step 3: Lead scoring baselines and deep learning (planned)
 
 ### Phase 3 — Platform development
 Planned.
