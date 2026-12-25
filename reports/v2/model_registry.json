@@ -1,0 +1,670 @@
+{
+  "models": [
+    {
+      "archive_sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+      "artifact": "artifacts/v2/bank-marketing.joblib",
+      "dataset": "bank-marketing",
+      "explainability": {
+        "method": "TreeExplainer",
+        "sample_rows": 128,
+        "top_mean_absolute_contributions": [
+          {
+            "feature": "numeric__emp.var.rate",
+            "value": 0.04466875608313114
+          },
+          {
+            "feature": "categorical__day_of_week_mon",
+            "value": 0.020679758884611852
+          },
+          {
+            "feature": "categorical__month_oct",
+            "value": 0.012724203438712917
+          },
+          {
+            "feature": "numeric__cons.price.idx",
+            "value": 0.010774858030837938
+          },
+          {
+            "feature": "categorical__month_may",
+            "value": 0.010584614718738465
+          },
+          {
+            "feature": "numeric__cons.conf.idx",
+            "value": 0.007276340389956844
+          },
+          {
+            "feature": "numeric__euribor3m",
+            "value": 0.006497824074696911
+          },
+          {
+            "feature": "categorical__contact_telephone",
+            "value": 0.005853302473828449
+          },
+          {
+            "feature": "categorical__month_nov",
+            "value": 0.0049029712727786876
+          },
+          {
+            "feature": "categorical__contact_cellular",
+            "value": 0.0048497527049736235
+          },
+          {
+            "feature": "categorical__day_of_week_wed",
+            "value": 0.0043066920306668345
+          },
+          {
+            "feature": "numeric__nr.employed",
+            "value": 0.0036179133648716233
+          },
+          {
+            "feature": "categorical__day_of_week_tue",
+            "value": 0.0017038650748705062
+          },
+          {
+            "feature": "categorical__job_blue-collar",
+            "value": 0.0011724702830851203
+          },
+          {
+            "feature": "categorical__month_jul",
+            "value": 0.0011514816900494186
+          }
+        ]
+      },
+      "feature_columns": [
+        "job",
+        "default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "pdays",
+        "previous",
+        "poutcome",
+        "emp.var.rate",
+        "cons.price.idx",
+        "cons.conf.idx",
+        "euribor3m",
+        "nr.employed"
+      ],
+      "id": "bank-marketing-classifier",
+      "limitation": "Term-deposit telephone response; not email campaign performance.",
+      "model_version": "v2.0",
+      "partition_rows": {
+        "test": 8238,
+        "train": 24712,
+        "validation": 8238
+      },
+      "rows": 41188,
+      "selected_model": "random_forest",
+      "selection_metric": "validation average precision",
+      "split": "chronological source row order, 60/20/20",
+      "task": "Campaign response benchmark",
+      "test": {
+        "average_precision": 0.3699896660955463,
+        "brier": 0.23627637696934375,
+        "f1_at_0_5": 0.0,
+        "f1_at_review_threshold": 0.4781420765027322,
+        "lift_at_top_20pct": 1.1611354254261907,
+        "positive_rate": 0.3083272638990046,
+        "precision_at_0_5": 0.0,
+        "precision_at_review_threshold": 0.3890810276679842,
+        "precision_at_top_20pct": 0.3580097087378641,
+        "recall_at_0_5": 0.0,
+        "recall_at_review_threshold": 0.6200787401574803,
+        "review_fraction": 0.4913814032532168,
+        "roc_auc": 0.6019660510802244,
+        "rows": 8238,
+        "validation_selected_threshold": 0.13546653878352824
+      },
+      "validation": {
+        "logistic_regression": {
+          "average_precision": 0.09946130689391708,
+          "brier": 0.10985082763571569,
+          "f1_at_0_5": 0.0,
+          "lift_at_top_20pct": 0.4494522866632601,
+          "positive_rate": 0.11070648215586307,
+          "precision_at_0_5": 0.0,
+          "precision_at_top_20pct": 0.04975728155339806,
+          "recall_at_0_5": 0.0,
+          "roc_auc": 0.4888644625486731,
+          "rows": 8238
+        },
+        "random_forest": {
+          "average_precision": 0.1192127791128913,
+          "brier": 0.10115606286789966,
+          "f1_at_0_5": 0.0,
+          "lift_at_top_20pct": 1.1948853474706183,
+          "positive_rate": 0.11070648215586307,
+          "precision_at_0_5": 0.0,
+          "precision_at_top_20pct": 0.13228155339805825,
+          "recall_at_0_5": 0.0,
+          "roc_auc": 0.5375334964150753,
+          "rows": 8238
+        },
+        "xgboost": {
+          "average_precision": 0.08736805900575409,
+          "brier": 0.10499799251556396,
+          "f1_at_0_5": 0.0,
+          "lift_at_top_20pct": 0.5481125447112928,
+          "positive_rate": 0.11070648215586307,
+          "precision_at_0_5": 0.0,
+          "precision_at_top_20pct": 0.06067961165048544,
+          "recall_at_0_5": 0.0,
+          "roc_auc": 0.40814057179188756,
+          "rows": 8238
+        }
+      },
+      "workspace": "portuguese-bank"
+    },
+    {
+      "archive_sha256": "696c3a1812267980751f30d19193a1b430ac4ad76172bb089e664c96813ead66",
+      "artifact": "artifacts/v2/iranian-churn.joblib",
+      "dataset": "iranian-churn",
+      "explainability": {
+        "method": "TreeExplainer",
+        "sample_rows": 128,
+        "top_mean_absolute_contributions": [
+          {
+            "feature": "numeric__Frequency of use",
+            "value": 1.1924854516983032
+          },
+          {
+            "feature": "numeric__Complains",
+            "value": 0.6746699213981628
+          },
+          {
+            "feature": "numeric__Seconds of Use",
+            "value": 0.6547471284866333
+          },
+          {
+            "feature": "numeric__Call  Failure",
+            "value": 0.5900087952613831
+          },
+          {
+            "feature": "numeric__Frequency of SMS",
+            "value": 0.5744047164916992
+          },
+          {
+            "feature": "numeric__Subscription  Length",
+            "value": 0.4599723219871521
+          },
+          {
+            "feature": "numeric__Charge  Amount",
+            "value": 0.45187702775001526
+          },
+          {
+            "feature": "numeric__Distinct Called Numbers",
+            "value": 0.1629548966884613
+          },
+          {
+            "feature": "numeric__Tariff Plan",
+            "value": 0.0019160333322361112
+          }
+        ]
+      },
+      "feature_columns": [
+        "Call  Failure",
+        "Complains",
+        "Subscription  Length",
+        "Charge  Amount",
+        "Seconds of Use",
+        "Frequency of use",
+        "Frequency of SMS",
+        "Distinct Called Numbers",
+        "Tariff Plan"
+      ],
+      "id": "iranian-churn-classifier",
+      "limitation": "Churn at month 12; first nine months of features; not a B2B churn forecast.",
+      "model_version": "v2.0",
+      "partition_rows": {
+        "test": 635,
+        "train": 1888,
+        "validation": 627
+      },
+      "rows": 3150,
+      "selected_model": "xgboost",
+      "selection_metric": "validation average precision",
+      "split": "duplicate-feature group-disjoint stratified split",
+      "task": "Customer churn benchmark",
+      "test": {
+        "average_precision": 0.910481315077345,
+        "brier": 0.04137558490037918,
+        "f1_at_0_5": 0.8020304568527918,
+        "f1_at_review_threshold": 0.8053097345132744,
+        "lift_at_top_20pct": 4.554455445544554,
+        "positive_rate": 0.15905511811023623,
+        "precision_at_0_5": 0.8229166666666666,
+        "precision_at_review_threshold": 0.728,
+        "precision_at_top_20pct": 0.7244094488188977,
+        "recall_at_0_5": 0.7821782178217822,
+        "recall_at_review_threshold": 0.900990099009901,
+        "review_fraction": 0.1968503937007874,
+        "roc_auc": 0.9788167018949085,
+        "rows": 635,
+        "validation_selected_threshold": 0.3007499873638153
+      },
+      "validation": {
+        "logistic_regression": {
+          "average_precision": 0.767242736163598,
+          "brier": 0.06933136643664929,
+          "f1_at_0_5": 0.5921052631578947,
+          "lift_at_top_20pct": 3.9098639455782314,
+          "positive_rate": 0.15629984051036683,
+          "precision_at_0_5": 0.8333333333333334,
+          "precision_at_top_20pct": 0.6111111111111112,
+          "recall_at_0_5": 0.45918367346938777,
+          "roc_auc": 0.9416496277149802,
+          "rows": 627
+        },
+        "random_forest": {
+          "average_precision": 0.8537919209972771,
+          "brier": 0.05224405379259692,
+          "f1_at_0_5": 0.743455497382199,
+          "lift_at_top_20pct": 4.519193391642371,
+          "positive_rate": 0.15629984051036683,
+          "precision_at_0_5": 0.7634408602150538,
+          "precision_at_top_20pct": 0.7063492063492064,
+          "recall_at_0_5": 0.7244897959183674,
+          "roc_auc": 0.9690791250337564,
+          "rows": 627
+        },
+        "xgboost": {
+          "average_precision": 0.8737111997232064,
+          "brier": 0.04703635349869728,
+          "f1_at_0_5": 0.7589743589743589,
+          "lift_at_top_20pct": 4.519193391642371,
+          "positive_rate": 0.15629984051036683,
+          "precision_at_0_5": 0.7628865979381443,
+          "precision_at_top_20pct": 0.7063492063492064,
+          "recall_at_0_5": 0.7551020408163265,
+          "roc_auc": 0.9739786273677713,
+          "rows": 627
+        }
+      },
+      "workspace": "iranian-telecom"
+    },
+    {
+      "archive_sha256": "d476efe8d16ab267ce10535859ed3dd2d6e186bbb50c9d405a1e7bc05c200171",
+      "artifact": "artifacts/v2/olist-funnel.joblib",
+      "dataset": "olist-funnel",
+      "explainability": {
+        "method": "LinearExplainer",
+        "sample_rows": 128,
+        "top_mean_absolute_contributions": [
+          {
+            "feature": "categorical__month_2",
+            "value": 0.3272750411205999
+          },
+          {
+            "feature": "categorical__landing_page_id_22c29808c4f815213303f8933030604c",
+            "value": 0.21333396518403694
+          },
+          {
+            "feature": "categorical__month_1",
+            "value": 0.19102276476467964
+          },
+          {
+            "feature": "categorical__origin_paid_search",
+            "value": 0.16470992594012987
+          },
+          {
+            "feature": "categorical__origin_unknown",
+            "value": 0.15033783703705925
+          },
+          {
+            "feature": "categorical__month_7",
+            "value": 0.12563871161875498
+          },
+          {
+            "feature": "categorical__landing_page_id_b76ef37428e6799c421989521c0e5077",
+            "value": 0.11534097291370235
+          },
+          {
+            "feature": "categorical__origin_organic_search",
+            "value": 0.1085931559809912
+          },
+          {
+            "feature": "categorical__weekday_2",
+            "value": 0.08979942109640343
+          },
+          {
+            "feature": "categorical__origin_email",
+            "value": 0.07968450387018883
+          },
+          {
+            "feature": "categorical__landing_page_id_ce1a65abd0973638f1c887a6efcfa82d",
+            "value": 0.06572315576021008
+          },
+          {
+            "feature": "categorical__origin_social",
+            "value": 0.06400361233391506
+          },
+          {
+            "feature": "categorical__month_8",
+            "value": 0.053745457710116816
+          },
+          {
+            "feature": "categorical__landing_page_id_40dec9f3d5259a3d2dbcdab2114fae47",
+            "value": 0.05231042627909274
+          },
+          {
+            "feature": "categorical__month_9",
+            "value": 0.049344769988333745
+          }
+        ]
+      },
+      "feature_columns": [
+        "origin",
+        "landing_page_id",
+        "weekday",
+        "month"
+      ],
+      "id": "olist-funnel-classifier",
+      "limitation": "Recorded linked win versus no recorded won deal in the released sample; absence is not confirmed lost, observation horizons vary.",
+      "model_version": "v2.0",
+      "partition_rows": {
+        "test": 2655,
+        "train": 4171,
+        "validation": 1173
+      },
+      "rows": 7999,
+      "selected_model": "logistic_regression",
+      "selection_metric": "validation average precision",
+      "split": "contact dates: before March 2018 / March / April-May",
+      "task": "Lead scoring and recorded deal conversion",
+      "test": {
+        "average_precision": 0.20180341783693756,
+        "brier": 0.10626913292944686,
+        "f1_at_0_5": 0.0,
+        "f1_at_review_threshold": 0.29713114754098363,
+        "lift_at_top_20pct": 1.9329073482428114,
+        "positive_rate": 0.11789077212806026,
+        "precision_at_0_5": 0.0,
+        "precision_at_review_threshold": 0.2187028657616893,
+        "precision_at_top_20pct": 0.2278719397363465,
+        "recall_at_0_5": 0.0,
+        "recall_at_review_threshold": 0.46325878594249204,
+        "review_fraction": 0.2497175141242938,
+        "roc_auc": 0.6878060858390878,
+        "rows": 2655,
+        "validation_selected_threshold": 0.06973927463894579
+      },
+      "validation": {
+        "logistic_regression": {
+          "average_precision": 0.1899094885872566,
+          "brier": 0.12790041769047134,
+          "f1_at_0_5": 0.0,
+          "lift_at_top_20pct": 1.5936682901820045,
+          "positive_rate": 0.14151747655583974,
+          "precision_at_0_5": 0.0,
+          "precision_at_top_20pct": 0.225531914893617,
+          "recall_at_0_5": 0.0,
+          "roc_auc": 0.6192166880032544,
+          "rows": 1173
+        },
+        "random_forest": {
+          "average_precision": 0.17762855975127673,
+          "brier": 0.12409690316086378,
+          "f1_at_0_5": 0.0,
+          "lift_at_top_20pct": 1.2328377339143808,
+          "positive_rate": 0.14151747655583974,
+          "precision_at_0_5": 0.0,
+          "precision_at_top_20pct": 0.17446808510638298,
+          "recall_at_0_5": 0.0,
+          "roc_auc": 0.6068783575214463,
+          "rows": 1173
+        },
+        "xgboost": {
+          "average_precision": 0.16995902092379112,
+          "brier": 0.12911459803581238,
+          "f1_at_0_5": 0.0,
+          "lift_at_top_20pct": 1.262906946936683,
+          "positive_rate": 0.14151747655583974,
+          "precision_at_0_5": 0.0,
+          "precision_at_top_20pct": 0.17872340425531916,
+          "recall_at_0_5": 0.0,
+          "roc_auc": 0.6012221677175434,
+          "rows": 1173
+        }
+      },
+      "workspace": "olist"
+    },
+    {
+      "archive_sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+      "artifact": "artifacts/v2/olist-gmv-forecast.joblib",
+      "dataset": "olist-ecommerce",
+      "id": "olist-gmv-forecast",
+      "interval": {
+        "first": "2017-04-16",
+        "last": "2018-08-26"
+      },
+      "limitation": "Retrospective rolling one-step benchmark with observed earlier weeks; delivered-order item GMV is not platform revenue and final delivery status would not be known in real time.",
+      "model_version": "v2.0",
+      "partition_rows": {
+        "test": 15,
+        "train": 43,
+        "validation": 14
+      },
+      "selected_model": "four_week_average",
+      "selection_metric": "validation MAE",
+      "task": "Weekly merchandise GMV forecast (BRL)",
+      "test": {
+        "mae_brl": 45942.73000000001,
+        "wape": 0.22704116808734517
+      },
+      "validation": {
+        "four_week_average": {
+          "mae_brl": 18043.85,
+          "wape": 0.08033463340649
+        },
+        "lag_1_naive": {
+          "mae_brl": 18165.925,
+          "wape": 0.08087813439841231
+        },
+        "ridge_lags": {
+          "mae_brl": 20589.12445843517,
+          "wape": 0.09166667676404905
+        }
+      },
+      "workspace": "olist"
+    },
+    {
+      "archive_sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+      "artifact": "artifacts/v2/olist-seller-segmentation.joblib",
+      "candidate_silhouette": {
+        "2": 0.4054875303174953,
+        "3": 0.36011766554625657,
+        "4": 0.3639405606621361,
+        "5": 0.346368496180693,
+        "6": 0.33604606019952654
+      },
+      "dataset": "olist-ecommerce",
+      "id": "olist-seller-segmentation",
+      "limitation": "Descriptive seller segmentation, not customer purchase propensity. GMV is item price, not platform revenue.",
+      "model_version": "v2.0",
+      "profiles": [
+        {
+          "merchandise_gmv": 287.0,
+          "order_count": 3.0,
+          "recency_days": 131.0,
+          "segment": 0,
+          "sellers": 1691
+        },
+        {
+          "merchandise_gmv": 4045.275,
+          "order_count": 29.0,
+          "recency_days": 16.0,
+          "segment": 1,
+          "sellers": 1254
+        }
+      ],
+      "selected_clusters": 2,
+      "selected_model": "k-means",
+      "sellers": 2945,
+      "task": "B2B seller RFM segmentation",
+      "workspace": "olist"
+    },
+    {
+      "archive_sha256": "2972e6184d3ad7beaaa831d9fc2b059dc3ee29df69d1ec593c466a5cd8485d14",
+      "artifact": "artifacts/v2/online-shoppers.joblib",
+      "dataset": "online-shoppers",
+      "explainability": {
+        "method": "TreeExplainer",
+        "sample_rows": 128,
+        "top_mean_absolute_contributions": [
+          {
+            "feature": "numeric__ExitRates",
+            "value": 0.5103843808174133
+          },
+          {
+            "feature": "numeric__ProductRelated_Duration",
+            "value": 0.3895329236984253
+          },
+          {
+            "feature": "categorical__Month_Nov",
+            "value": 0.2601577043533325
+          },
+          {
+            "feature": "numeric__Administrative",
+            "value": 0.1527518481016159
+          },
+          {
+            "feature": "numeric__BounceRates",
+            "value": 0.12929704785346985
+          },
+          {
+            "feature": "categorical__Month_Mar",
+            "value": 0.09018455445766449
+          },
+          {
+            "feature": "categorical__TrafficType_3",
+            "value": 0.07475630193948746
+          },
+          {
+            "feature": "numeric__ProductRelated",
+            "value": 0.06930974870920181
+          },
+          {
+            "feature": "categorical__OperatingSystems_3",
+            "value": 0.056469086557626724
+          },
+          {
+            "feature": "numeric__Administrative_Duration",
+            "value": 0.05338981747627258
+          },
+          {
+            "feature": "categorical__Month_May",
+            "value": 0.049020856618881226
+          },
+          {
+            "feature": "categorical__VisitorType_Returning_Visitor",
+            "value": 0.047930262982845306
+          },
+          {
+            "feature": "categorical__OperatingSystems_2",
+            "value": 0.04274316877126694
+          },
+          {
+            "feature": "numeric__SpecialDay",
+            "value": 0.03927299752831459
+          },
+          {
+            "feature": "categorical__Month_Dec",
+            "value": 0.03815695270895958
+          }
+        ]
+      },
+      "feature_columns": [
+        "Administrative",
+        "Administrative_Duration",
+        "Informational",
+        "Informational_Duration",
+        "ProductRelated",
+        "ProductRelated_Duration",
+        "BounceRates",
+        "ExitRates",
+        "SpecialDay",
+        "Month",
+        "OperatingSystems",
+        "Browser",
+        "Region",
+        "TrafficType",
+        "VisitorType",
+        "Weekend"
+      ],
+      "id": "online-shoppers-classifier",
+      "limitation": "Observed session purchase, not lead-to-opportunity; no PageValues leakage.",
+      "model_version": "v2.0",
+      "partition_rows": {
+        "test": 2466,
+        "train": 7398,
+        "validation": 2466
+      },
+      "rows": 12330,
+      "selected_model": "xgboost",
+      "selection_metric": "validation average precision",
+      "split": "duplicate-feature group-disjoint stratified split",
+      "task": "Purchase conversion benchmark",
+      "test": {
+        "average_precision": 0.35749460818441664,
+        "brier": 0.11494676023721695,
+        "f1_at_0_5": 0.12698412698412698,
+        "f1_at_review_threshold": 0.4132231404958678,
+        "lift_at_top_20pct": 2.247663056150243,
+        "positive_rate": 0.1549067315490673,
+        "precision_at_0_5": 0.4745762711864407,
+        "precision_at_review_threshold": 0.31824611032531824,
+        "precision_at_top_20pct": 0.3481781376518219,
+        "recall_at_0_5": 0.07329842931937172,
+        "recall_at_review_threshold": 0.5890052356020943,
+        "review_fraction": 0.2866991078669911,
+        "roc_auc": 0.7684602707238395,
+        "rows": 2466,
+        "validation_selected_threshold": 0.21621866524219513
+      },
+      "validation": {
+        "logistic_regression": {
+          "average_precision": 0.3400718784652459,
+          "brier": 0.11742830051614193,
+          "f1_at_0_5": 0.07317073170731707,
+          "lift_at_top_20pct": 2.156188396888314,
+          "positive_rate": 0.1549067315490673,
+          "precision_at_0_5": 0.5357142857142857,
+          "precision_at_top_20pct": 0.3340080971659919,
+          "recall_at_0_5": 0.03926701570680628,
+          "roc_auc": 0.7479625368049763,
+          "rows": 2466
+        },
+        "random_forest": {
+          "average_precision": 0.36145189486330603,
+          "brier": 0.11347250976908639,
+          "f1_at_0_5": 0.07692307692307693,
+          "lift_at_top_20pct": 2.4175445662081096,
+          "positive_rate": 0.1549067315490673,
+          "precision_at_0_5": 0.47058823529411764,
+          "precision_at_top_20pct": 0.37449392712550605,
+          "recall_at_0_5": 0.041884816753926704,
+          "roc_auc": 0.7830579031463859,
+          "rows": 2466
+        },
+        "xgboost": {
+          "average_precision": 0.37230679677788303,
+          "brier": 0.11278223991394043,
+          "f1_at_0_5": 0.11574074074074074,
+          "lift_at_top_20pct": 2.469815800072069,
+          "positive_rate": 0.1549067315490673,
+          "precision_at_0_5": 0.5,
+          "precision_at_top_20pct": 0.3825910931174089,
+          "recall_at_0_5": 0.06544502617801047,
+          "roc_auc": 0.7882558209645165,
+          "rows": 2466
+        }
+      },
+      "workspace": "online-retailer"
+    }
+  ],
+  "policy": "real_observed_data_only",
+  "python": "3.12.16",
+  "scikit_learn": "1.8.0"
+}
