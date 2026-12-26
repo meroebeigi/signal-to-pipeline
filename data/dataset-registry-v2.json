@@ -174,8 +174,30 @@
           "constraints": "Observed purchases and deliveries before cutoff; one row per entity; noncommercial descriptive research only."
         },
         "merchandise_forecasting": {
-          "enabled": false,
-          "reason": "Establish complete historical period and leakage-safe temporal feature contract before fitting."
+          "enabled": true,
+          "kind": "derived_research",
+          "inputs": [
+            "items",
+            "orders"
+          ],
+          "features": [
+            "lag_1",
+            "lag_7",
+            "lag_14",
+            "lag_28",
+            "mean_7",
+            "mean_28",
+            "weekday_sin",
+            "weekday_cos",
+            "time_index"
+          ],
+          "target": "daily_recorded_merchandise_value",
+          "grain": "purchase_date",
+          "observation_start": "2017-02-01",
+          "observation_end": "2018-08-26",
+          "horizon_days": 7,
+          "split_policy": "rolling_origin_7day_nonoverlapping_12_development_12_test",
+          "constraints": "Observed purchase-date item prices across all statuses, excluding sparse boundaries; each date must have observed item records and at least one order. No future order status, field availability or external completeness claims. Noncommercial research only."
         }
       }
     },

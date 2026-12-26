@@ -1,0 +1,76 @@
+{
+  "selected_model": "holt_winters",
+  "forecast_horizon_days": 7,
+  "development_origins": 12,
+  "test_origins": 12,
+  "development_interval_radii": {
+    "seasonal_naive": 49287.56,
+    "holt_winters": 47305.57233540583,
+    "xgboost": 70957.50921875,
+    "pytorch_mlp": 75527.038515625
+  },
+  "test_weekly": [
+    {
+      "period": "test",
+      "model": "seasonal_naive",
+      "grain": "weekly",
+      "n": 12,
+      "mae": 31593.638333333336,
+      "rmse": 43511.00633004348,
+      "wape": 0.1505220657691543,
+      "bias_pct": 0.022379475518722807,
+      "interval_coverage": 0.8333333333333334
+    },
+    {
+      "period": "test",
+      "model": "holt_winters",
+      "grain": "weekly",
+      "n": 12,
+      "mae": 22034.190900064237,
+      "rmse": 35135.4734937651,
+      "wape": 0.10497784069175436,
+      "bias_pct": 0.027446102553783595,
+      "interval_coverage": 0.9166666666666666
+    },
+    {
+      "period": "test",
+      "model": "xgboost",
+      "grain": "weekly",
+      "n": 12,
+      "mae": 23913.408333333336,
+      "rmse": 35372.68929082117,
+      "wape": 0.11393102573175126,
+      "bias_pct": -0.002996462671805223,
+      "interval_coverage": 0.9166666666666666
+    },
+    {
+      "period": "test",
+      "model": "pytorch_mlp",
+      "grain": "weekly",
+      "n": 12,
+      "mae": 35074.74040039062,
+      "rmse": 44745.869710359235,
+      "wape": 0.16710713485041617,
+      "bias_pct": 0.08815764915109521,
+      "interval_coverage": 0.9166666666666666
+    }
+  ],
+  "next_week_forecast_total": 110284.26464440508,
+  "next_week_lower_80": 62978.69230899925,
+  "next_week_upper_80": 157589.8369798109,
+  "artifact_sha256": "54d31fca31d695667ba30f5eede7ae4a5434bcf54b7702f837f7867d95d1e78a",
+  "source": "olist_ecommerce",
+  "contract": "merchandise_forecasting",
+  "observation_start": "2017-02-01",
+  "observation_end": "2018-08-26",
+  "observed_days": 572,
+  "recorded_orders": 98162,
+  "orders_with_items": 97448,
+  "merchandise_value": 13410834.049999999,
+  "freight_value": 2226185.5,
+  "full_calendar_months": 18,
+  "input_sha256": {
+    "items": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    "orders": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf"
+  }
+}
