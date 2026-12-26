@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import json
 import re
-from backend import abm, ai_icp, ai_outreach, crm
+from backend import abm, ai_icp, ai_outreach, crm, customer_evidence as ce
 from backend.auth import Forbidden
 from analysis.v2.eligibility import EligibilityError
 
@@ -73,6 +73,10 @@ def safe_label(value):
 def context_for(conn,w,b,contact,account,payload):
     context={"channel":payload.channel,"tone":payload.tone,"language":payload.language,"objective":payload.objective,
         "industry":safe_label(account["industry"]),"country":account["country_code"],"employee_band":abm.band(account["employees"]),"job_role":safe_label(contact["job_title"])}
+    if payload.objective=="follow-up" and not payload.interaction_id: raise crm.Conflict("Select a recorded contact interaction for follow-up")
+    if payload.interaction_id:
+        event=ce.contact_event(conn,w,b,contact["id"],account["id"],payload.interaction_id)
+        context["recorded_interaction"]={"type":event["event_type"],"days_ago":(now()-event["occurred_at"]).days,"lifecycle":ce.lifecycle(conn,w,b,account["id"])}
     if payload.profile_id:
         profile,_=abm.get_profile(conn,w,b,payload.profile_id)
         target=conn.execute("SELECT id FROM stp.abm_targets WHERE workspace_id=%s AND brand_id=%s AND icp_version_id=%s AND account_id=%s AND status='approved'",(w,b,payload.profile_id,account["id"])).fetchone()
@@ -116,7 +120,7 @@ def generate(dsn,token,w,b,payload):
             return {"status":prior["status"],"draft":crm.one(conn,"outreach_drafts",w,b,payload.request_id) if prior["status"]=="completed" else None}
         group,number,campaign=revision(conn,w,b,payload.previous_draft_id,payload.contact_id,payload.channel,payload.request_id)
         context=context_for(conn,w,b,contact,account,payload)
-        evidence={"contact_id":str(contact["id"]),"account_id":str(account["id"]),"permission_event_id":str(state["current_event_id"]),"profile_id":str(payload.profile_id) if payload.profile_id else None,"context":context}
+        evidence={"contact_id":str(contact["id"]),"account_id":str(account["id"]),"permission_event_id":str(state["current_event_id"]),"profile_id":str(payload.profile_id) if payload.profile_id else None,"interaction_id":str(payload.interaction_id) if payload.interaction_id else None,"context":context}
         input_ref="request:"+request_hash+":"+abm.fingerprint(evidence)
         request={"source_id":source,"source_authorization_id":contact["source_authorization_id"],"purpose":"outreach","request_key":str(payload.request_id),"provider":ai_icp.PROVIDER,"model_ref":ai_icp.MODEL,"input_evidence_ref":input_ref}
         crm.command("ai_generation_request",w,b,actor,request)

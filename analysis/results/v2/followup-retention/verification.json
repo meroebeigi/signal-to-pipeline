@@ -1,0 +1,16 @@
+{
+  "milestone": "4.3",
+  "regression_tests": {"passed": 84, "failed": 0, "skipped": 0},
+  "frontend_javascript_syntax": "passed",
+  "local_http_smoke": {"readiness": 200, "crm": 200, "crm_javascript": 200, "unauthenticated_customer_health": 401},
+  "live_ai_smoke": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "input": "structural subscription and interaction context only; no customer or recipient identifiers",
+    "retention": {"validated": true, "allowed_action": true, "due_days": 7},
+    "followup": {"validated": true, "subject_present": true, "message_characters": 297}
+  },
+  "native_crm": "Disposable PostgreSQL test verified observed contact activity and subscription recording, request replay, descriptive priority, prohibited viewer writes, explicit context transfer, failed AI runs, recommendation review and idempotent internal task creation, changed evidence rejection, permission-linked follow-up and absent or invalid interaction rejection.",
+  "external_dispatches_created": 0,
+  "operational_prerequisites": "Approved real company records, interaction and subscription history, recipient permission and compatible approved operational churn model. The registry has no active operational model, so descriptive priorities do not claim probability."
+}

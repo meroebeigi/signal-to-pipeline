@@ -27,6 +27,7 @@ class Generate(Strict):
     objective: Literal["introduction","meeting","follow-up","reactivation"]
     profile_id: UUID | None=None
     previous_draft_id: UUID | None=None
+    interaction_id: UUID | None=None
     confirm_context_transfer: Literal[True]
 
 class Edit(Strict):

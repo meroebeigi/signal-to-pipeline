@@ -261,6 +261,85 @@ class CRMIntegrationTests(unittest.TestCase):
             with psycopg.connect(self.owner) as conn:
                 self.assertEqual(conn.execute("SELECT count(*) FROM stp.outreach_dispatches WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],0)
 
+    def test_00_retention_and_followup_flow(self):
+        from datetime import datetime,timezone,timedelta
+        from backend import ai_retention,ai_outreach,ai_icp
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            with psycopg.connect(self.owner) as conn:
+                brand=create_brand(conn,self.work,"Retention structural","EUR")
+                for role in ("sales","viewer"): grant_membership(conn,self.work,f"{role}@example.test",role,[self.brand,brand])
+                source=authorize_operational_source(conn,self.work,brand,TEST_SOURCE,"owner@example.test","retention test","isolated test")
+                account=conn.execute("INSERT INTO stp.accounts(workspace_id,brand_id,source_authorization_id,name,industry,employees,country_code) VALUES (%s,%s,%s,'Retention structural account','Software',90,'DK') RETURNING id",(self.work,brand,source)).fetchone()[0]
+                contact=conn.execute("INSERT INTO stp.contacts(workspace_id,brand_id,source_authorization_id,account_id,name,email,job_title) VALUES (%s,%s,%s,%s,'Retention structural contact','retention@example.test','Marketing Manager') RETURNING id",(self.work,brand,source,account)).fetchone()[0]
+            base=f"/api/v2/workspaces/{self.work}/brands/{brand}"
+            root=base+"/customer-success"; outreach=base+"/outreach"
+            sales=self.login("sales"); viewer=self.login("viewer")
+            now=datetime.now(timezone.utc)
+            activity={"request_id":str(uuid4()),"source_authorization_id":str(source),"account_id":str(account),"contact_id":str(contact),"event_type":"meeting_held","occurred_at":(now-timedelta(days=5)).isoformat(),"evidence_ref":"structural meeting reference"}
+            self.assertEqual(self.client.post(root+"/interactions",json=activity,headers=viewer).status_code,403)
+            self.assertEqual(self.client.post(root+"/interactions",json=activity,headers=sales).status_code,200)
+            self.assertEqual(self.client.post(root+"/interactions",json=activity,headers=sales).status_code,200)
+            self.assertEqual(len(self.client.get(root+f"/interactions/{contact}",headers=sales).json()),1)
+            subscription={"request_id":str(uuid4()),"source_authorization_id":str(source),"account_id":str(account),"external_key":"structural-subscription","state":"paused","event_type":"paused","started_at":(now-timedelta(days=80)).isoformat(),"occurred_at":(now-timedelta(days=1)).isoformat(),"evidence_ref":"structural subscription reference"}
+            self.assertEqual(self.client.post(root+"/subscriptions",json=subscription,headers=viewer).status_code,403)
+            result=self.client.post(root+"/subscriptions",json=subscription,headers=sales)
+            self.assertEqual(result.status_code,200,result.text)
+            subscription_id=result.json()["id"]
+            self.assertEqual(self.client.post(root+"/subscriptions",json=subscription,headers=sales).status_code,200)
+            health=self.client.get(root+"/health",headers=sales)
+            self.assertEqual(health.status_code,200,health.text)
+            self.assertEqual(health.json()[0]["priority"],"high")
+            self.assertEqual(health.json()[0]["last_interaction_days"],5)
+            request={"request_id":str(uuid4()),"subscription_id":subscription_id,"confirm_context_transfer":True}
+            proposal={"action":"investigate_pause","rationale":"Observed pause.","next_steps":"Review customer needs.","due_days":3}
+            self.assertEqual(self.client.post(root+"/recommendations",json=request).status_code,401)
+            with patch.object(ai_retention,"generate",return_value=proposal) as model:
+                self.assertEqual(self.client.post(root+"/recommendations",json=request,headers=viewer).status_code,403)
+                generated=self.client.post(root+"/recommendations",json=request,headers=sales)
+                self.assertEqual(generated.status_code,200,generated.text)
+                self.assertEqual(generated.json()["status"],"completed",generated.text)
+                self.assertNotIn("Retention structural",str(model.call_args.args[0]))
+                self.assertEqual(self.client.post(root+"/recommendations",json=request,headers=sales).status_code,200)
+                self.assertEqual(model.call_count,1)
+            recommendation=generated.json()["id"]
+            review={"decision":"approved","reason":"Reviewed observed pause"}
+            self.assertEqual(self.client.post(root+f"/recommendations/{recommendation}/review",json=review,headers=viewer).status_code,403)
+            approved=self.client.post(root+f"/recommendations/{recommendation}/review",json=review,headers=sales)
+            self.assertEqual(approved.status_code,200,approved.text)
+            self.assertEqual(approved.json()["details"]["task_id"],recommendation)
+            self.assertEqual(self.client.post(root+f"/recommendations/{recommendation}/review",json=review,headers=sales).status_code,200)
+            items=self.client.get(root+"/recommendations",headers=sales).json()
+            self.assertEqual(items[0]["review"]["task"]["state"],"open")
+            self.assertEqual(self.client.post(root+"/recommendations",json={**request,"request_id":str(uuid4()),"confirm_context_transfer":False},headers=sales).status_code,422)
+            with patch.object(ai_retention,"generate",side_effect=ai_icp.AIError("Unavailable")):
+                fail=self.client.post(root+"/recommendations",json={**request,"request_id":str(uuid4())},headers=sales)
+                self.assertEqual(fail.status_code,200,fail.text)
+                self.assertEqual(fail.json()["status"],"failed")
+            second={**request,"request_id":str(uuid4())}
+            with patch.object(ai_retention,"generate",return_value=proposal):
+                result=self.client.post(root+"/recommendations",json=second,headers=sales)
+                self.assertEqual(result.status_code,200,result.text)
+            changed={**subscription,"request_id":str(uuid4()),"subscription_id":subscription_id,"state":"active","event_type":"reactivated","occurred_at":now.isoformat()}
+            change=self.client.post(root+"/subscriptions",json=changed,headers=sales)
+            self.assertEqual(change.status_code,200,change.text)
+            self.assertEqual(self.client.post(root+f"/recommendations/{second['request_id']}/review",json=review,headers=sales).status_code,409)
+            self.assertEqual(self.client.post(root+f"/recommendations/{second['request_id']}/review",json={"decision":"rejected","reason":"State changed"},headers=sales).status_code,200)
+            permission={"request_id":str(uuid4()),"contact_id":str(contact),"channel":"email","source_authorization_id":str(source),"state":"eligible","evidence_ref":"structural permission"}
+            self.assertEqual(self.client.post(outreach+"/permissions",json=permission,headers=sales).status_code,200)
+            draft={"request_id":str(uuid4()),"contact_id":str(contact),"channel":"email","tone":"professional","language":"English","objective":"follow-up","confirm_context_transfer":True}
+            self.assertEqual(self.client.post(outreach+"/drafts",json=draft,headers=sales).status_code,409)
+            self.assertEqual(self.client.post(outreach+"/drafts",json={**draft,"interaction_id":str(uuid4())},headers=sales).status_code,404)
+            draft["interaction_id"]=activity["request_id"]
+            with patch.object(ai_outreach,"generate",return_value={"subject":"Following up","message":"Hello {{CONTACT}}, following up on our meeting. May we connect?"}) as model:
+                result=self.client.post(outreach+"/drafts",json=draft,headers=sales)
+                self.assertEqual(result.status_code,200,result.text)
+                self.assertEqual(result.json()["status"],"completed")
+                self.assertEqual(model.call_args.args[0]["recorded_interaction"]["type"],"meeting_held")
+                self.assertNotIn("Retention structural contact",str(model.call_args.args[0]))
+            with psycopg.connect(self.owner) as conn:
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.tasks WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],1)
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.outreach_dispatches WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],0)
+
     def login(self,role):
         result=self.client.post("/api/v2/auth/login",json={"email":f"{role}@example.test","password":PW})
         self.assertEqual(result.status_code,200)
