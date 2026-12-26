@@ -1,0 +1,10 @@
+feature,mean_absolute_shap
+Complains,0.0771001903272329
+Seconds of Use,0.05922986585733705
+Call  Failure,0.03765647361668722
+Frequency of SMS,0.03733313669497712
+Charge  Amount,0.03293830690253588
+Frequency of use,0.030423665887385865
+Subscription  Length,0.028600891397861546
+Distinct Called Numbers,0.014313636934070456
+Tariff Plan,0.012799540986640658

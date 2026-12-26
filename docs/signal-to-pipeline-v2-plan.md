@@ -100,7 +100,8 @@ The user-provided 28-item plan is the authoritative roadmap. Checkpoints below a
   - [ ] Obtain authorized financial revenue and cost data before operational revenue forecasts.
 - [x] Find and audit real labelled message sources, and evaluate independent CFPB issue routing and UCI SMS screening NLP models. See [source audit](phase-2-intent-data-audit.md) and [NLP evaluation](phase-2-message-intent-models.md).
   - [ ] Collect authorized, labelled B2B SaaS marketing and sales messages before operational buying-intent classification.
-- [ ] Integrate SHAP and Model Lab registry with source-compatible models.
+- [x] Integrate research model catalog, source-compatible SHAP and an interactive Model Lab prototype. See [Model Lab and explanations](phase-2-model-lab.md).
+  - [ ] Connect Model Lab to authenticated application services and operational model approval in subsequent phases.
 
 ### Phase 3 — Core application
 

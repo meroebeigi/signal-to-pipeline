@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Lab | Signal to Pipeline</title>
+<link rel="stylesheet" href="model-lab.css">
+<script defer src="model-lab-data.js"></script>
+<script defer src="model-lab.js"></script>
+</head>
+<body>
+<div class="lab">
+  <aside class="lab-sidebar">
+    <a class="brand" href="index.html">Signal <span>to Pipeline</span></a>
+    <a class="back" href="index.html">← Workspace prototype</a>
+    <div class="section-label">Research experiments</div>
+    <nav id="experiment-list" aria-label="Model Lab experiments"></nav>
+    <div class="source-note">Private research • 2.0</div>
+  </aside>
+  <main>
+    <header class="topbar"><div>Workspace / Model Lab</div><span class="badge">Read-only research</span></header>
+    <div class="content">
+      <div class="headline"><div><h1>Model Lab</h1><p>Explore evaluated models, source evidence and feature contributions.</p></div><div class="local-control"><label for="local-cases">Load private explanations</label><input id="local-cases" type="file" accept=".json,application/json"><small id="local-status" role="status">Aggregate evidence available.</small></div></div>
+      <section id="experiment" aria-live="polite"></section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

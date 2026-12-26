@@ -1,0 +1,9 @@
+feature,mean_absolute_shap
+TrafficType,0.37680796
+Month,0.3576524
+OperatingSystems,0.16237445
+SpecialDay,0.09230536
+VisitorType,0.08617122
+Browser,0.061349157
+Region,0.044090472
+Weekend,0.028092405
