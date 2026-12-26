@@ -43,10 +43,11 @@ class FoundationApiTests(unittest.TestCase):
     def test_openapi_and_no_unprotected_write_routes(self):
         document = self.client.get("/openapi.json").json()
         self.assertEqual(document["info"]["version"], "2.0.0")
-        self.assertEqual(set(document["paths"]), {
-            "/health/live", "/health/ready", "/api/v2/research/sources", "/api/v2/contracts/schema"})
-        for route in document["paths"]:
+        foundation = {"/health/live", "/health/ready", "/api/v2/research/sources", "/api/v2/contracts/schema"}
+        self.assertTrue(foundation.issubset(document["paths"]))
+        for route in foundation:
             self.assertEqual(self.client.post(route, json={}).status_code, 405)
+        self.assertEqual(self.client.post("/api/v2/auth/logout").status_code, 401)
 
 
 @unittest.skipUnless(OWNER_DSN and API_DSN, "Native PostgreSQL integration DSNs not configured")
@@ -65,7 +66,7 @@ class NativePostgresTests(unittest.TestCase):
                 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
                 WHERE n.nspname='stp' AND c.relkind='r'""").fetchone()
             policies = conn.execute("SELECT count(*) FROM pg_policies WHERE schemaname='stp'").fetchone()[0]
-            self.assertEqual((tables, rls, policies), (54, 47, 110))
+            self.assertEqual((tables, rls, policies), (56, 47, 110))
             self.assertEqual(conn.execute("SELECT count(*) FROM stp.source_catalog").fetchone()[0], 8)
             self.assertEqual(conn.execute("SELECT count(*) FROM stp.source_files").fetchone()[0], 26)
             self.assertEqual(conn.execute("SELECT count(*) FROM stp.feature_contracts").fetchone()[0], 4)
@@ -73,7 +74,7 @@ class NativePostgresTests(unittest.TestCase):
     def test_native_ready_and_database_backed_catalog(self):
         response = self.client.get("/health/ready")
         self.assertEqual(response.status_code, 200, response.text)
-        self.assertEqual(response.json()["migration_count"], 3)
+        self.assertEqual(response.json()["migration_count"], len(migration_files()))
         self.assertGreaterEqual(response.json()["server_version"], 160000)
         sources = self.client.get("/api/v2/research/sources")
         self.assertEqual(sources.status_code, 200, sources.text)
@@ -99,7 +100,7 @@ class NativePostgresTests(unittest.TestCase):
 
     def test_migration_transaction_rolls_back_on_failure(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
-            probe = Path(directory) / "004_rollback_probe.sql"
+            probe = Path(directory) / "005_rollback_probe.sql"
             probe.write_text("BEGIN;\nCREATE TABLE stp_meta.phase3_probe (id integer);\nSELECT 1/0;\nCOMMIT;\n")
             files = migration_files()
             with patch("backend.migrate.migration_files", return_value=[*files, probe]):
@@ -107,7 +108,7 @@ class NativePostgresTests(unittest.TestCase):
                     migrate(OWNER_DSN)
         with psycopg.connect(OWNER_DSN) as conn:
             self.assertIsNone(conn.execute("SELECT to_regclass('stp_meta.phase3_probe')").fetchone()[0])
-            self.assertEqual(conn.execute("SELECT count(*) FROM stp_meta.schema_migrations").fetchone()[0], 3)
+            self.assertEqual(conn.execute("SELECT count(*) FROM stp_meta.schema_migrations").fetchone()[0], len(migration_files()))
 
     def test_rls_scope_isolation_on_native_postgres(self):
         # Structural authorization probes only, in a rolled-back transaction. No fixture is persisted.

@@ -106,7 +106,7 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 ### Phase 3 — Core application
 
 - [x] Create and verify PostgreSQL database and FastAPI foundation. See [native implementation and verification](phase-3-postgresql-fastapi.md).
-- [ ] Implement authentication and company workspaces.
+- [x] Implement authentication, company workspaces and role-based permissions. See [verified authentication and workspace services](phase-3-auth-workspaces.md).
 - [ ] Build CRM and sales pipeline interfaces.
 - [ ] Integrate validated predictive models.
 - [ ] Connect Apollo and Clay.

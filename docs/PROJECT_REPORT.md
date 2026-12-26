@@ -3,15 +3,15 @@
 **Project:** AI-powered B2B marketing automation and revenue intelligence  
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
-**Report status:** Working report, updated through Phase 3 Step 1<br>
-**Next milestone:** Phase 3, Step 2 — Authentication and company workspaces<br>
+**Report status:** Working report, updated through Phase 3 Step 2<br>
+**Next milestone:** Phase 3, Step 3 — CRM and sales pipeline interfaces<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
 ## Abstract
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. The remaining work will integrate authenticated application services, CRM workflows, marketing automation, revenue intelligence and deployment.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. The remaining work integrates CRM workflows, marketing automation, revenue intelligence and deployment.
 
 The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
@@ -50,7 +50,7 @@ See the [requirements and six-phase roadmap](signal-to-pipeline-v2-plan.md) and 
 |---|---|---|
 | 1. Scope and data architecture | Requirements, source audits, policy and database design | Completed |
 | 2. Machine learning and data science | Independent research models, analysis and explainability | Research milestones completed; outcome and operational prerequisites remain open |
-| 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database and API foundation complete |
+| 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database, API and authentication foundation complete |
 | 4. AI automation | ICP, ABM, outreach approval, campaign feedback and visual workflows | Planned |
 | 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | Planned |
 | 6. Testing and deployment | Independent validation, authorized pilot, integration testing and deployment | Planned |
@@ -238,12 +238,12 @@ The Olist observed-win model's global attribution highlights contact month, land
 
 ## 5. Phase 3 — Core application
 
-**Status:** In progress. PostgreSQL and FastAPI foundation completed and verified locally.
+**Status:** In progress. PostgreSQL, FastAPI, authentication and tenant access completed and verified locally.
 
 | Step | Planned deliverable | Status |
 |---|---|---|
 | 1 | PostgreSQL deployment and FastAPI services | Completed |
-| 2 | Authentication, companies, workspaces, brands and permissions | Pending |
+| 2 | Authentication, companies, workspaces, brands and permissions | Completed |
 | 3 | CRM and sales pipeline interfaces | Pending |
 | 4 | Source-compatible predictive model integration | Pending |
 | 5 | Apollo and Clay integrations | Pending |
@@ -267,6 +267,26 @@ The migration runner applies the three versioned migrations atomically under an 
 Native tests verified idempotent migrations, failed-migration rollback, runtime role restrictions, and workspace isolation using rolled-back structural probes. Uvicorn served the API locally and readiness returned PostgreSQL 16.16 and the expected migration count.
 
 **Evidence:** [Foundation methodology and setup](phase-3-postgresql-fastapi.md) · [API implementation](../backend/main.py) · [Verification results](../analysis/results/v2/api-foundation/verification.json).
+
+### Step 2. Authentication, multi-company workspaces and role-based permissions
+
+Migration 004 added private credential and session tables. The backend uses salted PBKDF2 password hashes and random opaque bearer tokens, storing only token digests. Sessions expire after eight hours and are revocable. Failed login attempts are rate-limited per existing account, and inactive identities are denied. Password failure responses are generic.
+
+A trusted operator console provisions users, companies, workspaces, brands and role memberships using the reviewed database schema. Authenticated requests derive the actor from the verified session, use transaction-local PostgreSQL scope and recheck active membership for each requested workspace. Owners and administrators access active brands within their workspace; other roles require explicit grants. The database supplies read, write and review capability flags for nine roles. Inaccessible brands, cross-company access and revoked memberships are denied.
+
+Seven authentication and workspace API endpoints were added. Native integration exercises isolated structural authorization probes in a unique disposable database; the main project database has no company, brand or user records until authorized provisioning.
+
+| Measured verification | Result |
+|---|---:|
+| Applied migrations | 4 |
+| Database tables / RLS-enabled tables | 56 / 47 |
+| Role capabilities verified | 9 |
+| Full regression suite | 53 passed, 0 skipped |
+| Active project credentials and sessions | 0 / 0 |
+
+Tests cover password and session validation, lockout, expiry, logout, multi-company access, brand isolation, role capabilities, membership revocation, protected owner status and private credential storage. Live HTTP checks confirmed API readiness and rejection of unauthenticated workspace requests. Production identity recovery, TLS and edge throttling remain deployment prerequisites.
+
+**Evidence:** [Authentication and workspace methodology](phase-3-auth-workspaces.md) · [Native integration tests](../tests/test_auth_workspaces.py) · [Aggregate verification](../analysis/results/v2/auth-workspaces/verification.json).
 
 ### Remaining application steps
 
@@ -327,7 +347,7 @@ Record deployment environment, automated and manual test results, actual pilot o
 
 The work to date demonstrates a research pathway from provenance and feature eligibility to comparative model evaluation, explanations and a research UI. It has established practical experience with SQL-oriented data architecture, Python data preparation, machine learning and deep learning, time-aware and signature-disjoint evaluation, predictive ranking, forecasting, NLP and interpretable model reporting.
 
-The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The native database and API foundation is now verified. The next development step will establish authentication and company workspaces.
+The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The native database, API, authentication and workspace foundation has been verified. The next development step will integrate CRM and the sales pipeline with authenticated tenant scopes.
 
 The final conclusion, evaluation against project objectives, implementation walkthrough and business impact discussion will be revised as the remaining phases are verified.
 
@@ -349,7 +369,8 @@ This is an append-only project log. The phase narratives above are revised as re
 | Phase 2.6 | Integrated Model Lab and verified SHAP explanations | [1df6b8f](https://github.com/meroebeigi/signal-to-pipeline/commit/1df6b8f) |
 | Documentation | Organized README, core values, product scope and six phases | [15f2d49](https://github.com/meroebeigi/signal-to-pipeline/commit/15f2d49) |
 | Living report | Consolidated Phase 1–2 evidence and established ongoing report maintenance | [89e5234](https://github.com/meroebeigi/signal-to-pipeline/commit/89e5234) |
-| Phase 3.1 | Deployed PostgreSQL and FastAPI foundation, verified 43 tests and six HTTP checks | [Verification evidence](../analysis/results/v2/api-foundation/verification.json) |
+| Phase 3.1 | Deployed PostgreSQL and FastAPI foundation, verified 43 tests and six HTTP checks | [30aeb23](https://github.com/meroebeigi/signal-to-pipeline/commit/30aeb23) |
+| Phase 3.2 | Implemented authentication, workspace and brand permissions; verified 53 tests | [Verification evidence](../analysis/results/v2/auth-workspaces/verification.json) |
 
 ## 12. Sources, technical evidence and reproduction
 

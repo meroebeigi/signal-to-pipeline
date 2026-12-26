@@ -27,7 +27,7 @@ def runtime_connection(dsn):
                     raise DatabaseUnavailable("Unsafe runtime database role")
                 conn.execute("SET LOCAL ROLE stp_runtime")
                 conn.execute("SET LOCAL statement_timeout = '4s'")
-                # No authenticated tenant context in Step 1; requests remain limited to catalog metadata.
+                # Tenant context is set by the authenticated service inside this transaction.
                 yield conn
     except psycopg.Error as error:
         raise DatabaseUnavailable("Database request unavailable") from error

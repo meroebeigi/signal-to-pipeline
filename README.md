@@ -33,7 +33,7 @@ The platform focuses on the complete customer journey, from prospect discovery a
 | Revenue analytics | Funnel reporting, attribution, recorded revenue, forecasts and commercial KPIs |
 | Integrations and settings | Workspace administration, roles, credential management, synchronization and audit logs |
 
-These are product scope areas. Model Lab exists as a research prototype. The read-only FastAPI foundation is running locally. Authentication, operational integrations and business workflows remain planned in Phases 3–6.
+These are product scope areas. Model Lab exists as a research prototype. The FastAPI foundation and authenticated workspace services are running locally. Operational CRM, integrations and business workflows remain planned in Phases 3–6.
 
 ## Implementation roadmap
 
@@ -41,7 +41,7 @@ These are product scope areas. Model Lab exists as a research prototype. The rea
 |---|---|---|
 | 1 | Scope and data architecture | Completed |
 | 2 | Machine learning and data science | Research milestones completed; specific validation prerequisites remain open |
-| 3 | Core application | In progress — Step 1 implemented |
+| 3 | Core application | In progress — Steps 1–2 implemented |
 | 4 | AI automation | Planned |
 | 5 | Revenue intelligence | Planned |
 | 6 | Testing and deployment | Planned |
@@ -116,7 +116,7 @@ These results describe different historical outcomes and evaluation designs. Ope
 ### Phase 3 — Core application (in progress)
 
 - [x] Create and verify the PostgreSQL database and FastAPI services. [Implementation and verification](docs/phase-3-postgresql-fastapi.md).
-- [ ] Implement authentication, company workspaces and role-based permissions.
+- [x] Implement authentication, company workspaces and role-based permissions. [Implementation and verification](docs/phase-3-auth-workspaces.md).
 - [ ] Build CRM and configurable sales pipeline interfaces.
 - [ ] Integrate validated source-compatible predictive models.
 - [ ] Connect Apollo prospect discovery and Clay enrichment.
@@ -159,7 +159,7 @@ flowchart LR
     G --> B
 ```
 
-This diagram represents the target architecture. The database, data contracts, historical research evidence and read-only API foundation are implemented; authenticated application services and live integrations remain planned.
+This diagram represents the target architecture. The database, data contracts, historical research evidence and read-only API foundation are implemented; authenticated workspace services are implemented; operational business APIs and live integrations remain planned.
 
 **Technology stack**
 
@@ -168,7 +168,7 @@ This diagram represents the target architecture. The database, data contracts, h
 | Data | Python, Pandas, audited CSV/archive inputs, native PostgreSQL 16, migrations and contracts | Tenant-aware persistence and ORM integration |
 | ML and forecasting | Scikit-learn, XGBoost, PyTorch, SciPy, native TreeSHAP | Model serving and tenant-aware registry integration |
 | Visualization and UI | Matplotlib, HTML, CSS, JavaScript research prototype | React, TypeScript, Tailwind, React Flow, Plotly or Recharts |
-| APIs and automation | FastAPI, Uvicorn, psycopg, executable data and model eligibility interfaces | Authenticated APIs, Apollo, Clay, Lemlist, LLM services, Celery/Redis |
+| APIs and automation | FastAPI, Uvicorn, psycopg, local authentication, workspace roles, executable eligibility interfaces | Authenticated CRM APIs, Apollo, Clay, Lemlist, LLM services, Celery/Redis |
 | Testing and delivery | Python regression and native PostgreSQL/API tests, reproducible fingerprints, Compose configuration, GitHub | GitHub Actions, broader integration and deployment testing |
 
 ## Repository guide
@@ -187,7 +187,7 @@ tests/                   Eligibility, database and Model Lab regression checks
 
 To explore the interactive research interface, open [Model Lab](prototype/model-lab.html). For individuals with local trained artifacts and explanations, load the verified local explanation bundle as described in the [Model Lab reproduction guide](docs/phase-2-model-lab.md#5-reproduce).
 
-The latest completed milestone has 43 passing regression tests, including native PostgreSQL and API integration checks. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
+The latest completed milestone has 53 passing regression tests, including native PostgreSQL, authentication, company and brand isolation, and API integration checks. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
 
 ## Data governance and legacy work
 

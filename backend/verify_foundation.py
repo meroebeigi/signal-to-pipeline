@@ -1,4 +1,5 @@
 """Verify foundation, native schema and the running loopback API; write aggregate evidence."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "analysis/results/v2/api-foundation/verification.json"
 
 
-def main():
+def main(include_auth=False):
     owner = os.environ.get("STP_MIGRATION_DATABASE_URL")
     runtime = os.environ.get("STP_DATABASE_URL")
     if not owner or not runtime:
@@ -30,6 +31,9 @@ def main():
         policies = conn.execute("SELECT count(*) FROM pg_policies WHERE schemaname='stp'").fetchone()[0]
         counts = {name: conn.execute(f"SELECT count(*) FROM stp.{name}").fetchone()[0]
                   for name in ("source_catalog", "source_files", "feature_contracts", "organizations", "accounts")}
+        if include_auth:
+            for name in ("auth_credentials","auth_sessions","workspaces","brands"):
+                counts[name]=conn.execute(f"SELECT count(*) FROM stp.{name}").fetchone()[0]
     endpoints = {}
     base = "http://127.0.0.1:8000"
     with httpx.Client(base_url=base, timeout=8) as client:
@@ -41,16 +45,27 @@ def main():
         ready = client.get("/health/ready").json()
         catalog_rows = len(client.get("/api/v2/research/sources").json())
         assert ready["migration_count"] == len(migration_files()) and catalog_rows == counts["source_catalog"]
+        if include_auth:
+            for route in ["/api/v2/auth/me","/api/v2/workspaces"]:
+                response=client.get(route)
+                assert response.status_code==401
+                endpoints[route]=response.status_code
+            response=client.post("/api/v2/auth/login",json={"email":"verification-probe@example.test","password":"invalid-probe-password"})
+            assert response.status_code==401
+            endpoints["POST /api/v2/auth/login (unknown user)"]=response.status_code
     report = {"database": {"engine": "PostgreSQL", "version": version, "tables": tables,
                            "rls_tables": rls, "policies": policies, "row_counts": counts},
               "migrations": [{"version": p.name, "sha256": fingerprint(p)} for p in migration_files()],
               "tests": {"passed": result.testsRun, "failures": len(result.failures),
                         "errors": len(result.errors), "skipped": len(result.skipped)},
               "http_smoke": endpoints, "ready": ready, "catalog_rows": catalog_rows}
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    output=ROOT/"analysis/results/v2/auth-workspaces/verification.json" if include_auth else OUT
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("Verified native database, test suite and live API; aggregate evidence written.")
 
 
 if __name__ == "__main__":
-    main()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--auth",action="store_true",help="Verify protected routes and write Phase 3 Step 2 evidence")
+    main(parser.parse_args().auth)

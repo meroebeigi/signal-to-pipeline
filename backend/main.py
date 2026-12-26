@@ -1,11 +1,15 @@
-"""FastAPI service foundation. Only health and read-only research metadata are exposed."""
+"""FastAPI foundation with authenticated workspace access."""
 from pathlib import Path
 import json
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from backend.database import configured_dsn, readiness, read_sources, DatabaseUnavailable
+from backend.auth_routes import router as auth_router
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -38,8 +42,14 @@ def unavailable():
 
 def create_app(database_url=None):
     api = FastAPI(title="Signal to Pipeline API", version="2.0.0",
-                  description="Phase 3 foundation: health, source catalog and versioned data contracts.")
+                  description="Phase 3 foundation: health, research metadata, authentication and company workspaces.")
     dsn = database_url if database_url is not None else configured_dsn()
+
+    @api.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, error: RequestValidationError):
+        if request.url.path == "/api/v2/auth/login":
+            return JSONResponse(status_code=422, content={"detail":"Invalid login request"})
+        return await request_validation_exception_handler(request,error)
 
     @api.get("/health/live", response_model=Health, tags=["Health"])
     def liveness():
@@ -64,6 +74,7 @@ def create_app(database_url=None):
     def schema():
         return json.loads((ROOT / "database/v2/data-contracts-v2.schema.json").read_text(encoding="utf-8"))
 
+    api.include_router(auth_router(dsn))
     return api
 
 
