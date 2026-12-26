@@ -1,0 +1,84 @@
+{
+  "iranian": {
+    "source_id": "uci_iranian_churn",
+    "contract_id": "telecom_churn_9month",
+    "input_sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+    "features": [
+      "Call  Failure",
+      "Complains",
+      "Subscription  Length",
+      "Charge  Amount",
+      "Seconds of Use",
+      "Frequency of use",
+      "Frequency of SMS",
+      "Distinct Called Numbers",
+      "Tariff Plan"
+    ],
+    "signature_groups": 2785,
+    "cross_partition_overlap": 0,
+    "duplicate_rows_removed_in_sensitivity": 300,
+    "selected_model": "random_forest",
+    "selected_test": {
+      "model": "random_forest",
+      "threshold": 0.2637097593612437,
+      "average_precision": 0.8994391786515572,
+      "roc_auc": 0.9738847480253644,
+      "brier": 0.04505331221424171,
+      "precision": 0.7196969696969697,
+      "recall": 0.9405940594059405,
+      "f1": 0.8154506437768241,
+      "precision_at_20pct": 0.7322834645669292,
+      "lift_at_20pct": 4.603960396039604,
+      "log_loss": 0.16021642074754586,
+      "precision_at_10pct": 0.9375,
+      "recall_at_10pct": 0.594059405940594,
+      "lift_at_10pct": 5.8941831683168315,
+      "expected_churn_in_top_10pct": 60.0
+    },
+    "artifact_sha256": "597c571e22c9cb2bb488272ad1bf53ab0c115d487212e5331ebfd9766cd39ca2",
+    "partitions": {
+      "train": {
+        "rows": 1884,
+        "churn": 295
+      },
+      "validation": {
+        "rows": 631,
+        "churn": 99
+      },
+      "test": {
+        "rows": 635,
+        "churn": 101
+      }
+    }
+  },
+  "kkbox": {
+    "status": "blocked_before_supervised_training",
+    "guard_denial": "Training contract subscription_churn denied: Resolve cohort mapping, feature cutoff and duration quality before model fitting; restricted academic use only.",
+    "requirements": [
+      "Verify exact expiration cohort definition and observed outcome coverage",
+      "Resolve conflicting historical transaction editions and duration anomalies",
+      "Establish a train label maturity date preceding the later prediction cutoff",
+      "Use subscriber-disjoint sensitivity; exclude submission placeholders"
+    ],
+    "cohorts": [
+      {
+        "cohort": "train",
+        "cutoff": "20170131",
+        "labeled_records": 992931,
+        "churn": 63471,
+        "churn_rate": 0.06392287077349786,
+        "candidate_matches": 856464,
+        "candidate_coverage": 0.8625614468679093
+      },
+      {
+        "cohort": "train_v2",
+        "cutoff": "20170228",
+        "labeled_records": 970960,
+        "churn": 87330,
+        "churn_rate": 0.08994191315811156,
+        "candidate_matches": 835415,
+        "candidate_coverage": 0.8604010463870808
+      }
+    ]
+  }
+}

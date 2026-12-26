@@ -112,9 +112,9 @@ def validation_threshold(y, score):
     return float(thresholds[int(np.argmax(f))])
 
 
-def plot_results(name, y, predictions, results):
+def plot_results(name, y, predictions, results, output_dir=OUT, colors=COLORS):
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    for (model, score), color in zip(predictions.items(), COLORS):
+    for (model, score), color in zip(predictions.items(), colors):
         p, r, _ = precision_recall_curve(y, score)
         axes[0].plot(r, p, color=color, label=model)
         observed, predicted = calibration_curve(y, score, n_bins=8, strategy="quantile")
@@ -125,15 +125,15 @@ def plot_results(name, y, predictions, results):
     axes[0].legend(fontsize=8)
     fig.suptitle(name.replace("_", " ").title())
     fig.tight_layout()
-    fig.savefig(OUT / f"{name}_curves.png", dpi=150)
+    fig.savefig(output_dir / f"{name}_curves.png", dpi=150)
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(7, 3.8))
-    ax.bar(results.model, results.lift_at_20pct, color=COLORS)
+    ax.bar(results.model, results.lift_at_20pct, color=colors)
     ax.axhline(1, color="black", linestyle="--")
     ax.set(title="Observed response lift at top 20%", ylabel="Lift")
     ax.tick_params(axis="x", rotation=20)
     fig.tight_layout()
-    fig.savefig(OUT / f"{name}_lift.png", dpi=150)
+    fig.savefig(output_dir / f"{name}_lift.png", dpi=150)
     plt.close(fig)
 
 

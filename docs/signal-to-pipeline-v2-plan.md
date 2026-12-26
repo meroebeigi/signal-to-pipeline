@@ -94,7 +94,8 @@ The user-provided 28-item plan is the authoritative roadmap. Checkpoints below a
 - [x] Train Olist customer and seller segmentation and evaluate exploratory recorded-win linkage scoring. See [results and limitations](phase-2-olist-models.md).
   - [ ] Confirm outcome coverage before true lead-conversion training. X Education remains subject to provenance verification.
 - [x] Implement and evaluate independent UCI conversion and campaign response models. See [evaluation and sensitivity results](phase-2-uci-marketing-models.md).
-- [ ] Implement Iranian Churn and, if access and research use are approved, KKBox models.
+- [x] Implement and evaluate Iranian Churn models and assess KKBox training prerequisites. See [retention benchmarks and readiness](phase-2-churn-models.md).
+  - [ ] Resolve KKBox exact cohort mapping, feature availability and label maturity before restricted academic training.
 - [ ] Develop revenue forecasting.
 - [ ] Collect authorized real labelled messages and train NLP; if unavailable, show real-data collection requirement rather than fabricated evaluation.
 - [ ] Integrate SHAP and Model Lab registry with source-compatible models.
