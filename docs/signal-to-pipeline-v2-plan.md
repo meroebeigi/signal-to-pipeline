@@ -117,7 +117,7 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 - [x] Develop ICP generation and ABM assistant. [Implementation and verification](phase-4-icp-abm.md).
 - [x] Implement personalized outreach and approval queue. [Implementation and verification](phase-4-personalized-outreach.md).
 - [x] Develop evidence-backed AI follow-up drafts and retention recommendations. [Implementation and verification](phase-4-followup-retention.md).
-- [ ] Build AI visual workflow editor.
+- [x] Build AI visual workflow editor with versioned definitions, review and side-effect-free dry-run simulation. [Implementation and verification](phase-4-visual-workflow-studio.md).
 
 ### Phase 5 — Revenue intelligence
 

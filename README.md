@@ -42,7 +42,7 @@ These are product scope areas. Model Lab exists as a research prototype. The Fas
 | 1 | Scope and data architecture | Completed |
 | 2 | Machine learning and data science | Research milestones completed; specific validation prerequisites remain open |
 | 3 | Core application | Completed locally; operational source approval pending |
-| 4 | AI automation | In progress — ICP, ABM, outreach approval and retention implemented |
+| 4 | AI automation | Completed locally — ICP, ABM, outreach, retention and Workflow Studio |
 | 5 | Revenue intelligence | Planned |
 | 6 | Testing and deployment | Planned |
 
@@ -121,12 +121,12 @@ These results describe different historical outcomes and evaluation designs. Ope
 - [x] Integrate the evaluated source-compatible research models into authenticated Model Lab. [Implementation and verification](docs/phase-3-model-integration.md).
 - [x] Connect Apollo prospect discovery and Clay enrichment. CRM integration and both live provider operations verified; real-company source approval remains pending. [Implementation and verification](docs/phase-3-apollo-clay.md).
 
-### Phase 4 — AI automation (in progress)
+### Phase 4 — AI automation (completed locally)
 
 - [x] Develop the ICP generation and ABM assistant, with reviewed evidence, explainable account fit and human approval. [Implementation and verification](docs/phase-4-icp-abm.md).
 - [x] Build personalized outreach and the human approval queue, including four channels, permission evidence and versioned reviews. [Implementation and verification](docs/phase-4-personalized-outreach.md).
 - [x] Develop evidence-backed AI follow-up drafts and retention recommendations, with reviewed internal tasks. [Implementation and verification](docs/phase-4-followup-retention.md).
-- [ ] Build the AI-powered visual workflow editor.
+- [x] Build the AI-powered visual workflow editor with versioned definitions, review and dry-run traces. [Implementation and verification](docs/phase-4-visual-workflow-studio.md).
 
 ### Phase 5 — Revenue intelligence (planned)
 

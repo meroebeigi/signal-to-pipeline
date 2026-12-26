@@ -1,0 +1,11 @@
+{
+  "milestone": "4.4",
+  "regression_tests": {"passed": 89, "failed": 0, "skipped": 0},
+  "frontend_javascript_syntax": "passed",
+  "browser_ui_smoke": {"status": "passed", "browser": "headless Chrome", "data": "isolated mocked API responses", "checks": ["template canvas", "drag node", "add and remove node", "save version", "dry-run control", "release review", "no browser errors"]},
+  "local_http_smoke": {"readiness": 200, "crm": 200, "crm_javascript": 200, "workflow_javascript": 200, "unauthenticated_workflow_versions": 401},
+  "live_ai_smoke": {"provider": "groq", "model": "openai/gpt-oss-20b", "input": "abstract workflow instruction without customer data", "validated": true, "nodes": 7, "edges": 6},
+  "native_crm": "Disposable PostgreSQL test verified graph versioning, role gates, committed request replay, both condition paths, per-node traces, successful dry-run release prerequisite, revision independence, AI generation and failure persistence.",
+  "side_effects_created": {"tasks": 0, "outreach_drafts": 0, "dispatches": 0},
+  "operational_prerequisites": "Approved real company/workspace events and source authorization; operational model registration for compatible predictions. Workflow Studio is a visual versioned definition and dry-run service, not a live orchestration worker."
+}

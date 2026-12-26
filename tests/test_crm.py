@@ -340,6 +340,65 @@ class CRMIntegrationTests(unittest.TestCase):
                 self.assertEqual(conn.execute("SELECT count(*) FROM stp.tasks WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],1)
                 self.assertEqual(conn.execute("SELECT count(*) FROM stp.outreach_dispatches WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],0)
 
+    def test_00_workflow_studio(self):
+        from datetime import datetime,timezone,timedelta
+        from backend import ai_workflow,ai_icp
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            with psycopg.connect(self.owner) as conn:
+                brand=create_brand(conn,self.work,"Workflow structural","EUR")
+                for role in ("sales","viewer"): grant_membership(conn,self.work,f"{role}@example.test",role,[self.brand,brand])
+                source=authorize_operational_source(conn,self.work,brand,TEST_SOURCE,"owner@example.test","workflow test","isolated test")
+                account=conn.execute("INSERT INTO stp.accounts(workspace_id,brand_id,source_authorization_id,name,industry,employees,country_code) VALUES (%s,%s,%s,'Workflow structural account','Software',90,'DK') RETURNING id",(self.work,brand,source)).fetchone()[0]
+                contact=conn.execute("INSERT INTO stp.contacts(workspace_id,brand_id,source_authorization_id,account_id,name) VALUES (%s,%s,%s,%s,'Workflow structural contact') RETURNING id",(self.work,brand,source,account)).fetchone()[0]
+            base=f"/api/v2/workspaces/{self.work}/brands/{brand}"
+            root=base+"/workflows"; sales=self.login("sales"); viewer=self.login("viewer")
+            activity={"request_id":str(uuid4()),"source_authorization_id":str(source),"account_id":str(account),"contact_id":str(contact),"event_type":"meeting_held","occurred_at":(datetime.now(timezone.utc)-timedelta(days=1)).isoformat(),"evidence_ref":"structural meeting reference"}
+            self.assertEqual(self.client.post(base+"/customer-success/interactions",json=activity,headers=sales).status_code,200)
+            graph={"nodes":[{"id":"start","kind":"trigger","event_type":"meeting_held"},{"id":"gate","kind":"condition","field":"permission.email","operator":"eq","value":True},{"id":"draft","kind":"ai_draft","channel":"email"},{"id":"review","kind":"human_approval","review_type":"outreach"},{"id":"task","kind":"create_task","task_kind":"review_data"},{"id":"end","kind":"end"}],"edges":[{"source":"start","target":"gate"},{"source":"gate","target":"draft","branch":"true"},{"source":"gate","target":"task","branch":"false"},{"source":"draft","target":"review"},{"source":"review","target":"end"},{"source":"task","target":"end"}]}
+            save={"request_id":str(uuid4()),"name":"Structural follow-up","graph":graph}
+            self.assertEqual(self.client.post(root+"/versions",json=save).status_code,401)
+            self.assertEqual(self.client.post(root+"/versions",json=save,headers=viewer).status_code,403)
+            saved=self.client.post(root+"/versions",json=save,headers=sales)
+            self.assertEqual(saved.status_code,200,saved.text)
+            key=saved.json()["id"]
+            self.assertEqual(self.client.post(root+"/versions",json=save,headers=sales).status_code,200)
+            self.assertEqual(self.client.post(root+f"/versions/{key}/review",json={"decision":"approved"},headers=sales).status_code,409)
+            request={"request_id":str(uuid4()),"trigger_event_id":activity["request_id"]}
+            result=self.client.post(root+f"/versions/{key}/dry-run",json=request,headers=sales)
+            self.assertEqual(result.status_code,200,result.text)
+            self.assertEqual(result.json()["state"],"completed")
+            self.assertEqual([s["node_key"] for s in result.json()["steps"]],["start","gate","task","end"])
+            self.assertTrue(all(not s["side_effect"] for s in result.json()["steps"]))
+            self.assertEqual(self.client.post(root+f"/versions/{key}/dry-run",json=request,headers=sales).status_code,200)
+            permission={"request_id":str(uuid4()),"contact_id":str(contact),"channel":"email","source_authorization_id":str(source),"state":"eligible","evidence_ref":"structural permission"}
+            self.assertEqual(self.client.post(base+"/outreach/permissions",json=permission,headers=sales).status_code,200)
+            result=self.client.post(root+f"/versions/{key}/dry-run",json={**request,"request_id":str(uuid4())},headers=sales)
+            self.assertEqual(result.status_code,200,result.text)
+            self.assertEqual([s["node_key"] for s in result.json()["steps"]],["start","gate","draft","review","end"])
+            self.assertEqual(self.client.post(root+f"/versions/{key}/review",json={"decision":"approved"},headers=viewer).status_code,403)
+            self.assertEqual(self.client.post(root+f"/versions/{key}/review",json={"decision":"approved"},headers=sales).status_code,200)
+            revise={**save,"request_id":str(uuid4()),"previous_version_id":key,"name":"Structural revision"}
+            revised=self.client.post(root+"/versions",json=revise,headers=sales)
+            self.assertEqual(revised.status_code,200,revised.text)
+            self.assertEqual(revised.json()["version"],2)
+            self.assertEqual(self.client.post(root+f"/versions/{revised.json()['id']}/review",json={"decision":"approved"},headers=sales).status_code,409)
+            ai={"request_id":str(uuid4()),"name":"Generated structural workflow","source_authorization_id":str(source),"instruction":"Design a meeting follow-up workflow","confirm_instruction_transfer":True}
+            with patch.object(ai_workflow,"generate",return_value=graph) as model:
+                result=self.client.post(root+"/generate",json=ai,headers=sales)
+                self.assertEqual(result.status_code,200,result.text)
+                self.assertEqual(result.json()["status"],"completed",result.text)
+                self.assertEqual(result.json()["version"]["ai_run_id"],ai["request_id"])
+                self.assertEqual(model.call_args.args[0],ai["instruction"])
+                self.assertEqual(self.client.post(root+"/generate",json=ai,headers=sales).status_code,200)
+                self.assertEqual(model.call_count,1)
+            with patch.object(ai_workflow,"generate",side_effect=ai_icp.AIError("Unavailable")):
+                failure=self.client.post(root+"/generate",json={**ai,"request_id":str(uuid4())},headers=sales)
+                self.assertEqual(failure.status_code,200,failure.text)
+                self.assertEqual(failure.json()["status"],"failed")
+            with psycopg.connect(self.owner) as conn:
+                for table in ("tasks","outreach_drafts","outreach_dispatches"):
+                    self.assertEqual(conn.execute(sql.SQL("SELECT count(*) FROM stp.{} WHERE workspace_id=%s AND brand_id=%s").format(sql.Identifier(table)),(self.work,brand)).fetchone()[0],0)
+
     def login(self,role):
         result=self.client.post("/api/v2/auth/login",json={"email":f"{role}@example.test","password":PW})
         self.assertEqual(result.status_code,200)
