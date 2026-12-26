@@ -1,33 +1,195 @@
 # Signal to Pipeline 2.0
 
-AI-powered B2B marketing automation and revenue intelligence platform. The revised TechLabs project connects real-source predictive models, ICP/ABM, CRM, prospect discovery, human-approved outreach, workflow automation and commercial intelligence.
+**AI-powered B2B marketing automation and revenue intelligence.**
 
-## Active plan
+Signal to Pipeline is a solo Copenhagen TechLabs project designed to connect marketing, sales and customer success through a multi-company platform. It combines audited data, machine learning, explainable AI, human-approved outreach, marketing automation and commercial analytics.
 
-- [Signal to Pipeline 2.0 requirements and six-phase roadmap](docs/signal-to-pipeline-v2-plan.md)
-- [Proposed architecture and data contracts](docs/system-architecture-v2.md)
-- [Real-data inventory and audit status](data/V2_DATA_INVENTORY.md)
-- [Phase 1 Step 2: completed Olist audit](docs/phase-1-olist-data-audit.md)
-- [Phase 1 Step 2: completed Bank Marketing audit](docs/phase-1-bank-marketing-data-audit.md)
-- [Phase 1 Step 2: completed Online Shoppers audit](docs/phase-1-online-shoppers-data-audit.md)
-- [Phase 1 Step 2: completed Iranian Churn audit](docs/phase-1-iranian-churn-data-audit.md)
-- [Phase 1 Step 2: completed KKBox restricted-source audit](docs/phase-1-kkbox-data-audit.md)
-- [Phase 1 Step 3: executable data and model eligibility guard](docs/phase-1-eligibility-guard.md)
-- [Phase 1 Step 4: multi-company PostgreSQL schema and data contracts](docs/phase-1-multi-company-database.md)
-- [Phase 2 Step 1: Olist segmentation and observed lead scoring](docs/phase-2-olist-models.md)
-- [Phase 2 Step 2: UCI campaign response and purchase conversion models](docs/phase-2-uci-marketing-models.md)
-- [Phase 2 Step 3: Iranian churn and KKBox readiness](docs/phase-2-churn-models.md)
-- [Phase 2 Step 4: Olist merchandise-value forecasting and commercial intelligence](docs/phase-2-olist-forecasting.md)
-- [Phase 2 Step 5: real-message NLP source audit and intent routing](docs/phase-2-message-intent-models.md)
-- [Phase 2 Step 6: Model Lab and SHAP explainability](docs/phase-2-model-lab.md)
-- [Research model catalog](models/v2/research-registry.json)
+The platform focuses on the complete customer journey, from prospect discovery and qualification to conversion, retention and revenue measurement. Each company can manage its own brands, lifecycle stages, qualification rules and approval workflows.
+
+[Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Research Model Lab](prototype/model-lab.html)
+
+## Core values
+
+| Value | What it means in practice |
+|---|---|
+| Real data and scientific rigor | Use traceable, authorized records. Audit data quality and labels, evaluate models on appropriate held-out data, and account for uncertainty. |
+| Commercial relevance | Translate segmentation, scoring, intent, churn and forecasting into decisions that marketing, sales and customer success teams can review and act on. |
+| Explainable AI | Show model provenance, input feature contracts, evaluation metrics and feature contributions so users can understand predictions. |
+| Privacy and responsible automation | Protect workspace data, check channel eligibility, require human approval before external outreach, and maintain auditable decisions. |
+| Scalability and ownership | Design reusable services, versioned data contracts, multi-company and multi-brand separation, documented integrations and reproducible research. |
+| User-centered design | Provide clear, accessible workflows and actionable dashboards with a minimal Scandinavian-inspired interface. |
+
+## Product workspaces
+
+| Workspace | Purpose |
+|---|---|
+| Overview and CRM | Company, brand, account and contact records, lifecycle stages, activity and sales handovers |
+| ICP and ABM | Ideal customer profile discovery, account segmentation and prioritization |
+| Prospect discovery | Apollo research and Clay enrichment, with source traceability |
+| AI workspace and campaigns | Message intent, individual outreach drafts, approvals, follow-up and Lemlist campaign activity |
+| Workflow Studio | Editable, validated marketing and sales automation with triggers, conditions, AI tools and approvals |
+| Customer health | Churn indicators, retention priorities and reviewed recommendations |
+| Model Lab | Research catalog, model comparisons, model performance, global SHAP and individual prediction explanations |
+| Revenue analytics | Funnel reporting, attribution, recorded revenue, forecasts and commercial KPIs |
+| Integrations and settings | Workspace administration, roles, credential management, synchronization and audit logs |
+
+These are product scope areas. Model Lab exists as a research prototype. The authenticated application, operational integrations and live business workflows are planned in Phases 3–6.
+
+## Implementation roadmap
+
+| Phase | Deliverable | Status |
+|---|---|---|
+| 1 | Scope and data architecture | Completed |
+| 2 | Machine learning and data science | Research milestones completed; specific validation prerequisites remain open |
+| 3 | Core application | Next |
+| 4 | AI automation | Planned |
+| 5 | Revenue intelligence | Planned |
+| 6 | Testing and deployment | Planned |
+
+### Phase 1 — Scope and data architecture
+
+Establish the product scope, source provenance and data foundation for a multi-company B2B platform.
+
+| Step | Deliverable | Documentation |
+|---|---|---|
+| 1 | Define product requirements, research policy and system architecture | [Product plan](docs/signal-to-pipeline-v2-plan.md) · [Architecture](docs/system-architecture-v2.md) |
+| 2 | Audit real-data provenance, quality, licensing and eligibility | [Data inventory](data/V2_DATA_INVENTORY.md) · [Source registry](data/dataset-registry-v2.json) |
+| 3 | Implement the executable eligibility guard for training, source relationships and model loading | [Eligibility guard](docs/phase-1-eligibility-guard.md) |
+| 4 | Design the multi-company PostgreSQL database, relationships and executable data contracts | [Database design and contracts](docs/phase-1-multi-company-database.md) |
+
+**Audited historical datasets**
+
+- [Olist marketing funnel and e-commerce](docs/phase-1-olist-data-audit.md)
+- [UCI Bank Marketing](docs/phase-1-bank-marketing-data-audit.md)
+- [UCI Online Shoppers](docs/phase-1-online-shoppers-data-audit.md)
+- [UCI Iranian Churn](docs/phase-1-iranian-churn-data-audit.md)
+- [KKBox subscription churn](docs/phase-1-kkbox-data-audit.md)
+
+The local raw archives are excluded from Git. Native PostgreSQL deployment and application integration are scheduled for Phase 3.
+
+### Phase 2 — Machine learning and data science
+
+Develop, evaluate and document independent historical research benchmarks using audited real-source data.
+
+| Step | Deliverable | Documentation |
+|---|---|---|
+| 1 | Olist seller/customer segmentation and observed-win lead scoring | [Methods and results](docs/phase-2-olist-models.md) |
+| 2 | Campaign response and purchase conversion prediction using UCI datasets | [Methods and results](docs/phase-2-uci-marketing-models.md) |
+| 3 | Iranian telecom churn and retention intelligence, plus KKBox eligibility assessment | [Methods and results](docs/phase-2-churn-models.md) |
+| 4 | Olist merchandise-value forecasting and commercial intelligence | [Methods and results](docs/phase-2-olist-forecasting.md) |
+| 5 | Real-message NLP, complaint issue routing and SMS screening | [Source audit](docs/phase-2-intent-data-audit.md) · [Methods and results](docs/phase-2-message-intent-models.md) |
+| 6 | Research Model Lab, SHAP and model-specific explanations | [Model Lab and explainability](docs/phase-2-model-lab.md) |
+
+**Selected benchmark results**
+
+| Research task | Selected result |
+|---|---|
+| Olist segmentation | K-means on 2,944 sellers and 93,040 shoppers |
+| Olist observed-win ranking | Logistic regression, 2.28x lift at top-20% follow-up capacity |
+| UCI bank response | Prior-outcome rule, 1.82x held-out top-20% lift; PyTorch was selected on full-feature validation |
+| UCI shopper arrival conversion | Logistic regression, 1.95x held-out top-20% lift |
+| UCI Iranian telecom churn | Random forest, 0.899 average precision and 5.89x lift at top-10% capacity |
+| Olist merchandise forecasting | Holt-Winters, 10.50% held-out seven-day WAPE |
+| CFPB complaint issue routing | TF-IDF Logistic Regression, 58.95% exact accuracy and 85.52% top-three accuracy |
+| UCI SMS screening | TF-IDF Logistic Regression, 98.65% held-out accuracy |
+| Research Model Lab | 12 experiment cards, 14 global attribution reports and 42 local individual explanations |
+
+These results describe different historical outcomes and evaluation designs. Operational B2B sales, retention or financial impact requires compatible authorized company data and independent validation.
+
+**Open research and application prerequisites**
+
+- Establish complete Olist outcome coverage before true lead-conversion modeling.
+- Resolve KKBox exact cohort mapping, feature availability and label maturity before restricted academic training.
+- Collect authorized B2B SaaS buying-intent messages with verified labels.
+- Obtain authorized revenue and cost data for accounting-based forecasting.
+- Connect the research Model Lab to authenticated application services and operational model approval.
+
+**Model Lab and evidence**
+
 - [Interactive Model Lab prototype](prototype/model-lab.html)
-- [Dataset eligibility registry](data/dataset-registry-v2.json)
-- [Active model registry](models/v2/registry.json)
-- [Legacy 1.x experiments and disposition](docs/legacy-experiments.md)
+- [Research model catalog](models/v2/research-registry.json)
+- [Aggregate evaluation and visualization outputs](analysis/results/v2/)
+- [Active application model registry](models/v2/registry.json) — operational models awaiting approval
 
-The active policy excludes fictional/synthetic records and unverified sources. Historical research artifacts are preserved for reproducibility but are not active 2.0 evaluation or deployment evidence. Source archives remain local and untracked. Phase 2 Olist research has now trained two segmentation models and four observed record-linkage scoring methods. Independent UCI campaign response, purchase conversion and Iranian telecom churn experiments are complete. Olist merchandise-value forecasting is complete. Verified CFPB issue routing and UCI SMS screening research are included in Phase 2. KKBox training remains conditional on cohort and outcome timing validation. Operational model training and deployment have not started.
+![Olist observed-win global SHAP](analysis/results/v2/model-lab/olist_observed_win_xgboost_global.png)
 
-## Current milestone
+### Phase 3 — Core application (next)
 
-Phase 1 complete: scope, historical source audits, executable eligibility enforcement, multi-company schema design and data contracts. Phase 2 is the real-data model implementation and evaluation. Native PostgreSQL deployment and FastAPI services are planned for Phase 3. The first operational vertical workflow is approved prospect discovery â†’ enrichment â†’ qualification â†’ AI outreach draft â†’ human approval â†’ authorized execution â†’ actual campaign analytics.
+- [ ] Create the PostgreSQL database and FastAPI services.
+- [ ] Implement authentication, company workspaces and role-based permissions.
+- [ ] Build CRM and configurable sales pipeline interfaces.
+- [ ] Integrate validated source-compatible predictive models.
+- [ ] Connect Apollo prospect discovery and Clay enrichment.
+
+### Phase 4 — AI automation (planned)
+
+- [ ] Develop the ICP generation and ABM assistant.
+- [ ] Build personalized outreach and the human approval queue.
+- [ ] Connect Lemlist and campaign activity feedback.
+- [ ] Develop automated follow-up drafts and retention recommendations.
+- [ ] Build the AI-powered visual workflow editor.
+
+### Phase 5 — Revenue intelligence (planned)
+
+- [ ] Build marketing and sales dashboards.
+- [ ] Integrate compatible churn alerts and revenue forecasts.
+- [ ] Add campaign optimization recommendations.
+- [ ] Enforce source and model compatibility checks throughout business intelligence workflows.
+
+### Phase 6 — Testing and deployment (planned)
+
+- [ ] Evaluate on independent eligible real datasets.
+- [ ] Conduct authorized B2B company pilots.
+- [ ] Test permissions, integrations and workflow safeguards.
+- [ ] Deploy the application and prepare portfolio documentation.
+
+All phases follow the [authoritative detailed roadmap](docs/signal-to-pipeline-v2-plan.md).
+
+## System architecture
+
+```mermaid
+flowchart LR
+    A["Authorized sources"] --> B["Ingestion and validation"]
+    B --> C["Workspace-isolated CRM and feature layer"]
+    C --> D["Compatible predictive models and Model Lab"]
+    C --> E["AI workflow and business intelligence"]
+    D --> E
+    E --> F["Human review and permission checks"]
+    F --> G["Authorized execution and analytics"]
+    G --> B
+```
+
+This diagram represents the target architecture. The data contracts and historical research evidence are already implemented; application services and live execution integrations remain planned.
+
+**Technology stack**
+
+| Layer | Implemented research or design | Planned application stack |
+|---|---|---|
+| Data | Python, Pandas, audited CSV/archive inputs, PostgreSQL schema and contracts | PostgreSQL, SQLAlchemy, Alembic |
+| ML and forecasting | Scikit-learn, XGBoost, PyTorch, SciPy, native TreeSHAP | Model serving and tenant-aware registry integration |
+| Visualization and UI | Matplotlib, HTML, CSS, JavaScript research prototype | React, TypeScript, Tailwind, React Flow, Plotly or Recharts |
+| APIs and automation | Executable data and model eligibility interfaces | FastAPI, Apollo, Clay, Lemlist, LLM services, Celery/Redis |
+| Testing and delivery | Python regression tests, reproducible source fingerprints, GitHub | Docker, GitHub Actions, integration and deployment testing |
+
+## Repository guide
+
+```text
+analysis/v2/             Audits, research pipelines and explainability
+analysis/results/v2/     Aggregate model evaluation and charts
+data/                    Data inventory and eligibility registry
+database/v2/             PostgreSQL design, migrations and data contracts
+docs/                    Phase-by-phase methodology and roadmap
+models/v2/               Research and active model registries
+prototype/               UI prototype and Model Lab
+tests/                   Eligibility, database and Model Lab regression checks
+```
+
+To explore the interactive research interface, open [Model Lab](prototype/model-lab.html). For individuals with local trained artifacts and explanations, load the verified local explanation bundle as described in the [Model Lab reproduction guide](docs/phase-2-model-lab.md#5-reproduce).
+
+The latest completed milestone has 31 passing regression tests. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
+
+## Data governance and legacy work
+
+Historical data and trained artifacts remain local. The current research policy requires real and audited source data. The eligibility guard enforces feature contracts and permitted benchmark use. Public release and operational company access require source-specific rights, privacy and authorization review.
+
+The historical 1.x experiments and UI fixtures are documented in the [legacy index](docs/legacy-experiments.md). Their methodology remains available for reference; the current research evidence and deployment roadmap use the 2.0 source policy.
