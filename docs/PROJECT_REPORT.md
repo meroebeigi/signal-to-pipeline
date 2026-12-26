@@ -1,0 +1,341 @@
+# Signal to Pipeline 2.0 — Living project report
+
+**Project:** AI-powered B2B marketing automation and revenue intelligence  
+**Programme:** Copenhagen TechLabs  
+**Project format:** Individual project  
+**Report status:** Working report, updated through Phase 2  
+**Next milestone:** Phase 3, Step 1 — PostgreSQL database and FastAPI services  
+**Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
+
+## Abstract
+
+Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
+
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. The remaining phases will integrate authenticated application services, CRM workflows, marketing automation, revenue intelligence and deployment.
+
+The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
+
+## 1. Introduction
+
+### 1.1 Background and motivation
+
+Marketing teams collect customer records, website activity, campaign responses and sales outcomes across several systems. Fragmented definitions and incomplete information can make it difficult to identify suitable prospects, prioritize follow-up, track handovers and understand commercial performance.
+
+Signal to Pipeline provides a design for a shared workspace where users can inspect customer activity and predictive signals, review AI recommendations, configure automation and measure recorded outcomes.
+
+### 1.2 Problem statement
+
+How can a B2B marketing and sales team use authorized business data, interpretable predictive models and human-reviewed automation to support the customer journey from prospect discovery to conversion and retention?
+
+### 1.3 Objectives
+
+1. Design a scalable, tenant-scoped platform for companies and their brands.
+2. Establish real-data provenance, quality and feature eligibility before predictive modeling.
+3. Develop and evaluate source-compatible segmentation, scoring, conversion, churn, NLP and forecasting.
+4. Explain predictions through global and individual model attribution.
+5. Connect research evidence, CRM workflows, AI-assisted outreach and commercial analytics in a usable application.
+6. Validate the system and assess its usefulness using authorized business data and measured outcomes.
+
+### 1.4 Intended users and scope
+
+The primary users are marketing and sales professionals, with roles for business development, partnerships, RevOps, customer success and administrators. The platform scope includes CRM and lifecycle management, ICP and account-based marketing, prospect discovery, an AI workspace, visual workflow automation, customer health, Model Lab, revenue analytics and integration settings.
+
+The operating principles are real and traceable data, commercial relevance, explainability, privacy and approval controls, maintainable architecture and accessible Scandinavian-inspired UI design.
+
+See the [requirements and six-phase roadmap](signal-to-pipeline-v2-plan.md) and [repository overview](../README.md).
+
+## 2. Project approach and implementation status
+
+| Phase | Objective | Current status |
+|---|---|---|
+| 1. Scope and data architecture | Requirements, source audits, policy and database design | Completed |
+| 2. Machine learning and data science | Independent research models, analysis and explainability | Research milestones completed; outcome and operational prerequisites remain open |
+| 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | Planned next |
+| 4. AI automation | ICP, ABM, outreach approval, campaign feedback and visual workflows | Planned |
+| 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | Planned |
+| 6. Testing and deployment | Independent validation, authorized pilot, integration testing and deployment | Planned |
+
+Research benchmarks are evaluated independently within their original source, target and observation-window context. The project requires traceable data, appropriate held-out evaluation and documented limitations. Synthetic customer records, generated training examples and fabricated outcomes are excluded.
+
+## 3. Phase 1 — Scope and data architecture
+
+### Step 1. Requirements and architecture
+
+The project moved from an early workflow prototype to the 2.0 real-data product plan. The revised requirements specify company and brand isolation, role-based access, configurable lifecycle stages, ICP and ABM, AI-assisted workflows and commercial reporting.
+
+The system architecture connects authorized source ingestion to a tenant-scoped CRM and feature layer, compatible predictive models, automation and AI business intelligence, review and permission controls, and authorized execution. Outcome events can then return to the data layer for measured reporting.
+
+```mermaid
+flowchart LR
+    A["Authorized data sources"] --> B["Ingestion and eligibility validation"]
+    B --> C["Workspace and brand scoped CRM"]
+    C --> D["Predictive models and Model Lab"]
+    C --> E["AI and workflow engine"]
+    D --> E
+    E --> F["Human review and channel checks"]
+    F --> G["Authorized execution and analytics"]
+    G --> B
+```
+
+This is the intended operational architecture. The data design and research interfaces have been implemented; application deployment is a later milestone.
+
+**Evidence:** [Revised product plan](signal-to-pipeline-v2-plan.md) · [System architecture](system-architecture-v2.md).
+
+### Step 2. Real-data provenance, quality and eligibility audit
+
+The source audits checked origin, permitted use, observation grain, schemas, identities, missing values, duplicates, anomalies, relationships, target definitions and evaluation boundaries. Two additional text sources were subsequently audited during Phase 2.
+
+| Data source | Research scope | Key eligibility outcome |
+|---|---|---|
+| Olist Marketing Funnel | 8,000 seller acquisition leads, 842 recorded wins | Recorded-win linkage can be investigated. Actual lead-conversion claims require verified outcome capture. |
+| Olist E-commerce | 99,441 orders, 112,650 order items | Segmentation and recorded merchandise-value forecasting under restricted noncommercial research conditions. |
+| UCI Bank Marketing | 45,211 primary campaign observations | Historical campaign response with conservative pre-contact features and chronological holdout. |
+| UCI Online Shoppers | 12,330 retail sessions | Separate arrival-context purchase and retrospective session-summary contracts. |
+| UCI Iranian Churn | 3,150 observations, 495 churn labels | Independent telecom churn benchmark using nine-month features and a later endpoint. |
+| KKBox | 992,931 and 970,960 labelled historical cohort records | Download and quality audit completed. Training remains conditional on verified cohort and outcome timing. |
+| CFPB complaint archive extract | 117,214 published complaint narratives | Consumer-selected issues support complaint routing research; no buying-intent label. |
+| UCI SMS Spam Collection | 5,574 genuine SMS messages | Independent historical message-screening research, separate from customer intent. |
+
+Original files are retained locally and excluded from version control. The local hashes and source conditions are recorded in the [dataset registry](../data/dataset-registry-v2.json).
+
+**Source audit reports:** [Olist](phase-1-olist-data-audit.md), [Bank Marketing](phase-1-bank-marketing-data-audit.md), [Online Shoppers](phase-1-online-shoppers-data-audit.md), [Iranian Churn](phase-1-iranian-churn-data-audit.md), [KKBox](phase-1-kkbox-data-audit.md), [Message sources](phase-2-intent-data-audit.md). See the [complete data inventory](../data/V2_DATA_INVENTORY.md).
+
+### Step 3. Data eligibility guard
+
+The Python eligibility guard implements a default-deny source and model boundary. Registered source hashes are checked before using audited files. Benchmark and operational permissions are evaluated separately. Feature contracts control which original fields and outcomes can enter training; documented source relationships control joins; restricted derived research uses a dedicated builder.
+
+The guard prevents prior synthetic and unverified datasets from entering the active 2.0 research pipelines. The active application model registry remains empty until operational model approval.
+
+**Evidence:** [Eligibility guard design](phase-1-eligibility-guard.md) · [Implementation](../analysis/v2/eligibility.py) · [Active registry](../models/v2/registry.json).
+
+### Step 4. Multi-company database and system contracts
+
+The PostgreSQL design separates organization, workspace, user membership, brand, CRM records and source-specific benchmark contexts. Composite scope keys and row-level access policies help isolate data across workspaces and brands. The initial migration defines 54 tables, with 47 runtime-exposed tables covered by row-level security and 110 policies. The command boundary includes 39 versioned data contracts.
+
+Business entities, consent and outreach reviews, activity events, opportunities, handoffs, source authorizations, integrations, model versions and commercial records are represented as separate related tables. The seed catalog records only audited source metadata. Native database deployment and authenticated command execution remain Phase 3 activities.
+
+**Evidence:** [Database schema and relationships](phase-1-multi-company-database.md) · [SQL migration](../database/v2/001_initial_schema.sql) · [Catalog migration](../database/v2/002_seed_audited_catalog.sql) · [Command contracts](../database/v2/contracts.py).
+
+### UI and workflow foundation
+
+The early design explored collaboration between marketing and sales with a purple, black and white interface, a shared dashboard, account detail, segmentation, lead scoring, outreach review, AI assistant and visual automation builder. It established user interactions and presentation structure. The 1.x fictional demonstration is preserved as a legacy design reference. The 2.0 Model Lab introduced during Phase 2 uses verified research evidence.
+
+**Evidence:** [UI/UX prototype](ui-ux-prototype.md) · [Customer journey and workflows](customer-journey-and-automation.md) · [Legacy limitations](legacy-experiments.md).
+
+## 4. Phase 2 — Machine learning and data science
+
+### Step 1. Customer segmentation and observed-win lead scoring
+
+Olist transaction facts were joined at the correct order-item grain. Two independent RFM profiles were built for seller and shopper populations using purchase recency, order frequency and recorded merchandise value. K-means compared cluster configurations and selected a two-cluster solution for both populations.
+
+| Population | Included | Clusters | Silhouette |
+|---|---:|---:|---:|
+| Sellers | 2,944 | 2 | 0.408 |
+| Shoppers | 93,040 | 2 | 0.714 |
+
+For seller acquisition, the released funnel data was used to investigate recorded wins within 90 days. The classification target describes observed record linkage, because absence of a recorded win does not establish an actual lost lead. Training and evaluation were separated chronologically.
+
+| Scoring approach | ROC AUC | Average precision | Lift at top 20% |
+|---|---:|---:|---:|
+| Smoothed rule | 0.702 | 0.157 | 2.17x |
+| Logistic regression | 0.709 | 0.163 | 2.28x |
+| XGBoost | 0.598 | 0.140 | 1.31x |
+| PyTorch MLP | 0.676 | 0.178 | 2.08x |
+
+Logistic regression was the tentative capacity-limited ranking candidate. The model comparison supports the design of a priority queue, with actual qualification and conversion dependent on verified sales outcomes.
+
+![Olist seller segment profiles](../analysis/results/v2/olist-models/seller_cluster_profiles.png)
+
+**Evidence:** [Segmentation and observed-win methodology](phase-2-olist-models.md) · [Implementation](../analysis/v2/olist_models.py) · [Results](../analysis/results/v2/olist-models/).
+
+### Step 2. Campaign response and purchase conversion
+
+The UCI Bank Marketing dataset provides historical subscription response observations. Chronological training, validation and test blocks preserve the publisher's record order. The full-feature PyTorch model was selected by validation average precision, while the simple history-only rule achieved particularly strong test lift. A reduced-feature sensitivity analysis examined reliance on demographic and financial attributes.
+
+UCI Online Shoppers provides historical retail session purchase labels. Identical input signatures were assigned to disjoint partitions. The arrival-context contract uses context fields only; the retrospective session-summary contract includes recorded browsing counts and durations.
+
+| Benchmark | Evaluation result |
+|---|---|
+| Bank prior-outcome rule | 1.82x held-out top-20% lift; ROC AUC 0.645 |
+| Shopper arrival, validation-selected logistic regression | ROC AUC 0.688, top-20% lift 1.95x |
+| Shopper session summary, validation-selected XGBoost | ROC AUC 0.745, top-20% lift 2.12x |
+
+Temporal and month-based sensitivity experiments show the importance of distribution shift and model calibration. The historical tests support marketing response and conversion research, subject to the source-specific prediction windows and labels.
+
+![Shopper arrival precision-recall and calibration](../analysis/results/v2/uci-marketing-models/shoppers_arrival_curves.png)
+
+**Evidence:** [UCI methodology and evaluation](phase-2-uci-marketing-models.md) · [Implementation](../analysis/v2/uci_marketing_models.py) · [Results](../analysis/results/v2/uci-marketing-models/).
+
+### Step 3. Churn prediction and retention intelligence
+
+The Iranian Churn dataset was used for a fixed-horizon telecom churn benchmark with conservative nine-month input features. Identical feature signatures were kept in the same partition. Five candidate approaches and a constant prevalence baseline were evaluated. Random forest was selected on validation average precision.
+
+| Selected model result | Held-out value |
+|---|---:|
+| Average precision | 0.899 |
+| ROC AUC | 0.974 |
+| F1 | 0.815 |
+| Precision at top 10% | 93.75% |
+| Lift at top 10% | 5.89x |
+
+A priority capacity of 64 test observations identified 60 of 101 observed churn cases. Risk bands and duplicate-sensitivity results help assess historical ranking reliability. These results do not measure prevented churn.
+
+KKBox readiness was assessed using the verified labelled files and earlier cohort diagnostics. Candidate reconstruction covered 86.26% and 86.04% of the respective labelled cohorts. Full supervised modeling remains conditional on exact cohort mapping and mature outcome/feature timing.
+
+![Iranian retention lift](../analysis/results/v2/churn-models/iranian_retention_lift.png)
+
+**Evidence:** [Churn and retention methodology](phase-2-churn-models.md) · [Implementation](../analysis/v2/churn_models.py) · [Results](../analysis/results/v2/churn-models/).
+
+### Step 4. Merchandise-value forecasting and commercial intelligence
+
+The audited Olist order and item tables supplied a daily recorded-merchandise-value series covering 572 observed days, from February 1, 2017 through August 26, 2018. Sparse archive boundary days were excluded. The retained cohort contained 98,162 orders and approximately 13.41 million in recorded merchandise value, expressed in source currency units.
+
+Seasonal naive, Holt-Winters, XGBoost and PyTorch methods were compared using 24 rolling-origin seven-day forecast windows. Holt-Winters was selected on development and achieved the following independently measured test performance.
+
+| Model | Held-out weekly WAPE |
+|---|---:|
+| Seasonal naive | 15.05% |
+| Holt-Winters | 10.50% |
+| XGBoost | 11.39% |
+| PyTorch MLP | 16.71% |
+
+The selected model's prediction interval covered 11 of the 12 held-out weeks. The analysis also developed commercial indicators for order volume, average item-order value, active sellers, freight and recorded merchandise value. Accounting revenue, actual profit and campaign ROI require financial records and permitted business attribution.
+
+![Held-out forecast and interval](../analysis/results/v2/olist-forecasting/weekly_forecast.png)
+
+**Evidence:** [Forecasting methodology and evaluation](phase-2-olist-forecasting.md) · [Implementation](../analysis/v2/olist_forecasting.py) · [Results](../analysis/results/v2/olist-forecasting/).
+
+### Step 5. NLP customer message classification
+
+The project identified two genuine labelled text sources with documented provenance. The CFPB archived complaint sample was filtered to credit-card and prepaid-card customer narratives and the supported consumer-selected issue taxonomy. The UCI SMS corpus supported an independent spam/legitimate-text screening task.
+
+Four NLP approaches were compared using TF-IDF, a majority reference, Complement Naive Bayes, Logistic Regression and a PyTorch model. Model selection used validation macro F1, with exact normalized text signatures held disjoint between partitions.
+
+| Benchmark | Selected method | Held-out result |
+|---|---|---|
+| CFPB complaint issue routing, 15 supported classes | Logistic regression | 58.95% accuracy, 45.81% macro F1, 85.52% top-three accuracy |
+| UCI SMS spam screening | Logistic regression | 98.65% accuracy, 97.10% macro F1 |
+
+The CFPB confidence-based selective-routing analysis achieved 76.69% test accuracy among accepted examples at 48.77% coverage. This supports a human-reviewed classification workflow; actual B2B SaaS buying-intent classes require a separate authorized and labelled corpus.
+
+![Customer issue classifier evaluation](../analysis/results/v2/message-intent/cfpb_model_comparison.png)
+
+**Evidence:** [Message-source audit](phase-2-intent-data-audit.md) · [NLP methodology](phase-2-message-intent-models.md) · [Implementation](../analysis/v2/message_intent_models.py) · [Results](../analysis/results/v2/message-intent/).
+
+### Step 6. SHAP explainability and research Model Lab
+
+The research Model Lab integrates 12 experiment cards and their evaluation results, source and feature contracts, selected candidate models and local artifact fingerprints. Exact native TreeSHAP was used for XGBoost, exact linear attribution for applicable logistic models, and approximate grouped Shapley attribution for selected neural network and random forest models. The system verifies that the baseline and signed contributions reconstruct the explained output.
+
+Fourteen global importance reports and 42 private individual examples were generated. Individual examples remain local to protect restricted information; the GitHub research catalog contains aggregate evidence. The interactive prototype supports model comparison, research status, global importance and verified local individual explanations.
+
+The Olist observed-win model's global attribution highlights contact month, landing page and origin. This reinforces the importance of historical cohort effects and documented outcome capture. Iranian telecom churn explanations highlight complaints and customer usage, consistent with the task's observational customer-behavior context.
+
+![Olist observed-win SHAP](../analysis/results/v2/model-lab/olist_observed_win_xgboost_global.png)
+
+**Evidence:** [Model Lab methodology](phase-2-model-lab.md) · [Research registry](../models/v2/research-registry.json) · [Implementation](../analysis/v2/model_lab.py) · [Interactive interface](../prototype/model-lab.html) · [Global results](../analysis/results/v2/model-lab/).
+
+**Verification at the end of Phase 2:** 31 automated regression tests passed, including source eligibility, database contracts and Model Lab evidence verification. All research experiments have source-specific labels, limitations and reproducible evaluation outputs.
+
+## 5. Phase 3 — Core application
+
+**Status:** Planned next. Record implementation evidence under each step as completed.
+
+| Step | Planned deliverable | Status |
+|---|---|---|
+| 1 | PostgreSQL deployment and FastAPI services | Pending |
+| 2 | Authentication, companies, workspaces, brands and permissions | Pending |
+| 3 | CRM and sales pipeline interfaces | Pending |
+| 4 | Source-compatible predictive model integration | Pending |
+| 5 | Apollo and Clay integrations | Pending |
+
+Evaluation will include database migrations, tenant/brand isolation, request and response contracts, application workflow behavior and integration authorization. Record deployment environment, tests and demonstrations with the actual results when available.
+
+## 6. Phase 4 — AI automation
+
+**Status:** Planned.
+
+| Step | Planned deliverable | Status |
+|---|---|---|
+| 1 | ICP generation and ABM assistant | Pending |
+| 2 | Personalized outreach and approval queue | Pending |
+| 3 | Lemlist campaign integration and feedback | Pending |
+| 4 | Follow-up drafts and retention recommendations | Pending |
+| 5 | AI visual workflow editor | Pending |
+
+Report evidence-backed recommendations, approval checks, provider events, retry behavior, auditability and the results of authorized workflow tests.
+
+## 7. Phase 5 — Revenue intelligence
+
+**Status:** Planned.
+
+| Step | Planned deliverable | Status |
+|---|---|---|
+| 1 | Marketing and sales dashboards | Pending |
+| 2 | Churn alerts and forecasts | Pending |
+| 3 | Campaign optimization recommendations | Pending |
+| 4 | End-to-end source and model compatibility checks | Pending |
+
+Record KPI definitions, measured dashboard results, data lineage, limitations, forecast accuracy and business validation evidence.
+
+## 8. Phase 6 — Testing and deployment
+
+**Status:** Planned.
+
+| Step | Planned deliverable | Status |
+|---|---|---|
+| 1 | Independent eligible real-data evaluation | Pending |
+| 2 | Authorized B2B company pilots | Pending |
+| 3 | Permission, integration and workflow testing | Pending |
+| 4 | Application deployment and portfolio documentation | Pending |
+
+Record deployment environment, automated and manual test results, actual pilot outcomes, usability feedback and remaining limitations. The final project conclusion will be written after these results are available.
+
+## 9. Current limitations and research questions
+
+| Open item | Why it matters | Planned resolution |
+|---|---|---|
+| Olist true lead outcome coverage | No record of a win is an unknown final disposition | Verify full follow-up and label coverage before actual conversion modeling |
+| KKBox exact cohort mapping and time windows | Candidate cohort overlap is incomplete and prior labels may mature after the next prediction cutoff | Validate the source definition, feature windows and mature labels before supervised fitting |
+| Operational SaaS buying-intent data | CFPB complaint and SMS labels differ from sales reply intent | Collect authorized labelled business messages and evaluate the approved taxonomy |
+| Accounting revenue and cost data | Olist merchandise values do not establish net revenue, profit or actual CAC | Obtain approved financial and attribution records |
+| Operational integrations and permissions | Research prototypes cannot establish live tenant and provider behavior | Implement and verify authentication, database, integration and approval flows |
+| Measured business impact | Historical model performance does not establish pipeline, conversion or retention uplift | Conduct an authorized pilot and measure relevant outcome metrics |
+
+## 10. Interim conclusions and learning outcomes
+
+The work to date demonstrates a research pathway from provenance and feature eligibility to comparative model evaluation, explanations and a research UI. It has established practical experience with SQL-oriented data architecture, Python data preparation, machine learning and deep learning, time-aware and signature-disjoint evaluation, predictive ranking, forecasting, NLP and interpretable model reporting.
+
+The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The next development phase will use these findings to establish the application's authenticated data and service foundation.
+
+The final conclusion, evaluation against project objectives, implementation walkthrough and business impact discussion will be revised as the remaining phases are verified.
+
+## 11. Milestone history
+
+This is an append-only project log. The phase narratives above are revised as research and implementation evidence develops. Git commit references identify the milestone changes.
+
+| Milestone | Work recorded | Git evidence |
+|---|---|---|
+| Phase 1.1 | Adopted the 2.0 real-data plan and architecture | [c2651ff](https://github.com/meroebeigi/signal-to-pipeline/commit/c2651ff) |
+| Phase 1.2 | Audited Olist, UCI benchmark sources and authorized KKBox dataset | [1fa3596](https://github.com/meroebeigi/signal-to-pipeline/commit/1fa3596) · [b0c7f71](https://github.com/meroebeigi/signal-to-pipeline/commit/b0c7f71) · [3e662e3](https://github.com/meroebeigi/signal-to-pipeline/commit/3e662e3) · [5cb4ff3](https://github.com/meroebeigi/signal-to-pipeline/commit/5cb4ff3) · [3d3d199](https://github.com/meroebeigi/signal-to-pipeline/commit/3d3d199) |
+| Phase 1.3 | Implemented source and model eligibility enforcement | [1679f19](https://github.com/meroebeigi/signal-to-pipeline/commit/1679f19) |
+| Phase 1.4 | Designed tenant-scoped PostgreSQL schema and data contracts | [6b64b25](https://github.com/meroebeigi/signal-to-pipeline/commit/6b64b25) |
+| Phase 2.1 | Evaluated Olist segmentation and observed-win ranking | [1835e74](https://github.com/meroebeigi/signal-to-pipeline/commit/1835e74) |
+| Phase 2.2 | Evaluated UCI campaign response and purchase conversion | [6923edf](https://github.com/meroebeigi/signal-to-pipeline/commit/6923edf) |
+| Phase 2.3 | Evaluated churn and retention intelligence, documented KKBox readiness | [3da04b4](https://github.com/meroebeigi/signal-to-pipeline/commit/3da04b4) |
+| Phase 2.4 | Evaluated merchandise-value forecasting and commercial KPIs | [0683aac](https://github.com/meroebeigi/signal-to-pipeline/commit/0683aac) |
+| Phase 2.5 | Audited real messages and evaluated NLP models | [4dcb153](https://github.com/meroebeigi/signal-to-pipeline/commit/4dcb153) |
+| Phase 2.6 | Integrated Model Lab and verified SHAP explanations | [1df6b8f](https://github.com/meroebeigi/signal-to-pipeline/commit/1df6b8f) |
+| Documentation | Organized README, core values, product scope and six phases | [15f2d49](https://github.com/meroebeigi/signal-to-pipeline/commit/15f2d49) |
+| Living report | Consolidated Phase 1–2 evidence and established ongoing report maintenance | Current report |
+
+## 12. Sources, technical evidence and reproduction
+
+The detailed phase documentation throughout this report contains original dataset attribution, publisher links, licensing information, source audit findings, preprocessing, model parameters and reproduction instructions. The primary evidence is versioned within the repository.
+
+- [Olist datasets](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and [Olist marketing funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist).
+- [UCI Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), [Online Shoppers](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset), [Iranian Churn](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset) and [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection).
+- [KKBox WSDM Cup churn challenge](https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge).
+- [CFPB consumer complaint data](https://www.consumerfinance.gov/data-research/consumer-complaints/) and the documented [Hvitfeldt and Silge historical extract](https://smltar.com/appendixdata).
+- [Audited source inventory](../data/V2_DATA_INVENTORY.md), [aggregate evaluation reports](../analysis/results/v2/), [research model catalog](../models/v2/research-registry.json) and [repository overview](../README.md).
+
+Raw historical records, private individual example files and trained weights are excluded from Git. Any public portfolio export must respect the source-specific release rights and privacy conditions. The living report is the canonical narrative for the concluding project report, and the linked phase documents provide the deeper technical appendix.

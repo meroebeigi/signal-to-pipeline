@@ -80,7 +80,7 @@ Retain FastAPI and reusable Python analysis. Move the final platform toward Reac
 
 ## Six-phase implementation roadmap
 
-The user-provided 28-item plan is the authoritative roadmap. Checkpoints below are pending until their implementation and verification are evidenced. The prior 1.x work is reusable methodology, not completion of 2.0 requirements.
+The user-provided 28-item plan is the authoritative roadmap. The [living project report](PROJECT_REPORT.md) consolidates methods, results and implementation evidence and is updated as milestones are verified. Checkpoints below are pending until their implementation and verification are evidenced. The prior 1.x work is reusable methodology, not completion of 2.0 requirements.
 
 ### Phase 1 — Scope and data architecture
 

@@ -6,7 +6,7 @@ Signal to Pipeline is a solo Copenhagen TechLabs project designed to connect mar
 
 The platform focuses on the complete customer journey, from prospect discovery and qualification to conversion, retention and revenue measurement. Each company can manage its own brands, lifecycle stages, qualification rules and approval workflows.
 
-[Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Research Model Lab](prototype/model-lab.html)
+[Living project report](docs/PROJECT_REPORT.md) · [Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Research Model Lab](prototype/model-lab.html)
 
 ## Core values
 
@@ -143,7 +143,7 @@ These results describe different historical outcomes and evaluation designs. Ope
 - [ ] Test permissions, integrations and workflow safeguards.
 - [ ] Deploy the application and prepare portfolio documentation.
 
-All phases follow the [authoritative detailed roadmap](docs/signal-to-pipeline-v2-plan.md).
+All phases follow the [authoritative detailed roadmap](docs/signal-to-pipeline-v2-plan.md). The [living project report](docs/PROJECT_REPORT.md) records completed work, methods, results, limitations and milestones as development progresses.
 
 ## System architecture
 
