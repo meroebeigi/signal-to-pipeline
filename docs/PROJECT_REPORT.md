@@ -3,15 +3,15 @@
 **Project:** AI-powered B2B marketing automation and revenue intelligence  
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
-**Report status:** Working report, updated through Phase 3 Step 4<br>
-**Next milestone:** Phase 3, Step 5 — Apollo and Clay integrations<br>
+**Report status:** Working report, updated through Phase 3 Step 5<br>
+**Next milestone:** Phase 4, Step 1 — ICP generation and ABM assistant<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
 ## Abstract
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. The remaining work integrates providers, automation, revenue intelligence and deployment.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; subsequent work develops automation, revenue intelligence and deployment.
 
 The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
@@ -238,7 +238,7 @@ The Olist observed-win model's global attribution highlights contact month, land
 
 ## 5. Phase 3 — Core application
 
-**Status:** In progress. PostgreSQL, FastAPI, authentication, CRM and research model integration completed and verified locally.
+**Status:** Completed for local implementation and bounded provider verification. Operational source and model approval remain pending.
 
 | Step | Planned deliverable | Status |
 |---|---|---|
@@ -246,7 +246,7 @@ The Olist observed-win model's global attribution highlights contact month, land
 | 2 | Authentication, companies, workspaces, brands and permissions | Completed |
 | 3 | CRM and sales pipeline interfaces | Completed |
 | 4 | Source-compatible predictive model integration | Completed for historical research; operational approval pending |
-| 5 | Apollo and Clay integrations | Pending |
+| 5 | Apollo and Clay integrations | Completed for implementation and bounded live provider verification; operational source approval pending |
 
 ### Step 1. PostgreSQL and FastAPI foundation
 
@@ -326,6 +326,14 @@ Native tests verify source grants, unauthorized cross-workspace access, viewer r
 
 **Evidence:** [Model integration methodology](phase-3-model-integration.md) · [Native tests](../tests/test_research_serving.py) · [Aggregate verification](../analysis/results/v2/model-serving/verification.json) · [Authenticated Model Lab](../frontend/model-lab/).
 
+### Step 5. Apollo prospect discovery and Clay enrichment
+
+The CRM adds provider connection visibility, Apollo company discovery, human candidate review and account linkage. Clay enrichment submits one approved account domain, persists its run reference, polls for completion, checks domain consistency and records source-linked evidence for review. Both workflows use the existing workspace, brand, role and operational data eligibility controls and store only approved firmographic fields and audit references.
+
+Live Apollo and Clay authentication each returned HTTP 200. One Apollo company search returned one company. The older documented Clay routine returned HTTP 404. The connected catalog identified a current routine ID; a successful live rerun returned seven populated firmographic fields. Isolated PostgreSQL tests verify the CRM workflow with controlled provider results, including access denial, request deduplication, candidate review, account creation and enrichment evidence. The full regression suite passed 70 tests with zero skips. No live provider data was persisted in the main database.
+
+**Evidence:** [Implementation and verification](phase-3-apollo-clay.md) · [Provider unit tests](../tests/test_providers.py) · [Native CRM tests](../tests/test_crm.py) · [Aggregate verification](../analysis/results/v2/provider-integrations/verification.json). The remaining prerequisites are approved operational provider source authorization and provisioning of a real company workspace.
+
 ### Remaining application steps
 
 Evaluation will cover authenticated tenant/brand isolation, request and response contracts, CRM behavior and integration authorization as the next milestones are implemented.
@@ -385,7 +393,7 @@ Record deployment environment, automated and manual test results, actual pilot o
 
 The work to date demonstrates a research pathway from provenance and feature eligibility to comparative model evaluation, explanations and a research UI. It has established practical experience with SQL-oriented data architecture, Python data preparation, machine learning and deep learning, time-aware and signature-disjoint evaluation, predictive ranking, forecasting, NLP and interpretable model reporting.
 
-The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The native database, API, authentication and workspace foundation has been verified. The CRM and sales pipeline have now been integrated with authenticated tenant scopes. The private research models are now integrated into authenticated Model Lab. The next development step connects Apollo prospect discovery and Clay enrichment with reviewed authorization.
+The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The native database, API, authentication and workspace foundation has been verified. The CRM and sales pipeline have now been integrated with authenticated tenant scopes. The private research models are now integrated into authenticated Model Lab. Apollo and Clay connectors now exist in the CRM; live company search and enrichment were verified. Operational source authorization remains pending.
 
 The final conclusion, evaluation against project objectives, implementation walkthrough and business impact discussion will be revised as the remaining phases are verified.
 
@@ -411,6 +419,7 @@ This is an append-only project log. The phase narratives above are revised as re
 | Phase 3.2 | Implemented authentication, workspace and brand permissions; verified 53 tests | [217809b](https://github.com/meroebeigi/signal-to-pipeline/commit/217809b) |
 | Phase 3.3 | Implemented CRM, sales pipeline and audited account CSV import; verified 56 tests | [031ec24](https://github.com/meroebeigi/signal-to-pipeline/commit/031ec24) |
 | Phase 3.4 | Integrated authenticated research model serving, Model Lab and prediction history; verified 65 tests | [Verification evidence](../analysis/results/v2/model-serving/verification.json) |
+| Phase 3.5 | Implemented CRM provider integration; both live provider operations verified; 70 tests passed | [Implementation and verification](phase-3-apollo-clay.md) |
 
 ## 12. Sources, technical evidence and reproduction
 

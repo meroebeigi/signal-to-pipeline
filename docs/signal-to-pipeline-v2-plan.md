@@ -110,7 +110,7 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 - [x] Implement authentication, company workspaces and role-based permissions. See [verified authentication and workspace services](phase-3-auth-workspaces.md).
 - [x] Build authenticated CRM and sales pipeline interfaces, including reviewed account CSV import. See [CRM implementation and verification](phase-3-crm-pipeline.md).
 - [x] Integrate evaluated source-compatible research models into authenticated Model Lab, with operational approval still pending. See [verified model integration](phase-3-model-integration.md).
-- [ ] Connect Apollo and Clay.
+- [x] Connect Apollo and Clay. CRM integration and both live provider operations verified; real-company source approval remains pending. [Verification](phase-3-apollo-clay.md).
 
 ### Phase 4 — AI automation
 

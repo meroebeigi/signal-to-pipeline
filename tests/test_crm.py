@@ -89,6 +89,43 @@ class CRMIntegrationTests(unittest.TestCase):
         if hasattr(cls,"temp"): cls.temp.cleanup()
         TEST_INPUTS.clear()
 
+    def test_00_provider_crm_flow(self):
+        from backend import providers
+        from backend.register_provider import register
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source), patch.dict(os.environ,{"APOLLO_API_KEY":"structural","CLAY_API_KEY":"structural"}):
+            with psycopg.connect(self.owner) as conn:
+                provider_brand=create_brand(conn,self.work,"Provider test","EUR")
+                for role in ("sales","viewer"): grant_membership(conn,self.work,f"{role}@example.test",role,[self.brand,provider_brand])
+                provider_source=authorize_operational_source(conn,self.work,provider_brand,TEST_SOURCE,"owner@example.test","provider test","isolated test")
+                apollo=register(conn,self.work,provider_brand,provider_source,"apollo","test-apollo","owner@example.test")
+                clay=register(conn,self.work,provider_brand,provider_source,"clay","test-clay","owner@example.test")
+            headers=self.login("sales")
+            root=f"/api/v2/workspaces/{self.work}/brands/{provider_brand}/integrations"
+            body={"request_id":str(uuid4()),"connection_id":str(apollo),"name":"Structural","limit":1}
+            self.assertEqual(self.client.post(root+"/discover",json=body).status_code,401)
+            with patch.object(providers,"discover",return_value=[("org-a",{"name":"Provider structural","primary_domain":"provider.example.test"})]) as search:
+                self.assertEqual(self.client.post(root+"/discover",json=body,headers=self.login("viewer")).status_code,403)
+                result=self.client.post(root+"/discover",json=body,headers=headers)
+                self.assertEqual(result.status_code,200,result.text)
+                self.assertEqual(self.client.post(root+"/discover",json=body,headers=headers).status_code,200)
+                self.assertEqual(search.call_count,1)
+            candidate=result.json()[0]["id"]
+            linked=self.client.post(root+f"/candidates/{candidate}/review",json={"accept":True},headers=headers)
+            self.assertEqual(linked.status_code,200,linked.text)
+            account=linked.json()["account_id"]
+            job={"request_id":str(uuid4()),"connection_id":str(clay),"account_id":account}
+            with patch.object(providers,"start_clay",return_value="run_1") as start:
+                self.assertEqual(self.client.post(root+"/enrich",json=job,headers=headers).status_code,200)
+                self.assertEqual(self.client.post(root+"/enrich",json=job,headers=headers).status_code,200)
+                self.assertEqual(start.call_count,1)
+            job["run_id"]="run_1"
+            with patch.object(providers,"clay_result",return_value={"domain":"provider.example.test","name":"Provider structural"}) as poll:
+                response=self.client.post(root+"/enrich",json=job,headers=headers)
+                self.assertEqual(response.status_code,200,response.text)
+                self.assertEqual(response.json()["evidence"]["match_status"],"candidate")
+                self.assertEqual(self.client.post(root+"/enrich",json=job,headers=headers).status_code,200)
+                self.assertEqual(poll.call_count,1)
+
     def login(self,role):
         result=self.client.post("/api/v2/auth/login",json={"email":f"{role}@example.test","password":PW})
         self.assertEqual(result.status_code,200)

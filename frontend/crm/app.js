@@ -7,7 +7,7 @@ const opt=(values,field="name",key="id")=>values.map(v=>`<option value="${esc(v[
 const path=()=>`/api/v2/workspaces/${work}/brands/${brand}/crm`;
 async function api(url,method="GET",body){const headers={};if(token)headers.Authorization="Bearer "+token;if(body)headers["Content-Type"]="application/json";const r=await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined});if(!r.ok){const d=await r.json().catch(()=>({}));if(r.status===401&&token){signout();}throw Error(typeof d.detail==="string"?d.detail:"Check the submitted fields.");}return r.status===204?null:r.json()}
 function message(text,error=false){$("status").innerHTML=text?`<div class="notice ${error?"error":""}">${esc(text)}</div>`:""}
-function signout(){token=null;workspaces=[];brands=[];records={};work="";brand="";$("workspace").hidden=true;$("login").hidden=false;$("login-form").reset()}
+function signout(){pendingClay=null;token=null;workspaces=[];brands=[];records={};work="";brand="";$("workspace").hidden=true;$("login").hidden=false;$("login-form").reset()}
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-error").textContent="";try{const d=Object.fromEntries(new FormData(e.target));token=(await api("/api/v2/auth/login","POST",d)).access_token;e.target.reset();const me=await api("/api/v2/auth/me");$("identity").textContent=me.email;workspaces=await api("/api/v2/workspaces");$("login").hidden=true;$("workspace").hidden=false;$("work-select").innerHTML=opt(workspaces.map(w=>({...w,name:w.organization_name+" / "+w.name})));await selectWork()}catch(e){$("login-error").textContent=e.message}});
 $("logout").addEventListener("click",async()=>{try{await api("/api/v2/auth/logout","POST")}finally{signout()}});
 $("work-select").addEventListener("change",selectWork);$("brand-select").addEventListener("change",selectBrand);
@@ -23,8 +23,9 @@ const input=(label,name,value="",type="text",extra="")=>`<label>${label}<input n
 const select=(label,name,options)=>`<label>${label}<select name="${name}" required>${options}</select></label>`;
 const empty=text=>`<div class="empty">${text}</div>`;
 const table=(heads,rows)=>rows.length?`<div class="table"><table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`:empty("No records in this brand.");
-function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
+function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={prospects:"Prospect discovery",accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
 if(!brand){$("body").innerHTML=empty("No authorized operational brands are available. Ask the workspace operator to provision access.");return}
+if(tab==="prospects"){renderProspects();return}
 const sourceReady=(records.sources||[]).length>0;
 let content=sourceReady?"":'<div class="notice">No approved operational data source. CRM record creation requires a reviewed source authorization.</div>';
 const r=records;
@@ -49,5 +50,34 @@ else if(f.id==="opportunity-form"){url+="/opportunities";body.currency=brands.fi
 else if(f.dataset.transition)url+=`/opportunities/${f.dataset.transition}/transition`;
 else if(f.dataset.handoff)url+=`/opportunities/${f.dataset.handoff}/handoffs`;
 else if(f.dataset.decision){url+=`/handoffs/${f.dataset.decision}/decision`;delete body.request_id}
-else return;
+else if(f.dataset.providerForm){return providerSubmit(f,body)} else return;
 try{await api(url,method,body);edit=null;await refresh();message("Saved.")}catch(e){message(e.message,true)}});
+
+const integrationPath=()=>path().replace(/\/crm$/, "/integrations");
+let pendingClay=null;
+async function renderProspects(){
+ const current=integrationPath();
+ $("body").innerHTML=empty("Loading prospect discovery…");
+ try{
+  const [connections,candidates,evidence]=await Promise.all(["connections","candidates","enrichments"].map(x=>api(current+"/"+x)));
+  if(tab!=="prospects"||current!==integrationPath())return;
+  const apollo=connections.filter(x=>x.provider==="apollo"&&x.status==="active"),clay=connections.filter(x=>x.provider==="clay"&&x.status==="active");
+  const writable=canWrite();
+  const search=writable&&apollo.length?`<form data-provider-form="discover">${select("Apollo connection","connection_id",opt(apollo,"provider"))}${input("Company name","name","","text","required minlength=2")}${input("Location","location")}${input("Maximum companies","limit",5,"number","min=1 max=10 required")}<button>Discover companies</button></form>`:empty("An authorized Apollo connection is required to search.");
+  const review=candidates.map(c=>`<tr><td>${esc(c.facts.name)}</td><td>${esc(c.facts.primary_domain)}</td><td>${esc(c.status)}</td><td>${writable&&c.status==="discovered"?`<form data-provider-form="review" data-key="${esc(c.id)}">${select("Decision","accept",'<option value="true">Link to CRM</option><option value="false">Reject</option>')}<button>Review</button></form>`:""}</td></tr>`);
+  const enrich=writable&&clay.length&&records.accounts?.length?`<form data-provider-form="enrich">${select("Clay connection","connection_id",opt(clay,"provider"))}${select("CRM account","account_id",opt(records.accounts))}<button>Start enrichment</button></form>`:empty("An authorized Clay connection and CRM account are required.");
+  const poll=pendingClay&&pendingClay.path===current?`<form data-provider-form="poll"><button>Check enrichment status</button></form>`:"";
+  $("body").innerHTML=`<div class="grid"><article class="panel"><h2>Apollo discovery</h2>${search}</article><article class="panel"><h2>Clay firmographics</h2>${enrich}${poll}</article></div><article class="panel"><h2>Review prospects</h2>${table(["Company","Domain","Status","Action"],review)}</article><article class="panel"><h2>Enrichment evidence</h2>${table(["Account","Match","Fields"],evidence.map(x=>`<tr><td>${esc(names("accounts",x.account_id))}</td><td>${esc(x.match_status)}</td><td>${esc(JSON.stringify(x.fields))}</td></tr>`))}</article>`;
+ }catch(error){message(error.message,true)}
+}
+async function providerSubmit(form,body){
+ const base=integrationPath(), action=form.dataset.providerForm;
+ const button=form.querySelector("button");button.disabled=true;
+ try{
+  if(action==="discover"){body.limit=Number(body.limit);await api(base+"/discover","POST",body)}
+  if(action==="review"){await api(base+`/candidates/${form.dataset.key}/review`,"POST",{accept:body.accept==="true"})}
+  if(action==="enrich"){const r=await api(base+"/enrich","POST",body);pendingClay={path:base,body:{...body,run_id:r.run_id}}}
+  if(action==="poll"){const r=await api(base+"/enrich","POST",pendingClay.body);if(r.status==="complete")pendingClay=null}
+  await refresh();message(action==="enrich"?"Enrichment submitted. Check status to retrieve results.":"Saved.");
+ }catch(error){message(error.message,true);button.disabled=false}
+}

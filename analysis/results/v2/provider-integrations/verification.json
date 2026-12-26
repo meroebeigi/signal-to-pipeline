@@ -1,0 +1,17 @@
+{
+  "milestone": "3.5",
+  "regression_tests": {"passed": 70, "failed": 0, "skipped": 0},
+  "frontend_javascript_syntax": "passed",
+  "local_http_smoke": {"readiness": 200, "crm": 200, "crm_javascript": 200, "unauthenticated_integration_access": 401},
+  "live_provider_checks": {
+    "apollo_auth_http": 200,
+    "apollo_company_search_matches": 1,
+    "clay_auth_http": 200,
+    "clay_older_routine_http": 404,
+    "clay_current_routine": "function:t_0tnwlsiWa5yCDRDZUoy",
+    "clay_current_routine_status": "complete",
+    "clay_populated_firmographic_fields": 7
+  },
+  "native_crm": "Provider registration, role denial, discovery replay, review, account linkage, Clay submission replay, polling and evidence deduplication passed with controlled responses in a disposable database.",
+  "operational_data": "No live responses persisted; independently approved provider source and operational company provisioning pending."
+}

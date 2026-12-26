@@ -33,7 +33,7 @@ The platform focuses on the complete customer journey, from prospect discovery a
 | Revenue analytics | Funnel reporting, attribution, recorded revenue, forecasts and commercial KPIs |
 | Integrations and settings | Workspace administration, roles, credential management, synchronization and audit logs |
 
-These are product scope areas. Model Lab exists as a research prototype. The FastAPI foundation, authenticated workspace services, [local CRM](http://127.0.0.1:8000/crm/) and [authenticated Model Lab](http://127.0.0.1:8000/model-lab/) are running. Operational model approval and live provider workflows remain pending.
+These are product scope areas. Model Lab exists as a research prototype. The FastAPI foundation, authenticated workspace services, [local CRM](http://127.0.0.1:8000/crm/) and [authenticated Model Lab](http://127.0.0.1:8000/model-lab/) are running. Operational model and provider source approval remain pending. Both provider connections have passed bounded live tests.
 
 ## Implementation roadmap
 
@@ -113,13 +113,13 @@ These results describe different historical outcomes and evaluation designs. Ope
 
 ![Olist observed-win global SHAP](analysis/results/v2/model-lab/olist_observed_win_xgboost_global.png)
 
-### Phase 3 — Core application (in progress)
+### Phase 3 — Core application (completed locally)
 
 - [x] Create and verify the PostgreSQL database and FastAPI services. [Implementation and verification](docs/phase-3-postgresql-fastapi.md).
 - [x] Implement authentication, company workspaces and role-based permissions. [Implementation and verification](docs/phase-3-auth-workspaces.md).
 - [x] Build authenticated CRM and configurable sales pipeline interfaces. [Implementation and verification](docs/phase-3-crm-pipeline.md).
 - [x] Integrate the evaluated source-compatible research models into authenticated Model Lab. [Implementation and verification](docs/phase-3-model-integration.md).
-- [ ] Connect Apollo prospect discovery and Clay enrichment.
+- [x] Connect Apollo prospect discovery and Clay enrichment. CRM integration and both live provider operations verified; real-company source approval remains pending. [Implementation and verification](docs/phase-3-apollo-clay.md).
 
 ### Phase 4 — AI automation (planned)
 
