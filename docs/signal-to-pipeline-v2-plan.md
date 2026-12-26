@@ -27,7 +27,7 @@ Original code, reports and figures remain intact for reproducibility. The [legac
 flowchart TD
     HIST["Authorized historical datasets"] --> ING["Ingestion & validation"]
     CSV["Company CSV / CRM / GA4"] --> ING
-    APIS["Apollo / Clay / Lemlist"] --> ING
+    APIS["Apollo / Clay"] --> ING
     ING --> DATA["Workspace-isolated CRM, warehouse and feature layer"]
     DATA --> ML["Model registry & compatible predictive models"]
     DATA --> AG["AI workflow and business intelligence engine"]
@@ -50,7 +50,7 @@ See the [2.0 architecture and data contracts](system-architecture-v2.md) for the
 | Intent classification | TF-IDF, logistic regression, transformer | Authorized labelled, anonymized real customer inquiries/sales replies | Macro F1, per-class results, unknown/out-of-domain review |
 | Churn | Logistic regression, Random Forest, XGBoost | UCI Iranian Churn; KKBox if accessible/permitted | PR-AUC, recall, precision, calibrated risk |
 | Revenue forecasting | Seasonal baseline, ETS, lag-based XGBoost | Olist transaction history | Rolling-origin MAE, WAPE, prediction interval coverage |
-| Campaign response | Logistic regression, XGBoost | UCI Bank Marketing; real Lemlist outcomes when sufficient | PR-AUC, lift, calibration, pre-contact leakage check |
+| Campaign response | Logistic regression, XGBoost | UCI Bank Marketing; authorized recorded campaign outcomes when sufficient | PR-AUC, lift, calibration, pre-contact leakage check |
 | Explainability | Native TreeSHAP and appropriate model-specific methods | Each separately evaluated model | Additive contribution consistency, uncertainty, source and feature compatibility |
 
 Every Model Lab report must identify fit/validation/test data, feature windows, outcome boundary, model version, validation method, metrics/variability, model explanation where applicable, limitations and supported input schema.
@@ -63,7 +63,7 @@ Every Model Lab report must identify fit/validation/test data, feature windows, 
 | CRM | Company/account/contact records, import jobs, activities and opportunities |
 | ICP & ABM | Analyze actual successful customers, build reviewed target criteria, prioritize accounts |
 | Prospect discovery | Apollo search, Clay enrichment, verified source traceability |
-| Campaigns | Draft personalized outreach, approval queue, Lemlist campaign activity and measured results |
+| Campaigns | Draft personalized outreach, approval queue, recorded campaign activity and measured results |
 | Workflow Studio | Natural-language to editable validated workflow; triggers, conditions, APIs, ML, AI, delays, approvals and history |
 | Sales Pipeline | Configurable stages, qualification, Sales handoffs and recorded opportunities |
 | Customer Health | Compatible churn models, risk indicators, reviewed retention recommendations |
@@ -116,7 +116,6 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 
 - [x] Develop ICP generation and ABM assistant. [Implementation and verification](phase-4-icp-abm.md).
 - [x] Implement personalized outreach and approval queue. [Implementation and verification](phase-4-personalized-outreach.md).
-- [ ] Connect Lemlist and campaign feedback.
 - [ ] Develop automatic follow-up draft and retention recommendations.
 - [ ] Build AI visual workflow editor.
 
@@ -134,7 +133,7 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 - [ ] Test permissions, integrations and workflow safeguards.
 - [ ] Deploy application and prepare portfolio documentation.
 
-First complete vertical integration: Apollo prospect discovery → Clay enrichment → qualification using verified signals and compatible models/rules → AI outreach draft → human approval → authorized Lemlist execution → real campaign activity and analytics. Progress must remain demonstrable without inventing results. If a necessary provider is unavailable, the integration status remains pending and the application can operate on permitted imported records.
+First complete vertical integration: Apollo prospect discovery → Clay enrichment → qualification using verified signals and compatible models/rules → AI outreach draft → human approval → authorized manual outreach → recorded campaign activity and analytics. Progress must remain demonstrable without inventing results. The application can operate on permitted imported records, including authorized campaign outcomes when available.
 
 ## Test environments and blockers
 
@@ -142,4 +141,4 @@ First complete vertical integration: Apollo prospect discovery → Clay enrichme
 2. Restricted integration workspace: authorized API access, credential handling, credit budgets, explicit approval, deduplication, retries, provider event verification.
 3. Authorized real-company pilots: business-specific permission, compatible input data, observed outcomes, audit logs, impact evaluation.
 
-Still outstanding: full source/license eligibility audit, X Education origin verification, KKBox access and terms, authorized real NLP labels/GA4 exports, actual Apollo/Clay/Lemlist credentials and permissions, and real-company pilot access. Public release rights must be checked for each benchmark or derived artifact.
+Still outstanding: full source/license eligibility audit, X Education origin verification, KKBox access and terms, authorized real NLP labels/GA4 exports, approved Apollo/Clay operational permissions, and real-company pilot access. Public release rights must be checked for each benchmark or derived artifact.

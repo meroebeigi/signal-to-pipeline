@@ -80,7 +80,7 @@ Primary data flow for an authorized company:
 ```mermaid
 flowchart TD
     CSV["CSV / manual / authorized API"] --> IMPORT["Source guard + import jobs and row results"]
-    PROVIDER["Apollo / Clay / GA4 / Lemlist"] --> INTEGRATION["Connector and idempotent provider events"]
+    PROVIDER["Apollo / Clay / GA4"] --> INTEGRATION["Connector and idempotent provider events"]
     INTEGRATION --> DISCOVERY["Prospect candidate + review + enrichment"]
     IMPORT --> CRM["Brand CRM / accounts / contacts"]
     DISCOVERY --> CRM
@@ -151,7 +151,7 @@ erDiagram
     OUTREACH_DISPATCHES o|--o{ WORKFLOW_STEPS : approved_action
 ```
 
-A draft is a new revision with an immutable contact, channel, supporting evidence and body. A review names the exact revision and authenticated human reviewer. Service-role approval is denied. A dispatch references an approved review and the specific current eligible permission event. At queue and sending state transitions, a trigger locks and checks the current channel permission, its expiry and the provider/source grant for automated email. An expired, changed or revoked permission blocks execution. A provider-completed dispatch requires actual provider event evidence from the same authorized connection and a message identifier. Initially automated provider delivery is limited to authorized Lemlist email. LinkedIn, WhatsApp and telephone actions can be reviewed and manually recorded, subject to eligibility. External execution is handled by the future provider worker.
+A draft is a new revision with an immutable contact, channel, supporting evidence and body. A review names the exact revision and authenticated human reviewer. Service-role approval is denied. A dispatch references an approved review and the specific current eligible permission event. At queue and sending state transitions, a trigger locks and checks the current channel permission, its expiry and the provider/source grant for automated email. An expired, changed or revoked permission blocks execution. A provider-completed dispatch requires actual provider event evidence from the same authorized connection and a message identifier. The original schema also reserves a provider-delivery path for migration compatibility. The current roadmap uses reviewed manual outreach and recorded activity for email, LinkedIn, WhatsApp and telephone, subject to eligibility.
 
 Workflow versions hold validated graphs and graph hashes. Live execution requires approval of the exact graph version. Each run pins its version, release, mode and trigger without allowing a dry-run to be converted later into a live run. Step evidence uses a stable node and attempt key. A dry-run cannot record an external side effect or reference an outreach dispatch. The actual workflow compiler/executor, idempotent provider adapter, cancellation/reconciliation and scheduling are later application work.
 

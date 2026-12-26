@@ -4,14 +4,14 @@
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
 **Report status:** Working report, updated through Phase 4 Step 2<br>
-**Next milestone:** Phase 4, Step 3 — Lemlist campaign integration and feedback<br>
+**Next milestone:** Phase 4, Step 3 — Follow-up drafts and retention recommendations<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
 ## Abstract
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Subsequent work develops authorized campaign delivery, further automation, revenue intelligence and deployment.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Subsequent work develops follow-up drafts, retention recommendations, the visual workflow editor, revenue intelligence and deployment. Campaign activity can be recorded through authorized inputs.
 
 The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
@@ -51,7 +51,7 @@ See the [requirements and six-phase roadmap](signal-to-pipeline-v2-plan.md) and 
 | 1. Scope and data architecture | Requirements, source audits, policy and database design | Completed |
 | 2. Machine learning and data science | Independent research models, analysis and explainability | Research milestones completed; outcome and operational prerequisites remain open |
 | 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database, API, authentication, CRM and research model integration complete |
-| 4. AI automation | ICP, ABM, outreach approval, campaign feedback and visual workflows | In progress |
+| 4. AI automation | ICP, ABM, outreach approval, follow-up, retention and visual workflows | In progress |
 | 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | Planned |
 | 6. Testing and deployment | Independent validation, authorized pilot, integration testing and deployment | Planned |
 
@@ -345,10 +345,9 @@ Evaluation will cover authenticated tenant/brand isolation, request and response
 | Step | Planned deliverable | Status |
 |---|---|---|
 | 1 | ICP generation and ABM assistant | Completed for implementation and bounded live AI test; authorized operational cohort pending |
-| 2 | Personalized outreach and approval queue | Completed for implementation and bounded live AI tests; authorized recipient permission and campaign delivery pending |
-| 3 | Lemlist campaign integration and feedback | Pending |
-| 4 | Follow-up drafts and retention recommendations | Pending |
-| 5 | AI visual workflow editor | Pending |
+| 2 | Personalized outreach and approval queue | Completed for implementation and bounded live AI tests; authorized recipient permission pending |
+| 3 | Follow-up drafts and retention recommendations | Pending |
+| 4 | AI visual workflow editor | Pending |
 
 ### Step 1. AI-powered ICP generation and ABM assistant
 
@@ -362,7 +361,7 @@ A direct OpenAI smoke test returned HTTP 401; the configured Groq provider (`ope
 
 The CRM now drafts individualized email, LinkedIn, WhatsApp and cold-calling scripts using authorized contact and account context, optional approved ABM fit, tone, language and objective. Human reviewers record source-linked channel permission evidence; eligibility, expiry, contact/account scope and current authorization are checked before generation, editing and approval. The AI only receives minimized business context, with names resolved locally after generation. AI runs record provider/model, input/output digests and generated copy. Draft edits or regeneration append immutable revisions, and only the latest version can be reviewed. Reviewer identity, decision, reason and timestamp remain tied to that version.
 
-The live Groq GPT-OSS 20B checks returned validated copy for all four channels using structural firmographics, without recipient identities. Native disposable PostgreSQL tests verify permission recording, missing, expired and revoked permission denial, prompt minimization, AI request replay, revision handling, viewer denial, placeholder validation, approval, rejection and failed AI runs. The full regression suite passed 80 tests, no failures or skips. Final targeted CRM and outreach checks also passed. No dispatch or provider message was created. Actual authorized recipient records and channel-specific permission evidence remain prerequisites for operational campaigns, and live delivery is planned for Step 3.
+The live Groq GPT-OSS 20B checks returned validated copy for all four channels using structural firmographics, without recipient identities. Native disposable PostgreSQL tests verify permission recording, missing, expired and revoked permission denial, prompt minimization, AI request replay, revision handling, viewer denial, placeholder validation, approval, rejection and failed AI runs. The full regression suite passed 80 tests, no failures or skips. Final targeted CRM and outreach checks also passed. No dispatch or provider message was created. Actual authorized recipient records and channel-specific permission evidence remain prerequisites for manually handled outreach; campaign analytics require authorized recorded outcomes.
 
 **Evidence:** [Implementation and verification](phase-4-personalized-outreach.md) · [Outreach unit tests](../tests/test_outreach.py) · [Native CRM tests](../tests/test_crm.py) · [Aggregate verification](../analysis/results/v2/outreach-approval/verification.json).
 
@@ -440,6 +439,7 @@ This is an append-only project log. The phase narratives above are revised as re
 | Phase 3.5 | Implemented CRM provider integration; both live provider operations verified; 70 tests passed | [Implementation and verification](phase-3-apollo-clay.md) |
 | Phase 4.1 | Implemented AI ICP generation, reviewed profile versions and explainable ABM target decisions; live Groq structured output verified; 75 regression tests passed | [Implementation and verification](phase-4-icp-abm.md) |
 | Phase 4.2 | Implemented permission-aware personalized outreach and versioned human approval; all four live AI channels verified; 80 regression tests passed | [Implementation and verification](phase-4-personalized-outreach.md) |
+| Phase 4 plan revision | Removed the planned external campaign delivery integration; renumbered follow-up and workflow editor milestones | [Updated roadmap](signal-to-pipeline-v2-plan.md) |
 
 ## 12. Sources, technical evidence and reproduction
 

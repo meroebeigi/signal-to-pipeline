@@ -2,7 +2,7 @@
 
 ## 1. Workflow and boundaries
 
-The authenticated CRM now includes an Outreach & approval screen for email, LinkedIn, WhatsApp and calling scripts. It uses authorized CRM contacts and accounts, optional approved ABM profile context, existing permission evidence, versioned outreach drafts and human review. The feature prepares and approves copy; delivery and campaign feedback belong to Step 3. No external message is sent or dispatch created here.
+The authenticated CRM now includes an Outreach & approval screen for email, LinkedIn, WhatsApp and calling scripts. It uses authorized CRM contacts and accounts, optional approved ABM profile context, existing permission evidence, versioned outreach drafts and human review. The feature prepares and approves copy for manually handled outreach. Campaign analytics rely on authorized recorded activity. No external message was sent or dispatch created in Step 2.
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ Every request has a request UUID, validated AI generation request, provider/mode
 
 The queue shows each draft, channel, author, revision, review decision and current permission. Users can edit the copy into a new immutable human-authored version or regenerate the latest version with AI. Both operations append a revision under the same draft group/contact/channel; earlier revisions are marked superseded in the queue, preserving their historical approval or rejection. Email edits require a valid subject and message, and final copy is checked against channel length constraints. Unresolved personalization placeholders block approval.
 
-A reviewer must have the brand's explicit review capability. Approval checks that the current exact channel is eligible, contact/account sources are still authorized, and the draft is the latest revision. Rejection records the reviewer's reason. The database enforces one review per immutable draft; a changed decision requires a new revision. Record permission, create draft and human review actions are audited. An approved historical revision is not a transferable approval for a later version. The next delivery milestone must use only the latest approved revision and recheck permission at dispatch time.
+A reviewer must have the brand's explicit review capability. Approval checks that the current exact channel is eligible, contact/account sources are still authorized, and the draft is the latest revision. Rejection records the reviewer's reason. The database enforces one review per immutable draft; a changed decision requires a new revision. Record permission, create draft and human review actions are audited. An approved historical revision is not a transferable approval for a later version. Manual outreach must use the latest approved revision and recheck current channel permission.
 
 The CRM uses the established workspace/brand selectors, purple interface and authenticated API. No personal data is added to the main database during tests. No provider dispatch, contact import, automated outreach or actual recipient action is triggered by this module.
 

@@ -26,7 +26,7 @@ The platform focuses on the complete customer journey, from prospect discovery a
 | Overview and CRM | Company, brand, account and contact records, lifecycle stages, activity and sales handovers |
 | ICP and ABM | Ideal customer profile discovery, account segmentation and prioritization |
 | Prospect discovery | Apollo research and Clay enrichment, with source traceability |
-| AI workspace and campaigns | Message intent, individual outreach drafts, approvals, follow-up and Lemlist campaign activity |
+| AI workspace and campaigns | Message intent, individual outreach drafts, approvals, follow-up and recorded campaign activity |
 | Workflow Studio | Editable, validated marketing and sales automation with triggers, conditions, AI tools and approvals |
 | Customer health | Churn indicators, retention priorities and reviewed recommendations |
 | Model Lab | Research catalog, model comparisons, model performance, global SHAP and individual prediction explanations |
@@ -125,7 +125,6 @@ These results describe different historical outcomes and evaluation designs. Ope
 
 - [x] Develop the ICP generation and ABM assistant, with reviewed evidence, explainable account fit and human approval. [Implementation and verification](docs/phase-4-icp-abm.md).
 - [x] Build personalized outreach and the human approval queue, including four channels, permission evidence and versioned reviews. [Implementation and verification](docs/phase-4-personalized-outreach.md).
-- [ ] Connect Lemlist and campaign activity feedback.
 - [ ] Develop automated follow-up drafts and retention recommendations.
 - [ ] Build the AI-powered visual workflow editor.
 
@@ -168,7 +167,7 @@ This diagram represents the target architecture. The database, data contracts, h
 | Data | Python, Pandas, audited CSV/archive inputs, native PostgreSQL 16, migrations and contracts | Tenant-aware persistence and ORM integration |
 | ML and forecasting | Scikit-learn, XGBoost, PyTorch, SciPy, native TreeSHAP | Model serving and tenant-aware registry integration |
 | Visualization and UI | Matplotlib, HTML, CSS, JavaScript research prototype | React, TypeScript, Tailwind, React Flow, Plotly or Recharts |
-| APIs and automation | FastAPI, Uvicorn, psycopg, local authentication, workspace roles, executable eligibility interfaces | Authenticated CRM APIs, Apollo, Clay, Lemlist, LLM services, Celery/Redis |
+| APIs and automation | FastAPI, Uvicorn, psycopg, local authentication, workspace roles, executable eligibility interfaces | Authenticated CRM APIs, Apollo, Clay, LLM services, Celery/Redis |
 | Testing and delivery | Python regression and native PostgreSQL/API tests, reproducible fingerprints, Compose configuration, GitHub | GitHub Actions, broader integration and deployment testing |
 
 ## Repository guide

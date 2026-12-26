@@ -20,7 +20,7 @@ A workspace has an organization, one or more brands, membership roles and allowe
 | Model registry and predictions | Artifact/version, training source, validation evidence, compatible workspace/schema, target horizon, prediction/uncertainty, reason; block incompatible application |
 | Integration credentials and events | Provider, encrypted credential reference, authorized account, retrieval time, source fields, match quality and idempotent request/event key |
 | ICP/ABM and intent | Reviewed target criteria, source evidence, discovered/reviewed contacts, recorded intent and confidence, pending review |
-| Campaigns and approvals | Original message/draft, approved revision, eligible channel, approver, external campaign IDs and real activity only |
+| Campaigns and approvals | Original message/draft, approved revision, eligible channel, approver and actual recorded campaign activity |
 | Workflow definitions and runs | Versioned structured graph, typed node contracts, execution/step status, error, idempotency, dry-run side-effect flag |
 | Customer health and analytics | Observed retention events, risk/forecast model scope, workflow recommendation and recorded action, source-level metrics and units |
 
@@ -28,7 +28,7 @@ The [implemented multi-company schema and data contracts](phase-1-multi-company-
 
 ## Tool and workflow boundaries
 
-Apollo performs approved prospect discovery. Clay may enrich authorized records and must retain provenance. Lemlist sends only content approved for a verified eligible contact/channel and returns actual outcomes. Keep credentials server-side and confirm provider permissions, plan/credit constraints and API contracts before live execution. AI-generated workflow definitions may only reference allowed node types/parameters. Dry runs use real authorized inputs and never send messages or mutate external systems; any approved execution is separately recorded.
+Apollo performs approved prospect discovery. Clay may enrich authorized records and must retain provenance. Outreach is handled manually after content approval and verified channel eligibility. Campaign analytics use authorized recorded outcomes. Keep credentials server-side and confirm provider permissions, plan/credit constraints and API contracts before live execution. AI-generated workflow definitions may only reference allowed node types/parameters. Dry runs use real authorized inputs and never send messages or mutate external systems; any approved execution is separately recorded.
 
 Models predict only compatible outcomes and input schema/time window. SHAP explains a fitted model rather than asserting causality. User-facing views show source, timestamp, model version and uncertainty. If data or rights are missing, render Awaiting data or Unavailable with the concrete reason.
 
@@ -37,7 +37,7 @@ Models predict only compatible outcomes and input schema/time window. SHAP expla
 - Company data import: validated input fields, stable import/event identifiers, normalized field values without inventing missing data, row-result report.
 - Historical model records: source key, workspace scope, feature cutoff and outcome observation window. For Olist, join only documented mql_id/seller_id within the Olist context; maintain order-item grain and avoid payment/review fanout.
 - Model interface: schema version, supported domains, source type, model/version, input provenance, prediction and optional explanation.
-- Outreach: selected recipient, verified channel eligibility, source facts, content revision, approval and provider response.
+- Outreach: selected recipient, verified channel eligibility, source facts, content revision, approval and recorded activity.
 - Workflow: approved graph/version, allowed operations, run ID, side effects enabled only for actual authorized execution, append-only execution history.
 
 ## Reference implementation history
