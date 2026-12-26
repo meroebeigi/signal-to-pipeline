@@ -101,14 +101,15 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 - [x] Find and audit real labelled message sources, and evaluate independent CFPB issue routing and UCI SMS screening NLP models. See [source audit](phase-2-intent-data-audit.md) and [NLP evaluation](phase-2-message-intent-models.md).
   - [ ] Collect authorized, labelled B2B SaaS marketing and sales messages before operational buying-intent classification.
 - [x] Integrate research model catalog, source-compatible SHAP and an interactive Model Lab prototype. See [Model Lab and explanations](phase-2-model-lab.md).
-  - [ ] Connect Model Lab to authenticated application services and operational model approval in subsequent phases.
+  - [x] Connect research Model Lab to authenticated application services in Phase 3 Step 4.
+  - [ ] Approve operational models after compatible authorized company data and validation.
 
 ### Phase 3 — Core application
 
 - [x] Create and verify PostgreSQL database and FastAPI foundation. See [native implementation and verification](phase-3-postgresql-fastapi.md).
 - [x] Implement authentication, company workspaces and role-based permissions. See [verified authentication and workspace services](phase-3-auth-workspaces.md).
 - [x] Build authenticated CRM and sales pipeline interfaces, including reviewed account CSV import. See [CRM implementation and verification](phase-3-crm-pipeline.md).
-- [ ] Integrate validated predictive models.
+- [x] Integrate evaluated source-compatible research models into authenticated Model Lab, with operational approval still pending. See [verified model integration](phase-3-model-integration.md).
 - [ ] Connect Apollo and Clay.
 
 ### Phase 4 — AI automation

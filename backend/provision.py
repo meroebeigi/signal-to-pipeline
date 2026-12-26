@@ -114,6 +114,31 @@ def authorize_operational_source(conn, workspace, brand, source_id, admin_email,
         (workspace,brand,source_id,purpose.strip(),evidence_ref.strip(),actor)).fetchone()[0]
 
 
+def create_benchmark_workspace(conn, organization, name, owner, source_id):
+    EligibilityGuard().authorize_source(source_id,"benchmark")
+    context=conn.execute("SELECT context_key FROM stp.source_catalog WHERE source_id=%s AND mode='benchmark' AND eligibility='approved'",(source_id,)).fetchone()
+    if not context or not name.strip():
+        raise ValueError("Reviewed source and workspace name required")
+    work=conn.execute("""INSERT INTO stp.workspaces(organization_id,name,mode,context_key)
+        VALUES (%s,%s,'benchmark',%s) RETURNING id""",(organization,name.strip(),context[0])).fetchone()[0]
+    conn.execute("INSERT INTO stp.workspace_members(workspace_id,user_id,role) VALUES (%s,%s,'owner')",(work,owner))
+    return work
+
+
+def authorize_benchmark(conn,workspace,source_id,admin_email,purpose,evidence_ref):
+    EligibilityGuard().authorize_source(source_id,"benchmark")
+    actor=user_id(conn,admin_email)
+    row=conn.execute("""SELECT w.context_key FROM stp.workspaces w
+        JOIN stp.workspace_members m ON m.workspace_id=w.id AND m.user_id=%s AND m.active
+        JOIN stp.source_catalog c ON c.context_key=w.context_key AND c.mode='benchmark' AND c.source_id=%s AND c.eligibility='approved'
+        WHERE w.id=%s AND w.mode='benchmark' AND m.role IN ('owner','admin')""",(actor,source_id,workspace)).fetchone()
+    if not row or not purpose.strip() or not evidence_ref.strip():
+        raise ValueError("Compatible benchmark workspace, administrator and documented research authorization required")
+    return conn.execute("""INSERT INTO stp.source_authorizations(workspace_id,mode,context_key,source_id,status,purpose,evidence_ref,authorized_by,valid_from)
+        VALUES (%s,'benchmark',%s,%s,'active',%s,%s,%s,now()) RETURNING id""",
+        (workspace,row[0],source_id,purpose.strip(),evidence_ref.strip(),actor)).fetchone()[0]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="command",required=True)
@@ -136,6 +161,17 @@ def main():
     source.add_argument("--admin-email",required=True)
     source.add_argument("--purpose",required=True)
     source.add_argument("--evidence-ref",required=True)
+    benchmark=sub.add_parser("create-benchmark-workspace")
+    benchmark.add_argument("--organization-id",type=UUID,required=True)
+    benchmark.add_argument("--name",required=True)
+    benchmark.add_argument("--owner-email",required=True)
+    benchmark.add_argument("--source-id",required=True)
+    approve=sub.add_parser("authorize-benchmark")
+    approve.add_argument("--workspace-id",type=UUID,required=True)
+    approve.add_argument("--source-id",required=True)
+    approve.add_argument("--admin-email",required=True)
+    approve.add_argument("--purpose",required=True)
+    approve.add_argument("--evidence-ref",required=True)
     args=parser.parse_args()
     dsn=os.environ.get("STP_MIGRATION_DATABASE_URL")
     if not dsn: parser.error("Set the operator database connection")
@@ -158,6 +194,10 @@ def main():
         elif args.command=="authorize-source":
             print("Created source authorization",authorize_operational_source(conn,args.workspace_id,args.brand_id,
                 args.source_id,args.admin_email,args.purpose,args.evidence_ref))
+        elif args.command=="create-benchmark-workspace":
+            print("Created benchmark workspace",create_benchmark_workspace(conn,args.organization_id,args.name,user_id(conn,args.owner_email),args.source_id))
+        elif args.command=="authorize-benchmark":
+            print("Created benchmark authorization",authorize_benchmark(conn,args.workspace_id,args.source_id,args.admin_email,args.purpose,args.evidence_ref))
         elif args.command=="deactivate":
             deactivate_membership(conn,args.workspace_id,args.email)
             print("Membership deactivated")

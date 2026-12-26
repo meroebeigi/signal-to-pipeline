@@ -33,7 +33,7 @@ The platform focuses on the complete customer journey, from prospect discovery a
 | Revenue analytics | Funnel reporting, attribution, recorded revenue, forecasts and commercial KPIs |
 | Integrations and settings | Workspace administration, roles, credential management, synchronization and audit logs |
 
-These are product scope areas. Model Lab exists as a research prototype. The FastAPI foundation, authenticated workspace services and [local CRM interface](http://127.0.0.1:8000/crm/) are running. Operational predictive integration and live provider workflows remain planned.
+These are product scope areas. Model Lab exists as a research prototype. The FastAPI foundation, authenticated workspace services, [local CRM](http://127.0.0.1:8000/crm/) and [authenticated Model Lab](http://127.0.0.1:8000/model-lab/) are running. Operational model approval and live provider workflows remain pending.
 
 ## Implementation roadmap
 
@@ -41,7 +41,7 @@ These are product scope areas. Model Lab exists as a research prototype. The Fas
 |---|---|---|
 | 1 | Scope and data architecture | Completed |
 | 2 | Machine learning and data science | Research milestones completed; specific validation prerequisites remain open |
-| 3 | Core application | In progress — Steps 1–3 implemented |
+| 3 | Core application | In progress — Steps 1–4 implemented |
 | 4 | AI automation | Planned |
 | 5 | Revenue intelligence | Planned |
 | 6 | Testing and deployment | Planned |
@@ -118,7 +118,7 @@ These results describe different historical outcomes and evaluation designs. Ope
 - [x] Create and verify the PostgreSQL database and FastAPI services. [Implementation and verification](docs/phase-3-postgresql-fastapi.md).
 - [x] Implement authentication, company workspaces and role-based permissions. [Implementation and verification](docs/phase-3-auth-workspaces.md).
 - [x] Build authenticated CRM and configurable sales pipeline interfaces. [Implementation and verification](docs/phase-3-crm-pipeline.md).
-- [ ] Integrate validated source-compatible predictive models.
+- [x] Integrate the evaluated source-compatible research models into authenticated Model Lab. [Implementation and verification](docs/phase-3-model-integration.md).
 - [ ] Connect Apollo prospect discovery and Clay enrichment.
 
 ### Phase 4 — AI automation (planned)
@@ -179,6 +179,7 @@ analysis/results/v2/     Aggregate model evaluation and charts
 data/                    Data inventory and eligibility registry
 backend/                 FastAPI, authentication, CRM and migration tooling
 frontend/crm/            Authenticated CRM and sales pipeline interface
+frontend/model-lab/      Authenticated research prediction and explainability interface
 database/v2/             PostgreSQL migrations and data contracts
 docs/                    Phase-by-phase methodology and roadmap
 models/v2/               Research and active model registries
@@ -188,7 +189,7 @@ tests/                   Eligibility, database and Model Lab regression checks
 
 To explore the interactive research interface, open [Model Lab](prototype/model-lab.html). For individuals with local trained artifacts and explanations, load the verified local explanation bundle as described in the [Model Lab reproduction guide](docs/phase-2-model-lab.md#5-reproduce).
 
-The latest completed milestone has 56 passing regression tests, including native PostgreSQL, authentication, CRM lifecycle, CSV imports, company and brand isolation, and API integration checks. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
+The latest completed milestone has 65 passing regression tests, including native PostgreSQL, authentication, CRM, model serving, research provenance and source isolation. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
 
 ## Data governance and legacy work
 
