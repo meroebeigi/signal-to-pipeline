@@ -5,7 +5,8 @@ from analysis.v2.eligibility import EligibilityGuard
 from database.v2.contracts import contract_fingerprint
 
 PUBLISHERS = {'olist_funnel':'Olist','olist_ecommerce':'Olist','uci_bank_marketing':'UCI Machine Learning Repository',
-              'uci_online_shoppers':'UCI Machine Learning Repository','uci_iranian_churn':'UCI Machine Learning Repository','kkbox':'KKBOX Group / Kaggle'}
+              'uci_online_shoppers':'UCI Machine Learning Repository','uci_iranian_churn':'UCI Machine Learning Repository','kkbox':'KKBOX Group / Kaggle',
+              'cfpb_complaint_text':'CFPB / Hvitfeldt and Silge archival extract','uci_sms_spam':'UCI Machine Learning Repository'}
 WINDOWS = {
     'campaign_response_pre_contact': ('Historical pre-contact context and previous campaign history', 'Observed campaign term-deposit response'),
     'purchase_arrival_context': ('Historical context at session arrival', 'Purchase observed by session end'),

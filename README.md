@@ -18,11 +18,12 @@ AI-powered B2B marketing automation and revenue intelligence platform. The revis
 - [Phase 2 Step 2: UCI campaign response and purchase conversion models](docs/phase-2-uci-marketing-models.md)
 - [Phase 2 Step 3: Iranian churn and KKBox readiness](docs/phase-2-churn-models.md)
 - [Phase 2 Step 4: Olist merchandise-value forecasting and commercial intelligence](docs/phase-2-olist-forecasting.md)
+- [Phase 2 Step 5: real-message NLP source audit and intent routing](docs/phase-2-message-intent-models.md)
 - [Dataset eligibility registry](data/dataset-registry-v2.json)
 - [Active model registry](models/v2/registry.json)
 - [Legacy 1.x experiments and disposition](docs/legacy-experiments.md)
 
-The active policy excludes fictional/synthetic records and unverified sources. Historical research artifacts are preserved for reproducibility but are not active 2.0 evaluation or deployment evidence. Source archives remain local and untracked. Phase 2 Olist research has now trained two segmentation models and four observed record-linkage scoring methods. Independent UCI campaign response, purchase conversion and Iranian telecom churn experiments are complete. Olist merchandise-value forecasting is complete. KKBox training remains conditional on cohort and outcome timing validation. Operational model training and deployment have not started.
+The active policy excludes fictional/synthetic records and unverified sources. Historical research artifacts are preserved for reproducibility but are not active 2.0 evaluation or deployment evidence. Source archives remain local and untracked. Phase 2 Olist research has now trained two segmentation models and four observed record-linkage scoring methods. Independent UCI campaign response, purchase conversion and Iranian telecom churn experiments are complete. Olist merchandise-value forecasting is complete. Verified CFPB issue routing and UCI SMS screening research are included in Phase 2. KKBox training remains conditional on cohort and outcome timing validation. Operational model training and deployment have not started.
 
 ## Current milestone
 

@@ -98,7 +98,8 @@ The user-provided 28-item plan is the authoritative roadmap. Checkpoints below a
   - [ ] Resolve KKBox exact cohort mapping, feature availability and label maturity before restricted academic training.
 - [x] Develop and evaluate historical Olist merchandise-value forecasting and commercial intelligence. See [rolling-origin evaluation](phase-2-olist-forecasting.md).
   - [ ] Obtain authorized financial revenue and cost data before operational revenue forecasts.
-- [ ] Collect authorized real labelled messages and train NLP; if unavailable, show real-data collection requirement rather than fabricated evaluation.
+- [x] Find and audit real labelled message sources, and evaluate independent CFPB issue routing and UCI SMS screening NLP models. See [source audit](phase-2-intent-data-audit.md) and [NLP evaluation](phase-2-message-intent-models.md).
+  - [ ] Collect authorized, labelled B2B SaaS marketing and sales messages before operational buying-intent classification.
 - [ ] Integrate SHAP and Model Lab registry with source-compatible models.
 
 ### Phase 3 — Core application

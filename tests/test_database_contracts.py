@@ -33,8 +33,8 @@ class DatabaseContractTests(unittest.TestCase):
         expected={'$schema':'https://json-schema.org/draft/2020-12/schema','$id':'urn:signal-to-pipeline:command:v2',**COMMAND_ADAPTER.json_schema()}
         self.assertEqual(json.loads((location/'data-contracts-v2.schema.json').read_text(encoding='utf-8')),expected)
         self.assertEqual((location/'002_seed_audited_catalog.sql').read_text(encoding='utf-8'),render_catalog(self.guard))
-        self.assertEqual(render_catalog(self.guard).count('INSERT INTO stp.source_catalog'),6)
-        self.assertEqual(render_catalog(self.guard).count('INSERT INTO stp.source_files'),24)
+        self.assertEqual(render_catalog(self.guard).count('INSERT INTO stp.source_catalog'),8)
+        self.assertEqual(render_catalog(self.guard).count('INSERT INTO stp.source_files'),26)
         self.assertEqual(render_catalog(self.guard).count('INSERT INTO stp.feature_contracts'),4)
 
     def test_benchmark_import_requires_registered_source_and_matching_file(self):

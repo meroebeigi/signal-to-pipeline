@@ -41,7 +41,9 @@ class EligibilityTests(unittest.TestCase):
         for source, contract in [('olist_ecommerce', 'seller_segmentation'),
                                  ('olist_ecommerce', 'customer_segmentation'),
                                  ('olist_ecommerce', 'merchandise_forecasting'),
-                                 ('olist_funnel', 'observed_record_linkage_90d')]:
+                                 ('olist_funnel', 'observed_record_linkage_90d'),
+                                 ('cfpb_complaint_text', 'credit_card_issue_text'),
+                                 ('uci_sms_spam', 'sms_spam_text')]:
             with self.subTest(contract=contract):
                 self.assertEqual(self.guard.authorize_derived_research(source, contract)['kind'], 'derived_research')
                 with self.assertRaises(EligibilityError):

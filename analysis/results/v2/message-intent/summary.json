@@ -1,0 +1,142 @@
+{
+  "cfpb": {
+    "source_rows": 117214,
+    "scoped_rows": 11571,
+    "empty_after_normalization": 0,
+    "normalized_duplicate_rows": 209,
+    "conflicting_signature_groups": 5,
+    "cross_partition_purged": [
+      0,
+      7,
+      24
+    ],
+    "unsupported_label_rows": [
+      64,
+      20,
+      31
+    ],
+    "original_labels": 22,
+    "supported_labels": [
+      "Advertising and marketing, including promotional offers",
+      "Closing your account",
+      "Fees or interest",
+      "Getting a credit card",
+      "Incorrect information on your report",
+      "Other features, terms, or problems",
+      "Problem getting a card or closing an account",
+      "Problem when making payments",
+      "Problem with a credit reporting company's investigation into an existing problem",
+      "Problem with a purchase or transfer",
+      "Problem with a purchase shown on your statement",
+      "Struggling to pay your bill",
+      "Trouble using the card",
+      "Trouble using your card",
+      "Unexpected or other fees"
+    ],
+    "partition_dates": [
+      [
+        "2019-01-01",
+        "2019-06-30"
+      ],
+      [
+        "2019-07-01",
+        "2019-08-31"
+      ],
+      [
+        "2019-09-01",
+        "2020-01-08"
+      ]
+    ],
+    "source_sha256": "f4a5e174d364f1e1a25fac324e1a8224ff4e9454326e6e58abaa194bca93097b",
+    "partitions": {
+      "train": 5943,
+      "validation": 2140,
+      "test": 3342
+    },
+    "classes": 15,
+    "cross_partition_normalized_signature_overlap": 0,
+    "selected_model": "tfidf_logistic",
+    "selected_test": {
+      "model": "tfidf_logistic",
+      "accuracy": 0.5894673847995212,
+      "macro_f1": 0.45810402508193726,
+      "weighted_f1": 0.5747807674938813,
+      "top3_accuracy": 0.8551765409934171,
+      "log_loss": 1.3976958990097046
+    },
+    "validation_selective": {
+      "threshold": 0.42,
+      "accepted": 1024,
+      "coverage": 0.4785046728971963,
+      "accepted_accuracy": 0.80078125
+    },
+    "test_selective": {
+      "threshold": 0.42,
+      "accepted": 1630,
+      "coverage": 0.48773189706762415,
+      "accepted_accuracy": 0.7668711656441718
+    },
+    "label_index": [
+      "Advertising and marketing, including promotional offers",
+      "Closing your account",
+      "Fees or interest",
+      "Getting a credit card",
+      "Incorrect information on your report",
+      "Other features, terms, or problems",
+      "Problem getting a card or closing an account",
+      "Problem when making payments",
+      "Problem with a credit reporting company's investigation into an existing problem",
+      "Problem with a purchase or transfer",
+      "Problem with a purchase shown on your statement",
+      "Struggling to pay your bill",
+      "Trouble using the card",
+      "Trouble using your card",
+      "Unexpected or other fees"
+    ],
+    "artifact_sha256": "2d0bf69696194abf4113c61fa33dc89bec7285027c5844820b16771b5b81da35"
+  },
+  "sms": {
+    "source_rows": 5574,
+    "empty_after_normalization": 2,
+    "normalized_duplicate_rows": 478,
+    "conflicting_signature_groups": 0,
+    "original_label_counts": {
+      "ham": 4825,
+      "spam": 747
+    },
+    "source_sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+    "partitions": {
+      "train": 3344,
+      "validation": 1114,
+      "test": 1114
+    },
+    "classes": 2,
+    "cross_partition_normalized_signature_overlap": 0,
+    "selected_model": "tfidf_logistic",
+    "selected_test": {
+      "model": "tfidf_logistic",
+      "accuracy": 0.9865350089766607,
+      "macro_f1": 0.971028363076507,
+      "weighted_f1": 0.9865540355360475,
+      "top3_accuracy": 1.0,
+      "log_loss": 0.0785057470202446
+    },
+    "validation_selective": {
+      "threshold": 0.0,
+      "accepted": 1114,
+      "coverage": 1.0,
+      "accepted_accuracy": 0.9865350089766607
+    },
+    "test_selective": {
+      "threshold": 0.0,
+      "accepted": 1114,
+      "coverage": 1.0,
+      "accepted_accuracy": 0.9865350089766607
+    },
+    "label_index": [
+      "ham",
+      "spam"
+    ],
+    "artifact_sha256": "d58ca7c0f5097ec5975b6d8711d56fb888f9182f83a62801108bd4f851ccf94e"
+  }
+}

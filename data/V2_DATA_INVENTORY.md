@@ -1,6 +1,6 @@
 # Signal to Pipeline 2.0 â€” Active source inventory and preliminary audit
 
-The fictional/hybrid-synthetic datasets and unverified X Education source are excluded from active model evaluation/training under the revised data policy. See the [machine-readable source registry](dataset-registry-v2.json). The executable registry now records approved benchmark modes, input fingerprints and enabled or deferred training contracts. See the [data eligibility guard](../docs/phase-1-eligibility-guard.md). Operational use and public artifact release require separate approval. No 2.0 training has occurred.
+The fictional/hybrid-synthetic datasets and unverified X Education source are excluded from active model evaluation/training under the revised data policy. See the [machine-readable source registry](dataset-registry-v2.json). The executable registry now records approved benchmark modes, input fingerprints and enabled or deferred training contracts. See the [data eligibility guard](../docs/phase-1-eligibility-guard.md). Operational use and public artifact release require separate approval. Phase 2 includes audited historical model research; operational training remains pending.
 
 ## Source verification
 
@@ -12,6 +12,8 @@ The fictional/hybrid-synthetic datasets and unverified X Education source are ex
 | UCI Iranian Churn | Telecom dataset with first-nine-month features and month-12 outcome | Audited; independent telecom churn benchmark, CC BY 4.0; signature-disjoint evaluation |
 | UCI Bank Marketing | Real Portuguese bank telephone campaign records | Audited; independent historical response benchmark, CC BY 4.0; scope and privacy review for publication |
 | KKBox | KKBox-donated historical subscription churn competition data | Audited after authorized download; restricted academic benchmark conditional on verified cohort and feature window |
+| CFPB published complaint extract | Genuine consented historical complaints; textbook archival subset | Audited research-only consumer issue classification |
+| UCI SMS Spam Collection | Documented real SMS messages with spam/ham labels | Audited independent research screening; no buying intent |
 | Authorized company data and labelled messages | Real company CRM, GA4, campaign activity, customer messages and pilots | Access and documented authorization pending |
 
 Sources: [Olist Funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist), [Olist E-commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), [Online Shoppers](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset), [Iranian Churn](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset), [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), [KKBox](https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge).
@@ -37,6 +39,8 @@ Publisher metadata retrieved directly from the Kaggle dataset view API lists CC 
 | Bank Marketing additional full | 41,188 | 21 |
 | Online Shoppers | 12,330 | 18 |
 | Iranian Churn | 3,150 | 14 |
+| CFPB textbook complaint extract | 117,214 | 18 |
+| UCI SMS Spam Collection | 5,574 | 2 |
 
 Archive checksums are recorded in the source registry. Bank full and bank-additional-full are alternative editions, not independent customer populations to join.
 

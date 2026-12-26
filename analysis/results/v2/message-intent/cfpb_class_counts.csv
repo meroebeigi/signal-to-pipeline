@@ -1,0 +1,16 @@
+label,train,validation,test
+"Advertising and marketing, including promotional offers",467,153,244
+Closing your account,441,176,232
+Fees or interest,733,281,385
+Getting a credit card,502,202,289
+Incorrect information on your report,138,65,56
+"Other features, terms, or problems",873,301,407
+Problem getting a card or closing an account,63,20,28
+Problem when making payments,633,171,337
+Problem with a credit reporting company's investigation into an existing problem,68,27,180
+Problem with a purchase or transfer,139,39,83
+Problem with a purchase shown on your statement,1404,518,774
+Struggling to pay your bill,100,39,62
+Trouble using the card,58,22,58
+Trouble using your card,246,94,151
+Unexpected or other fees,78,32,56

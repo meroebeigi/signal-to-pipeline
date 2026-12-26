@@ -607,6 +607,82 @@
       "allowed_modes": [],
       "audited_inputs": {},
       "contracts": {}
+    },
+    {
+      "status": "audited_independent_research_benchmark",
+      "public_release_eligibility": "pending_privacy_and_scope_review",
+      "operational": false,
+      "allowed_modes": [
+        "benchmark"
+      ],
+      "audit_document": "../docs/phase-2-intent-data-audit.md",
+      "id": "cfpb_complaint_text",
+      "source": "https://smltar.com/appendixdata",
+      "publisher_license": "CFPB published public data available for analysis; textbook archival extract; privacy and release review required",
+      "purpose": "Historical consumer-selected credit-card complaint issue routing research, no SaaS buying intent",
+      "files": [
+        "raw/cfpb-intent/complaints.csv.gz"
+      ],
+      "audited_inputs": {
+        "complaints": {
+          "path": "raw/cfpb-intent/complaints.csv.gz",
+          "sha256": "f4a5e174d364f1e1a25fac324e1a8224ff4e9454326e6e58abaa194bca93097b",
+          "bytes": 47322719,
+          "delimiter": ","
+        }
+      },
+      "contracts": {
+        "credit_card_issue_text": {
+          "enabled": true,
+          "kind": "derived_research",
+          "inputs": [
+            "complaints"
+          ],
+          "features": [
+            "normalized_message"
+          ],
+          "target": "issue",
+          "constraints": "Only published credit card or prepaid card complaints with consent; chronological train through June 2019, validation July-August, test September onward; remove cross-partition normalized text duplicates; support >=50 training rows. No operational claims."
+        }
+      }
+    },
+    {
+      "status": "audited_independent_research_benchmark",
+      "public_release_eligibility": "pending_privacy_and_scope_review",
+      "operational": false,
+      "allowed_modes": [
+        "benchmark"
+      ],
+      "audit_document": "../docs/phase-2-intent-data-audit.md",
+      "id": "uci_sms_spam",
+      "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+      "publisher_license": "CC BY 4.0; original corpus copyright and accompanying as-is notice",
+      "purpose": "Independent historical SMS spam screening, no buying intent or consent inference",
+      "files": [
+        "raw/sms-spam/source.zip"
+      ],
+      "audited_inputs": {
+        "archive": {
+          "path": "raw/sms-spam/source.zip",
+          "sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+          "bytes": 203415,
+          "delimiter": "\t"
+        }
+      },
+      "contracts": {
+        "sms_spam_text": {
+          "enabled": true,
+          "kind": "derived_research",
+          "inputs": [
+            "archive"
+          ],
+          "features": [
+            "normalized_message"
+          ],
+          "target": "spam_or_ham",
+          "constraints": "Read original labels, verified ZIP integrity, signature-disjoint stratified partition; no operational claims."
+        }
+      }
     }
   ],
   "permitted_relationships": [

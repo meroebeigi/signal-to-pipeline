@@ -1,0 +1,3 @@
+label,train,validation,test
+ham,2895,965,965
+spam,449,149,149
