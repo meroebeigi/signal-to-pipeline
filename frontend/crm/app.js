@@ -7,7 +7,7 @@ const opt=(values,field="name",key="id")=>values.map(v=>`<option value="${esc(v[
 const path=()=>`/api/v2/workspaces/${work}/brands/${brand}/crm`;
 async function api(url,method="GET",body){const headers={};if(token)headers.Authorization="Bearer "+token;if(body)headers["Content-Type"]="application/json";const r=await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined});if(!r.ok){const d=await r.json().catch(()=>({}));if(r.status===401&&token){signout();}throw Error(typeof d.detail==="string"?d.detail:"Check the submitted fields.");}return r.status===204?null:r.json()}
 function message(text,error=false){$("status").innerHTML=text?`<div class="notice ${error?"error":""}">${esc(text)}</div>`:""}
-function signout(){pendingClay=null;abmSelected=null;token=null;workspaces=[];brands=[];records={};work="";brand="";$("workspace").hidden=true;$("login").hidden=false;$("login-form").reset()}
+function signout(){pendingClay=null;abmSelected=null;outreachContact=null;outreachRevision=null;token=null;workspaces=[];brands=[];records={};work="";brand="";$("workspace").hidden=true;$("login").hidden=false;$("login-form").reset()}
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-error").textContent="";try{const d=Object.fromEntries(new FormData(e.target));token=(await api("/api/v2/auth/login","POST",d)).access_token;e.target.reset();const me=await api("/api/v2/auth/me");$("identity").textContent=me.email;workspaces=await api("/api/v2/workspaces");$("login").hidden=true;$("workspace").hidden=false;$("work-select").innerHTML=opt(workspaces.map(w=>({...w,name:w.organization_name+" / "+w.name})));await selectWork()}catch(e){$("login-error").textContent=e.message}});
 $("logout").addEventListener("click",async()=>{try{await api("/api/v2/auth/logout","POST")}finally{signout()}});
 $("work-select").addEventListener("change",selectWork);$("brand-select").addEventListener("change",selectBrand);
@@ -23,8 +23,9 @@ const input=(label,name,value="",type="text",extra="")=>`<label>${label}<input n
 const select=(label,name,options)=>`<label>${label}<select name="${name}" required>${options}</select></label>`;
 const empty=text=>`<div class="empty">${text}</div>`;
 const table=(heads,rows)=>rows.length?`<div class="table"><table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`:empty("No records in this brand.");
-function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={abm:"AI ICP & ABM",prospects:"Prospect discovery",accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
+function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={outreach:"Outreach & approval",abm:"AI ICP & ABM",prospects:"Prospect discovery",accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
 if(!brand){$("body").innerHTML=empty("No authorized operational brands are available. Ask the workspace operator to provision access.");return}
+if(tab==="outreach"){renderOutreach();return}
 if(tab==="abm"){renderAbm();return}
 if(tab==="prospects"){renderProspects();return}
 const sourceReady=(records.sources||[]).length>0;
@@ -51,7 +52,7 @@ else if(f.id==="opportunity-form"){url+="/opportunities";body.currency=brands.fi
 else if(f.dataset.transition)url+=`/opportunities/${f.dataset.transition}/transition`;
 else if(f.dataset.handoff)url+=`/opportunities/${f.dataset.handoff}/handoffs`;
 else if(f.dataset.decision){url+=`/handoffs/${f.dataset.decision}/decision`;delete body.request_id}
-else if(f.dataset.abmForm){return abmSubmit(f,body)} else if(f.dataset.providerForm){return providerSubmit(f,body)} else return;
+else if(f.dataset.outreachForm){return outreachSubmit(f,body)} else if(f.dataset.abmForm){return abmSubmit(f,body)} else if(f.dataset.providerForm){return providerSubmit(f,body)} else return;
 try{await api(url,method,body);edit=null;await refresh();message("Saved.")}catch(e){message(e.message,true)}});
 
 const integrationPath=()=>path().replace(/\/crm$/, "/integrations");
@@ -109,5 +110,45 @@ async function abmSubmit(form,body){
   if(action==="select-profile")abmSelected={path:base,id:body.id};
   if(action==="target")await api(base+`/profiles/${form.dataset.id}/targets`,"POST",{account_id:body.account_id,decision:body.decision,rationale:body.rationale});
   await renderAbm();message("Saved.");
+ }catch(error){message(error.message,true);button.disabled=false}
+}
+
+const outreachPath=()=>path().replace(/\/crm$/, "/outreach");
+let outreachContact=null,outreachRevision=null;
+const channels=["email","linkedin","whatsapp","call"];
+const optionList=values=>values.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+async function renderOutreach(){
+ const current=outreachPath();$("body").innerHTML=empty("Loading outreach workspace…");
+ try{
+  const [queue,config,profiles]=await Promise.all([api(current+"/queue"),api(current+"/configuration"),api(abmPath()+"/profiles")]);
+  if(tab!=="outreach"||current!==outreachPath())return;
+  const contacts=(records.contacts||[]).map(c=>({...c,label:(c.name||c.email||"Contact")+" · "+names("accounts",c.account_id)}));
+  const contact=contacts.find(c=>c.id===outreachContact?.id&&outreachContact.path===current)||contacts[0];
+  const permission=contact?await api(current+`/permissions/${contact.id}`):{};
+  if(tab!=="outreach"||current!==outreachPath())return;
+  const revising=outreachRevision?.path===current?queue.find(d=>d.id===outreachRevision.id&&d.latest):null;
+  const selected=revising?contacts.find(c=>c.id===revising.contact_id):contact;
+  const selectedPermissions=revising&&selected&&selected.id!==contact?.id?await api(current+`/permissions/${selected.id}`):permission;
+  if(tab!=="outreach"||current!==outreachPath())return;
+  const picker=contacts.length?`<form data-outreach-form="select-contact">${select("Contact","contact_id",contacts.map(c=>`<option value="${esc(c.id)}" ${contact?.id===c.id?"selected":""}>${esc(c.label)}</option>`).join(""))}<button>Check permissions</button></form>`:empty("Add an authorized contact first.");
+  const states=channels.map(c=>`<tr><td>${esc(c)}</td><td><span class="tag">${esc(permission[c]?.state||"unknown")}</span></td><td>${permission[c]?.eligible?"Eligible":"Blocked"}</td><td>${esc(permission[c]?.expires_at||"—")}</td></tr>`);
+  const permissionForm=contact&&reviewAllowed()&&records.sources?.length?`<form data-outreach-form="permission"><input type="hidden" name="contact_id" value="${esc(contact.id)}">${select("Source authorization","source_authorization_id",sourceOptions())}${select("Channel","channel",optionList(channels))}${select("Recorded state","state",optionList(["unknown","eligible","suppressed","revoked"]))}${input("Evidence reference","evidence_ref","","text","required minlength=3 maxlength=300")}${input("Expiry (optional)","expires_at","","datetime-local")}<button>Record permission evidence</button></form>`:"";
+  const available=channels.filter(c=>selectedPermissions[c]?.eligible&&(!revising||revising.channel===c));
+  const draftForm=selected&&canWrite()&&available.length?`<form data-outreach-form="generate"><input type="hidden" name="contact_id" value="${esc(selected.id)}">${revising?`<input type="hidden" name="previous_draft_id" value="${esc(revising.id)}"><p>Regenerating revision ${revising.revision} for ${esc(selected.label)}</p>`:""}${select("Channel","channel",optionList(available))}${select("Tone","tone",optionList(["professional","friendly","concise","consultative"]))}${select("Language","language",optionList(["English","Danish","German","Swedish","French"]))}${select("Objective","objective",optionList(["introduction","meeting","follow-up","reactivation"]))}<label>Approved ABM profile (optional)<select name="profile_id"><option value="">CRM context only</option>${profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.profile_key.slice(0,8))} · v${p.version}</option>`).join("")}</select></label><label><input type="checkbox" name="confirm_context_transfer" required> Authorize minimized business context transfer to ${esc(config.provider)} (${esc(config.model)}).</label><button>${revising?"Regenerate draft":"Generate draft"}</button></form>`:empty("Select a contact with current eligible channel permission.");
+  const cards=queue.map(d=>`<article class="panel"><div class="row"><h3>${esc(d.channel)} · revision ${d.revision}</h3><span class="tag">${esc(d.queue_status)}</span><span class="tag">${d.permission.eligible?"Channel eligible":"Channel blocked"}</span></div><p>${esc(contacts.find(c=>c.id===d.contact_id)?.label||"Contact")}</p><pre class="outreach-copy">${esc(d.body)}</pre>${d.review_reason?`<p>Review: ${esc(d.review_reason)}</p>`:""}${d.latest&&d.permission.eligible&&canWrite()?`<form data-outreach-form="edit" data-id="${esc(d.id)}"><label>Edit copy<textarea name="body" required maxlength="3000" rows="6">${esc(d.body)}</textarea></label><button>Save new revision</button></form><form data-outreach-form="regenerate" data-id="${esc(d.id)}"><button class="secondary">Regenerate with AI</button></form>`:""}${d.latest&&!d.decision&&reviewAllowed()?`<form data-outreach-form="review" data-id="${esc(d.id)}">${select("Decision","decision",optionList(d.permission.eligible?["approved","rejected"]:["rejected"]))}${input("Review reason","reason","","text","required maxlength=500")}<button>Record decision</button></form>`:""}</article>`).join("")||empty("No outreach drafts yet.");
+  $("body").innerHTML=`<div class="grid"><article class="panel"><h2>Channel permission</h2>${picker}${table(["Channel","State","Current eligibility","Expiry"],states)}${permissionForm}</article><article class="panel"><h2>Personalized draft</h2><p>AI drafts require human review. Add the actual sender name before approval.</p>${draftForm}${revising?`<form data-outreach-form="cancel-revision"><button class="secondary">Cancel regeneration</button></form>`:""}</article></div><h2>Approval queue & revision history</h2><div class="grid">${cards}</div>`;
+ }catch(error){message(error.message,true)}
+}
+async function outreachSubmit(form,body){
+ const base=outreachPath(),action=form.dataset.outreachForm,button=form.querySelector("button");button.disabled=true;
+ try{
+  if(action==="select-contact"){outreachContact={path:base,id:body.contact_id};outreachRevision=null}
+  if(action==="permission"){if(body.expires_at)body.expires_at=new Date(body.expires_at).toISOString();await api(base+"/permissions","POST",body)}
+  if(action==="generate"){body.confirm_context_transfer=body.confirm_context_transfer==="on";const r=await api(base+"/drafts","POST",body);if(r.status==="failed")throw Error("AI generation failed. Create a new request after checking provider configuration.");outreachRevision=null}
+  if(action==="edit")await api(base+`/drafts/${form.dataset.id}/edit`,"POST",body);
+  if(action==="review")await api(base+`/drafts/${form.dataset.id}/review`,"POST",{decision:body.decision,reason:body.reason});
+  if(action==="regenerate")outreachRevision={path:base,id:form.dataset.id};
+  if(action==="cancel-revision")outreachRevision=null;
+  await renderOutreach();message("Saved.");
  }catch(error){message(error.message,true);button.disabled=false}
 }

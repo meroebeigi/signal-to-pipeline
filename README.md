@@ -42,7 +42,7 @@ These are product scope areas. Model Lab exists as a research prototype. The Fas
 | 1 | Scope and data architecture | Completed |
 | 2 | Machine learning and data science | Research milestones completed; specific validation prerequisites remain open |
 | 3 | Core application | Completed locally; operational source approval pending |
-| 4 | AI automation | In progress — ICP and ABM implemented |
+| 4 | AI automation | In progress — ICP, ABM and outreach approval implemented |
 | 5 | Revenue intelligence | Planned |
 | 6 | Testing and deployment | Planned |
 
@@ -124,7 +124,7 @@ These results describe different historical outcomes and evaluation designs. Ope
 ### Phase 4 — AI automation (in progress)
 
 - [x] Develop the ICP generation and ABM assistant, with reviewed evidence, explainable account fit and human approval. [Implementation and verification](docs/phase-4-icp-abm.md).
-- [ ] Build personalized outreach and the human approval queue.
+- [x] Build personalized outreach and the human approval queue, including four channels, permission evidence and versioned reviews. [Implementation and verification](docs/phase-4-personalized-outreach.md).
 - [ ] Connect Lemlist and campaign activity feedback.
 - [ ] Develop automated follow-up drafts and retention recommendations.
 - [ ] Build the AI-powered visual workflow editor.

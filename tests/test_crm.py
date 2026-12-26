@@ -181,6 +181,86 @@ class CRMIntegrationTests(unittest.TestCase):
             self.assertEqual(revised.status_code,200,revised.text)
             self.assertEqual(revised.json()["version"],2)
 
+    def test_00_outreach_flow(self):
+        from backend import ai_outreach,ai_icp
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            with psycopg.connect(self.owner) as conn:
+                brand=create_brand(conn,self.work,"Outreach structural","EUR")
+                for role in ("sales","viewer"): grant_membership(conn,self.work,f"{role}@example.test",role,[self.brand,brand])
+                source=authorize_operational_source(conn,self.work,brand,TEST_SOURCE,"owner@example.test","outreach test","isolated test")
+                account=conn.execute("INSERT INTO stp.accounts(workspace_id,brand_id,source_authorization_id,name,industry,employees,country_code) VALUES (%s,%s,%s,'Structural company','Software',90,'DK') RETURNING id",(self.work,brand,source)).fetchone()[0]
+                contact=conn.execute("INSERT INTO stp.contacts(workspace_id,brand_id,source_authorization_id,account_id,name,email,job_title) VALUES (%s,%s,%s,%s,'Structural contact','structural@example.test','Marketing Manager') RETURNING id",(self.work,brand,source,account)).fetchone()[0]
+            root=f"/api/v2/workspaces/{self.work}/brands/{brand}/outreach"
+            sales=self.login("sales"); viewer=self.login("viewer")
+            body={"request_id":str(uuid4()),"contact_id":str(contact),"channel":"email","tone":"professional","language":"English","objective":"introduction","confirm_context_transfer":True}
+            self.assertEqual(self.client.post(root+"/drafts",json=body).status_code,401)
+            self.assertEqual(self.client.post(root+"/drafts",json=body,headers=sales).status_code,409)
+            self.assertEqual(self.client.get(root+f"/permissions/{contact}",headers=sales).json()["email"]["state"],"unknown")
+            permission={"request_id":str(uuid4()),"contact_id":str(contact),"channel":"email","source_authorization_id":str(source),"state":"eligible","evidence_ref":"structural authorization record"}
+            self.assertEqual(self.client.post(root+"/permissions",json=permission,headers=viewer).status_code,403)
+            self.assertEqual(self.client.post(root+"/permissions",json=permission,headers=sales).status_code,200)
+            self.assertEqual(self.client.post(root+"/permissions",json=permission,headers=sales).status_code,200)
+            self.assertEqual(self.client.post(root+"/drafts",json=body,headers=viewer).status_code,403)
+            self.assertEqual(self.client.post(root+"/drafts",json={**body,"confirm_context_transfer":False},headers=sales).status_code,422)
+            model_copy={"subject":"A question for {{COMPANY}}","message":"Hello {{CONTACT}}, may we connect? {{SENDER}}"}
+            with patch.object(ai_outreach,"generate",return_value=model_copy) as generator:
+                first=self.client.post(root+"/drafts",json=body,headers=sales)
+                self.assertEqual(first.status_code,200,first.text)
+                self.assertEqual(first.json()["status"],"completed",first.text)
+                self.assertNotIn("Structural contact",str(generator.call_args.args[0]))
+                self.assertNotIn("structural@example.test",str(generator.call_args.args[0]))
+                self.assertEqual(self.client.post(root+"/drafts",json=body,headers=sales).status_code,200)
+                self.assertEqual(generator.call_count,1)
+            key=first.json()["draft"]["id"]
+            self.assertIn("Structural contact",first.json()["draft"]["body"])
+            review={"decision":"approved","reason":"Reviewed structural copy"}
+            self.assertEqual(self.client.post(root+f"/drafts/{key}/review",json=review,headers=sales).status_code,409)
+            edited=self.client.post(root+f"/drafts/{key}/edit",json={"request_id":str(uuid4()),"body":"Subject: A question\n\nHello Structural contact, may we connect? Marketing Team"},headers=sales)
+            self.assertEqual(edited.status_code,200,edited.text)
+            revision=edited.json()["id"]
+            self.assertEqual(edited.json()["revision"],2)
+            self.assertEqual(self.client.post(root+f"/drafts/{key}/review",json={"decision":"rejected","reason":"Old"},headers=sales).status_code,409)
+            self.assertEqual(self.client.post(root+f"/drafts/{revision}/review",json=review,headers=viewer).status_code,403)
+            approved=self.client.post(root+f"/drafts/{revision}/review",json=review,headers=sales)
+            self.assertEqual(approved.status_code,200,approved.text)
+            self.assertEqual(approved.json()["decision"],"approved")
+            # Regeneration keeps the immutable history and requires its own review.
+            with patch.object(ai_outreach,"generate",return_value=model_copy):
+                generated=self.client.post(root+"/drafts",json={**body,"request_id":str(uuid4()),"previous_draft_id":revision},headers=sales)
+                self.assertEqual(generated.status_code,200,generated.text)
+                self.assertEqual(generated.json()["draft"]["revision"],3)
+            third=generated.json()["draft"]["id"]
+            rejected=self.client.post(root+f"/drafts/{third}/review",json={"decision":"rejected","reason":"Revise tone"},headers=sales)
+            self.assertEqual(rejected.status_code,200,rejected.text)
+            self.assertEqual(rejected.json()["decision"],"rejected")
+            queue=self.client.get(root+"/queue",headers=sales).json()
+            self.assertEqual({d["queue_status"] for d in queue},{"rejected","superseded"})
+            for channel in ("linkedin","whatsapp","call"):
+                self.assertEqual(self.client.post(root+"/permissions",json={**permission,"request_id":str(uuid4()),"channel":channel},headers=sales).status_code,200)
+                with patch.object(ai_outreach,"generate",return_value={"subject":"","message":"Hello {{CONTACT}}, may we connect?"}):
+                    result=self.client.post(root+"/drafts",json={**body,"request_id":str(uuid4()),"channel":channel},headers=sales)
+                    self.assertEqual(result.status_code,200,result.text)
+                    self.assertEqual(result.json()["draft"]["channel"],channel)
+            self.assertEqual(self.client.post(root+"/permissions",json={**permission,"request_id":str(uuid4()),"state":"revoked"},headers=sales).status_code,200)
+            self.assertEqual(self.client.post(root+"/drafts",json={**body,"request_id":str(uuid4())},headers=sales).status_code,409)
+            after=self.client.get(root+"/queue",headers=sales).json()
+            self.assertFalse(next(d for d in after if d["id"]==revision)["permission"]["eligible"])
+            with patch.object(ai_outreach,"generate",side_effect=ai_icp.AIError("Unavailable")):
+                failed=self.client.post(root+"/drafts",json={**body,"request_id":str(uuid4()),"channel":"call"},headers=sales)
+                self.assertEqual(failed.status_code,200,failed.text)
+                self.assertEqual(failed.json()["status"],"failed")
+            with psycopg.connect(self.owner) as conn:
+                expired_contact=conn.execute("INSERT INTO stp.contacts(workspace_id,brand_id,source_authorization_id,account_id,name) VALUES (%s,%s,%s,%s,'Expired structural contact') RETURNING id",(self.work,brand,source,account)).fetchone()[0]
+                expired=conn.execute("""INSERT INTO stp.permission_events(workspace_id,brand_id,contact_id,source_authorization_id,channel,state,evidence_ref,occurred_at,expires_at)
+                    VALUES (%s,%s,%s,%s,'whatsapp','eligible','expired structural evidence',now()-interval '2 days',now()-interval '1 day') RETURNING id""",(self.work,brand,expired_contact,source)).fetchone()[0]
+                conn.execute("INSERT INTO stp.channel_permissions(workspace_id,brand_id,contact_id,channel,current_event_id,state) VALUES (%s,%s,%s,'whatsapp',%s,'eligible')",(self.work,brand,expired_contact,expired))
+            expired_state=self.client.get(root+f"/permissions/{expired_contact}",headers=sales).json()["whatsapp"]
+            self.assertEqual(expired_state["state"],"eligible")
+            self.assertFalse(expired_state["eligible"])
+            self.assertEqual(self.client.post(root+"/drafts",json={**body,"request_id":str(uuid4()),"contact_id":str(expired_contact),"channel":"whatsapp"},headers=sales).status_code,409)
+            with psycopg.connect(self.owner) as conn:
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.outreach_dispatches WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],0)
+
     def login(self,role):
         result=self.client.post("/api/v2/auth/login",json={"email":f"{role}@example.test","password":PW})
         self.assertEqual(result.status_code,200)

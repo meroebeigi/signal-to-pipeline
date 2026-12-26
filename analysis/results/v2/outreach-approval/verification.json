@@ -1,0 +1,19 @@
+{
+  "milestone": "4.2",
+  "regression_tests": {"passed": 80, "failed": 0, "skipped": 0},
+  "final_targeted_tests": {"outreach_unit_passed": 4, "crm_passed": 6},
+  "frontend_javascript_syntax": "passed",
+  "local_http_smoke": {"readiness": 200, "crm": 200, "crm_javascript": 200, "crm_stylesheet": 200, "unauthenticated_outreach_queue": 401},
+  "live_ai_smoke": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "input": "structural firmographic context only; no recipient identities",
+    "email": {"validated": true, "subject_present": true, "message_characters": 403},
+    "linkedin": {"validated": true, "subject_present": false, "message_characters": 299},
+    "whatsapp": {"validated": true, "subject_present": false, "message_characters": 369},
+    "call": {"validated": true, "subject_present": false, "message_characters": 146}
+  },
+  "native_crm": "Disposable PostgreSQL test verified missing, expired and revoked permission denial, viewer denial, explicit transfer confirmation, permission and AI replay, local identity substitution, unresolved placeholder blocking, manual revision, approval, regeneration, rejection, superseded status and failed generation.",
+  "dispatches_created": 0,
+  "operational_prerequisites": "Independent source and recipient authorization, current factual channel permission and future approved campaign delivery; no live CRM records were created."
+}

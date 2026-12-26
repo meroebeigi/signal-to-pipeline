@@ -3,15 +3,15 @@
 **Project:** AI-powered B2B marketing automation and revenue intelligence  
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
-**Report status:** Working report, updated through Phase 4 Step 1<br>
-**Next milestone:** Phase 4, Step 2 — personalized outreach and approval queue<br>
+**Report status:** Working report, updated through Phase 4 Step 2<br>
+**Next milestone:** Phase 4, Step 3 — Lemlist campaign integration and feedback<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
 ## Abstract
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Subsequent work develops personalized outreach, further automation, revenue intelligence and deployment.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Subsequent work develops authorized campaign delivery, further automation, revenue intelligence and deployment.
 
 The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
@@ -340,12 +340,12 @@ Evaluation will cover authenticated tenant/brand isolation, request and response
 
 ## 6. Phase 4 — AI automation
 
-**Status:** In progress. ICP and ABM implementation and live structured-output smoke test verified.
+**Status:** In progress. ICP, ABM and outreach approval implemented; bounded live generation verified.
 
 | Step | Planned deliverable | Status |
 |---|---|---|
 | 1 | ICP generation and ABM assistant | Completed for implementation and bounded live AI test; authorized operational cohort pending |
-| 2 | Personalized outreach and approval queue | Pending |
+| 2 | Personalized outreach and approval queue | Completed for implementation and bounded live AI tests; authorized recipient permission and campaign delivery pending |
 | 3 | Lemlist campaign integration and feedback | Pending |
 | 4 | Follow-up drafts and retention recommendations | Pending |
 | 5 | AI visual workflow editor | Pending |
@@ -357,6 +357,14 @@ The new CRM workspace derives an ICP from distinct, approved recorded-won accoun
 A direct OpenAI smoke test returned HTTP 401; the configured Groq provider (`openai/gpt-oss-20b`) successfully returned a schema-valid ICP suggestion on a structural aggregate, selecting three criteria. The native disposable database test verified the end-to-end generation, reviewer-gated profile approval and target decision flow with a controlled provider response. All 75 regression tests passed with no skips. No structural or provider records are persisted into the main operational database. The actual company cohort still requires independent authorization and sufficient won-account history. Predictive commercial impact is not established by this descriptive fit score.
 
 **Evidence:** [Implementation and verification](phase-4-icp-abm.md) · [ICP tests](../tests/test_abm.py) · [Native CRM tests](../tests/test_crm.py).
+
+### Step 2. Personalized outreach and human approval queue
+
+The CRM now drafts individualized email, LinkedIn, WhatsApp and cold-calling scripts using authorized contact and account context, optional approved ABM fit, tone, language and objective. Human reviewers record source-linked channel permission evidence; eligibility, expiry, contact/account scope and current authorization are checked before generation, editing and approval. The AI only receives minimized business context, with names resolved locally after generation. AI runs record provider/model, input/output digests and generated copy. Draft edits or regeneration append immutable revisions, and only the latest version can be reviewed. Reviewer identity, decision, reason and timestamp remain tied to that version.
+
+The live Groq GPT-OSS 20B checks returned validated copy for all four channels using structural firmographics, without recipient identities. Native disposable PostgreSQL tests verify permission recording, missing, expired and revoked permission denial, prompt minimization, AI request replay, revision handling, viewer denial, placeholder validation, approval, rejection and failed AI runs. The full regression suite passed 80 tests, no failures or skips. Final targeted CRM and outreach checks also passed. No dispatch or provider message was created. Actual authorized recipient records and channel-specific permission evidence remain prerequisites for operational campaigns, and live delivery is planned for Step 3.
+
+**Evidence:** [Implementation and verification](phase-4-personalized-outreach.md) · [Outreach unit tests](../tests/test_outreach.py) · [Native CRM tests](../tests/test_crm.py) · [Aggregate verification](../analysis/results/v2/outreach-approval/verification.json).
 
 ### Remaining automation steps
 
@@ -431,6 +439,7 @@ This is an append-only project log. The phase narratives above are revised as re
 | Phase 3.4 | Integrated authenticated research model serving, Model Lab and prediction history; verified 65 tests | [Verification evidence](../analysis/results/v2/model-serving/verification.json) |
 | Phase 3.5 | Implemented CRM provider integration; both live provider operations verified; 70 tests passed | [Implementation and verification](phase-3-apollo-clay.md) |
 | Phase 4.1 | Implemented AI ICP generation, reviewed profile versions and explainable ABM target decisions; live Groq structured output verified; 75 regression tests passed | [Implementation and verification](phase-4-icp-abm.md) |
+| Phase 4.2 | Implemented permission-aware personalized outreach and versioned human approval; all four live AI channels verified; 80 regression tests passed | [Implementation and verification](phase-4-personalized-outreach.md) |
 
 ## 12. Sources, technical evidence and reproduction
 
