@@ -41,8 +41,8 @@ These are product scope areas. Model Lab exists as a research prototype. The Fas
 |---|---|---|
 | 1 | Scope and data architecture | Completed |
 | 2 | Machine learning and data science | Research milestones completed; specific validation prerequisites remain open |
-| 3 | Core application | In progress — Steps 1–4 implemented |
-| 4 | AI automation | Planned |
+| 3 | Core application | Completed locally; operational source approval pending |
+| 4 | AI automation | In progress — ICP and ABM implemented |
 | 5 | Revenue intelligence | Planned |
 | 6 | Testing and deployment | Planned |
 
@@ -121,9 +121,9 @@ These results describe different historical outcomes and evaluation designs. Ope
 - [x] Integrate the evaluated source-compatible research models into authenticated Model Lab. [Implementation and verification](docs/phase-3-model-integration.md).
 - [x] Connect Apollo prospect discovery and Clay enrichment. CRM integration and both live provider operations verified; real-company source approval remains pending. [Implementation and verification](docs/phase-3-apollo-clay.md).
 
-### Phase 4 — AI automation (planned)
+### Phase 4 — AI automation (in progress)
 
-- [ ] Develop the ICP generation and ABM assistant.
+- [x] Develop the ICP generation and ABM assistant, with reviewed evidence, explainable account fit and human approval. [Implementation and verification](docs/phase-4-icp-abm.md).
 - [ ] Build personalized outreach and the human approval queue.
 - [ ] Connect Lemlist and campaign activity feedback.
 - [ ] Develop automated follow-up drafts and retention recommendations.

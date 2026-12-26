@@ -7,7 +7,7 @@ const opt=(values,field="name",key="id")=>values.map(v=>`<option value="${esc(v[
 const path=()=>`/api/v2/workspaces/${work}/brands/${brand}/crm`;
 async function api(url,method="GET",body){const headers={};if(token)headers.Authorization="Bearer "+token;if(body)headers["Content-Type"]="application/json";const r=await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined});if(!r.ok){const d=await r.json().catch(()=>({}));if(r.status===401&&token){signout();}throw Error(typeof d.detail==="string"?d.detail:"Check the submitted fields.");}return r.status===204?null:r.json()}
 function message(text,error=false){$("status").innerHTML=text?`<div class="notice ${error?"error":""}">${esc(text)}</div>`:""}
-function signout(){pendingClay=null;token=null;workspaces=[];brands=[];records={};work="";brand="";$("workspace").hidden=true;$("login").hidden=false;$("login-form").reset()}
+function signout(){pendingClay=null;abmSelected=null;token=null;workspaces=[];brands=[];records={};work="";brand="";$("workspace").hidden=true;$("login").hidden=false;$("login-form").reset()}
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-error").textContent="";try{const d=Object.fromEntries(new FormData(e.target));token=(await api("/api/v2/auth/login","POST",d)).access_token;e.target.reset();const me=await api("/api/v2/auth/me");$("identity").textContent=me.email;workspaces=await api("/api/v2/workspaces");$("login").hidden=true;$("workspace").hidden=false;$("work-select").innerHTML=opt(workspaces.map(w=>({...w,name:w.organization_name+" / "+w.name})));await selectWork()}catch(e){$("login-error").textContent=e.message}});
 $("logout").addEventListener("click",async()=>{try{await api("/api/v2/auth/logout","POST")}finally{signout()}});
 $("work-select").addEventListener("change",selectWork);$("brand-select").addEventListener("change",selectBrand);
@@ -23,8 +23,9 @@ const input=(label,name,value="",type="text",extra="")=>`<label>${label}<input n
 const select=(label,name,options)=>`<label>${label}<select name="${name}" required>${options}</select></label>`;
 const empty=text=>`<div class="empty">${text}</div>`;
 const table=(heads,rows)=>rows.length?`<div class="table"><table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`:empty("No records in this brand.");
-function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={prospects:"Prospect discovery",accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
+function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={abm:"AI ICP & ABM",prospects:"Prospect discovery",accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
 if(!brand){$("body").innerHTML=empty("No authorized operational brands are available. Ask the workspace operator to provision access.");return}
+if(tab==="abm"){renderAbm();return}
 if(tab==="prospects"){renderProspects();return}
 const sourceReady=(records.sources||[]).length>0;
 let content=sourceReady?"":'<div class="notice">No approved operational data source. CRM record creation requires a reviewed source authorization.</div>';
@@ -50,7 +51,7 @@ else if(f.id==="opportunity-form"){url+="/opportunities";body.currency=brands.fi
 else if(f.dataset.transition)url+=`/opportunities/${f.dataset.transition}/transition`;
 else if(f.dataset.handoff)url+=`/opportunities/${f.dataset.handoff}/handoffs`;
 else if(f.dataset.decision){url+=`/handoffs/${f.dataset.decision}/decision`;delete body.request_id}
-else if(f.dataset.providerForm){return providerSubmit(f,body)} else return;
+else if(f.dataset.abmForm){return abmSubmit(f,body)} else if(f.dataset.providerForm){return providerSubmit(f,body)} else return;
 try{await api(url,method,body);edit=null;await refresh();message("Saved.")}catch(e){message(e.message,true)}});
 
 const integrationPath=()=>path().replace(/\/crm$/, "/integrations");
@@ -79,5 +80,34 @@ async function providerSubmit(form,body){
   if(action==="enrich"){const r=await api(base+"/enrich","POST",body);pendingClay={path:base,body:{...body,run_id:r.run_id}}}
   if(action==="poll"){const r=await api(base+"/enrich","POST",pendingClay.body);if(r.status==="complete")pendingClay=null}
   await refresh();message(action==="enrich"?"Enrichment submitted. Check status to retrieve results.":"Saved.");
+ }catch(error){message(error.message,true);button.disabled=false}
+}
+
+const abmPath=()=>path().replace(/\/crm$/, "/abm");
+let abmSelected=null;
+const reviewAllowed=()=>["owner","admin","marketing","sales","partnerships","revops"].includes(role);
+function chips(list){return (list||[]).map(v=>`<span class="tag">${esc(v)}</span>`).join(" ")||"—"}
+async function renderAbm(){
+ const current=abmPath();$("body").innerHTML=empty("Loading ICP and ABM workspace…");
+ try{
+  const [drafts,profiles,config]=await Promise.all([api(current+"/drafts"),api(current+"/profiles"),api(current+"/configuration")]);
+  if(tab!=="abm"||current!==abmPath())return;
+  const chosen=profiles.find(p=>p.id===abmSelected?.id&&abmSelected?.path===current)||profiles[0];
+  const ranked=chosen?await api(current+`/profiles/${chosen.id}/rank`):[];
+  if(tab!=="abm"||current!==abmPath())return;
+  const form=canWrite()&&records.sources?.length?`<form data-abm-form="generate">${select("Authorized account source","source_authorization_id",sourceOptions())}<label><input type="checkbox" name="confirm_aggregate_transfer" required> I authorize this aggregated cohort to be sent to ${esc(config.provider)} (${esc(config.model)}).</label><button>Generate ICP suggestion</button></form>`:empty("An approved operational source and write access are required.");
+  const cards=drafts.map(d=>{const c=d.draft?.criteria,e=d.draft?.evidence;if(!c)return `<article class="panel"><h3>${esc(d.status)}</h3><p>AI generation unavailable. Check the provider configuration and try a new request.</p></article>`;const approved=profiles.some(p=>p.ai_run_id===d.id);return `<article class="panel"><span class="tag">${approved?"Approved":"Review required"}</span><h3>${esc(e.won_accounts)} recorded-won accounts</h3><small>${esc(d.provider)} · ${esc(d.model)}</small><p>${esc(c.rationale)}</p><p><strong>Industries</strong> ${chips(c.industries)}</p><p><strong>Markets</strong> ${chips(c.countries)}</p><p><strong>Company sizes</strong> ${chips(c.employee_bands)}</p><p><strong>Suggested strategy</strong> ${esc(c.strategy)}</p>${reviewAllowed()&&!approved?`<form data-abm-form="approve" data-id="${esc(d.id)}"><label>Profile version<select name="profile_key"><option value="">Create new profile</option>${profiles.map(p=>`<option value="${esc(p.profile_key)}">Revise profile ${esc(p.profile_key.slice(0,8))} · v${p.version}</option>`).join("")}</select></label><button>Approve ICP</button></form>`:""}</article>`}).join("")||empty("No ICP suggestions yet.");
+  const rows=ranked.map(a=>`<tr><td>${esc(a.name)}<small>${esc(a.recommendation)}</small></td><td><strong>${a.score}%</strong></td><td>${a.coverage}%</td><td>${a.details.map(d=>`<span class="tag">${esc(d.field)} · ${esc(d.status)}${d.value?" ("+esc(d.value)+")":""}</span>`).join(" ")}</td><td>${esc(a.target_status||"Unreviewed")}${reviewAllowed()?`<form data-abm-form="target" data-id="${esc(chosen.id)}"><input type="hidden" name="account_id" value="${esc(a.account_id)}">${select("Decision","decision",'<option>approved</option><option>rejected</option><option>archived</option>')}${input("Review rationale","rationale","","text","required maxlength=500")}<button>Save decision</button></form>`:""}</td></tr>`);
+  $("body").innerHTML=`<article class="panel"><h2>Generate an ideal customer profile</h2><p>Use approved firmographic counts from recorded-won accounts. At least three accounts and a supported category are required.</p>${form}</article><div class="grid">${cards}</div><article class="panel"><h2>Account prioritization</h2>${chosen?`<form data-abm-form="select-profile">${select("Approved profile","id",profiles.map(p=>`<option value="${esc(p.id)}" ${p.id===chosen.id?"selected":""}>${esc(p.profile_key.slice(0,8))} · v${p.version}</option>`).join(""))}<button>Rank accounts</button></form><p>${esc(chosen.criteria.strategy)}</p>${table(["Account","Fit","Coverage","Evidence","Review"],rows)}`:empty("Approve a profile to rank eligible prospect accounts.")}</article>`;
+ }catch(error){message(error.message,true)}
+}
+async function abmSubmit(form,body){
+ const base=abmPath(),action=form.dataset.abmForm,button=form.querySelector("button");button.disabled=true;
+ try{
+  if(action==="generate"){const r=await api(base+"/drafts","POST",{request_id:body.request_id,source_authorization_id:body.source_authorization_id,confirm_aggregate_transfer:body.confirm_aggregate_transfer==="on"});if(r.status==="failed")throw Error("AI generation failed. Check provider configuration.")}
+  if(action==="approve"){const r=await api(base+`/drafts/${form.dataset.id}/approve`,"POST",{profile_key:body.profile_key||null});abmSelected={path:base,id:r.id}}
+  if(action==="select-profile")abmSelected={path:base,id:body.id};
+  if(action==="target")await api(base+`/profiles/${form.dataset.id}/targets`,"POST",{account_id:body.account_id,decision:body.decision,rationale:body.rationale});
+  await renderAbm();message("Saved.");
  }catch(error){message(error.message,true);button.disabled=false}
 }

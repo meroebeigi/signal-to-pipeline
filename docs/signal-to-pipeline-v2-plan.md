@@ -114,7 +114,7 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 
 ### Phase 4 — AI automation
 
-- [ ] Develop ICP generation and ABM assistant.
+- [x] Develop ICP generation and ABM assistant. [Implementation and verification](phase-4-icp-abm.md).
 - [ ] Implement personalized outreach and approval queue.
 - [ ] Connect Lemlist and campaign feedback.
 - [ ] Develop automatic follow-up draft and retention recommendations.

@@ -126,6 +126,61 @@ class CRMIntegrationTests(unittest.TestCase):
                 self.assertEqual(self.client.post(root+"/enrich",json=job,headers=headers).status_code,200)
                 self.assertEqual(poll.call_count,1)
 
+    def test_00_abm_flow(self):
+        from backend import ai_icp
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            with psycopg.connect(self.owner) as conn:
+                brand=create_brand(conn,self.work,"ABM structural","EUR")
+                for role in ("sales","viewer"): grant_membership(conn,self.work,f"{role}@example.test",role,[self.brand,brand])
+                source=authorize_operational_source(conn,self.work,brand,TEST_SOURCE,"owner@example.test","ABM test","isolated test")
+                stage=conn.execute("INSERT INTO stp.pipeline_stages(workspace_id,brand_id,code,name,lifecycle,outcome,ordinal) VALUES (%s,%s,'won','Won','customer','won',1) RETURNING id",(self.work,brand)).fetchone()[0]
+                accounts=[]
+                for i in range(4):
+                    account=conn.execute("INSERT INTO stp.accounts(workspace_id,brand_id,source_authorization_id,name,industry,employees,country_code) VALUES (%s,%s,%s,%s,'Software',90,'DK') RETURNING id",(self.work,brand,source,f"ABM structural {i}")).fetchone()[0]
+                    accounts.append(account)
+                    if i<3:
+                        conn.execute("INSERT INTO stp.opportunities(workspace_id,brand_id,source_authorization_id,account_id,stage_id,outcome,currency,won_value_minor,closed_at) VALUES (%s,%s,%s,%s,%s,'won','EUR',50,now())",(self.work,brand,source,account,stage))
+            root=f"/api/v2/workspaces/{self.work}/brands/{brand}/abm"
+            sales=self.login("sales"); viewer=self.login("viewer")
+            body={"request_id":str(uuid4()),"source_authorization_id":str(source),"confirm_aggregate_transfer":True}
+            suggestion={"industries":["Software"],"countries":["DK"],"employee_bands":["50-199"],"rationale":"Observed cohort.","strategy":"Research accounts."}
+            self.assertEqual(self.client.post(root+"/drafts",json=body).status_code,401)
+            with patch.object(ai_icp,"generate",return_value=suggestion) as generator:
+                self.assertEqual(self.client.post(root+"/drafts",json=body,headers=viewer).status_code,403)
+                result=self.client.post(root+"/drafts",json=body,headers=sales)
+                self.assertEqual(result.status_code,200,result.text)
+                self.assertEqual(result.json()["status"],"completed",result.text)
+                self.assertEqual(generator.call_args.args[0]["won_accounts"],3)
+                self.assertEqual(self.client.post(root+"/drafts",json=body,headers=sales).status_code,200)
+                self.assertEqual(generator.call_count,1)
+            draft=result.json()["id"]
+            self.assertEqual(self.client.post(root+f"/drafts/{draft}/approve",json={},headers=viewer).status_code,403)
+            approved=self.client.post(root+f"/drafts/{draft}/approve",json={},headers=sales)
+            self.assertEqual(approved.status_code,200,approved.text)
+            profile=approved.json()["id"]
+            ranked=self.client.get(root+f"/profiles/{profile}/rank",headers=sales)
+            self.assertEqual(ranked.status_code,200,ranked.text)
+            self.assertEqual([(r["account_id"],r["score"]) for r in ranked.json()],[(str(accounts[-1]),100)])
+            decision={"account_id":str(accounts[-1]),"decision":"approved","rationale":"Reviewed structural fit"}
+            self.assertEqual(self.client.post(root+f"/profiles/{profile}/targets",json=decision,headers=viewer).status_code,403)
+            reviewed=self.client.post(root+f"/profiles/{profile}/targets",json=decision,headers=sales)
+            self.assertEqual(reviewed.status_code,200,reviewed.text)
+            self.assertEqual(reviewed.json()["status"],"approved")
+            self.assertTrue(reviewed.json()["evidence_ref"].startswith("inline:abm-v1:"))
+            self.assertEqual(self.client.post(root+"/drafts",json={**body,"confirm_aggregate_transfer":False},headers=sales).status_code,422)
+            failure={**body,"request_id":str(uuid4())}
+            with patch.object(ai_icp,"generate",side_effect=ai_icp.AIError("Unavailable")):
+                failed=self.client.post(root+"/drafts",json=failure,headers=sales)
+                self.assertEqual(failed.status_code,200,failed.text)
+                self.assertEqual(failed.json()["status"],"failed")
+                self.assertEqual(self.client.post(root+f"/drafts/{failure['request_id']}/approve",json={},headers=sales).status_code,409)
+            revision={**body,"request_id":str(uuid4())}
+            with patch.object(ai_icp,"generate",return_value=suggestion):
+                self.assertEqual(self.client.post(root+"/drafts",json=revision,headers=sales).status_code,200)
+            revised=self.client.post(root+f"/drafts/{revision['request_id']}/approve",json={"profile_key":approved.json()["profile_key"]},headers=sales)
+            self.assertEqual(revised.status_code,200,revised.text)
+            self.assertEqual(revised.json()["version"],2)
+
     def login(self,role):
         result=self.client.post("/api/v2/auth/login",json={"email":f"{role}@example.test","password":PW})
         self.assertEqual(result.status_code,200)
@@ -203,7 +258,7 @@ class CRMIntegrationTests(unittest.TestCase):
             self.assertEqual(len(self.get("/accounts",owner).json()),3)
             with psycopg.connect(self.owner) as conn:
                 self.assertEqual(conn.execute("SELECT count(*) FROM stp.import_jobs").fetchone()[0],1)
-                self.assertEqual(conn.execute("SELECT count(*) FROM stp.opportunities").fetchone()[0],1)
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.opportunities WHERE workspace_id=%s AND brand_id=%s",(self.work,self.brand)).fetchone()[0],1)
                 self.assertGreaterEqual(conn.execute("SELECT count(*) FROM stp.audit_events").fetchone()[0],9)
                 conn.execute("UPDATE stp.source_authorizations SET status='revoked' WHERE id=%s",(self.source,))
             self.assertEqual(self.get("/sources",owner).json(),[])

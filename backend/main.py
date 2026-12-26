@@ -13,6 +13,7 @@ from backend.auth_routes import router as auth_router
 from backend.crm_routes import router as crm_router
 from backend.model_routes import router as model_router
 from backend.integration_routes import router as integration_router
+from backend.abm_routes import router as abm_router
 from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +83,7 @@ def create_app(database_url=None):
     api.include_router(crm_router(dsn))
     api.include_router(model_router(dsn))
     api.include_router(integration_router(dsn))
+    api.include_router(abm_router(dsn))
     api.mount("/crm",StaticFiles(directory=ROOT/"frontend/crm",html=True),name="crm")
     api.mount("/model-lab",StaticFiles(directory=ROOT/"frontend/model-lab",html=True),name="model-lab")
     return api
