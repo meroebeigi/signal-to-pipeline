@@ -3,15 +3,15 @@
 **Project:** AI-powered B2B marketing automation and revenue intelligence  
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
-**Report status:** Working report, updated through Phase 2  
-**Next milestone:** Phase 3, Step 1 — PostgreSQL database and FastAPI services  
+**Report status:** Working report, updated through Phase 3 Step 1<br>
+**Next milestone:** Phase 3, Step 2 — Authentication and company workspaces<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
 ## Abstract
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. The remaining phases will integrate authenticated application services, CRM workflows, marketing automation, revenue intelligence and deployment.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. The remaining work will integrate authenticated application services, CRM workflows, marketing automation, revenue intelligence and deployment.
 
 The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
@@ -50,7 +50,7 @@ See the [requirements and six-phase roadmap](signal-to-pipeline-v2-plan.md) and 
 |---|---|---|
 | 1. Scope and data architecture | Requirements, source audits, policy and database design | Completed |
 | 2. Machine learning and data science | Independent research models, analysis and explainability | Research milestones completed; outcome and operational prerequisites remain open |
-| 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | Planned next |
+| 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database and API foundation complete |
 | 4. AI automation | ICP, ABM, outreach approval, campaign feedback and visual workflows | Planned |
 | 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | Planned |
 | 6. Testing and deployment | Independent validation, authorized pilot, integration testing and deployment | Planned |
@@ -112,7 +112,7 @@ The guard prevents prior synthetic and unverified datasets from entering the act
 
 The PostgreSQL design separates organization, workspace, user membership, brand, CRM records and source-specific benchmark contexts. Composite scope keys and row-level access policies help isolate data across workspaces and brands. The initial migration defines 54 tables, with 47 runtime-exposed tables covered by row-level security and 110 policies. The command boundary includes 39 versioned data contracts.
 
-Business entities, consent and outreach reviews, activity events, opportunities, handoffs, source authorizations, integrations, model versions and commercial records are represented as separate related tables. The seed catalog records only audited source metadata. Native database deployment and authenticated command execution remain Phase 3 activities.
+Business entities, consent and outreach reviews, activity events, opportunities, handoffs, source authorizations, integrations, model versions and commercial records are represented as separate related tables. The seed catalog records only audited source metadata. Native database deployment is complete in Phase 3 Step 1. Authenticated command execution remains subsequent work.
 
 **Evidence:** [Database schema and relationships](phase-1-multi-company-database.md) · [SQL migration](../database/v2/001_initial_schema.sql) · [Catalog migration](../database/v2/002_seed_audited_catalog.sql) · [Command contracts](../database/v2/contracts.py).
 
@@ -238,17 +238,39 @@ The Olist observed-win model's global attribution highlights contact month, land
 
 ## 5. Phase 3 — Core application
 
-**Status:** Planned next. Record implementation evidence under each step as completed.
+**Status:** In progress. PostgreSQL and FastAPI foundation completed and verified locally.
 
 | Step | Planned deliverable | Status |
 |---|---|---|
-| 1 | PostgreSQL deployment and FastAPI services | Pending |
+| 1 | PostgreSQL deployment and FastAPI services | Completed |
 | 2 | Authentication, companies, workspaces, brands and permissions | Pending |
 | 3 | CRM and sales pipeline interfaces | Pending |
 | 4 | Source-compatible predictive model integration | Pending |
 | 5 | Apollo and Clay integrations | Pending |
 
-Evaluation will include database migrations, tenant/brand isolation, request and response contracts, application workflow behavior and integration authorization. Record deployment environment, tests and demonstrations with the actual results when available.
+### Step 1. PostgreSQL and FastAPI foundation
+
+The reviewed Phase 1 SQL schema was deployed to a native PostgreSQL 16.16 database bound to loopback. A portable Compose configuration was implemented; Docker Desktop was unavailable locally, so the checksum-verified official PostgreSQL binaries were used for the actual verification.
+
+The migration runner applies the three versioned migrations atomically under an advisory lock, records checksums, rejects changed migration history and supports idempotent reruns. The restricted stp_api login assumes the existing stp_runtime role for API requests. FastAPI exposes health, migration readiness, a database-backed research source catalog and the reviewed JSON command schema. Authentication and tenant-specific operational commands are reserved for later steps.
+
+| Measured result | Value |
+|---|---:|
+| PostgreSQL tables / RLS-enabled tables | 54 / 47 |
+| Row-level policies | 110 |
+| Applied migrations | 3 |
+| Historical sources / audited file references / active historical contracts | 8 / 26 / 4 |
+| Operational organizations and accounts | 0 |
+| Full regression suite | 43 passed, 0 skipped |
+| Live HTTP smoke checks | 6 of 6 successful |
+
+Native tests verified idempotent migrations, failed-migration rollback, runtime role restrictions, and workspace isolation using rolled-back structural probes. Uvicorn served the API locally and readiness returned PostgreSQL 16.16 and the expected migration count.
+
+**Evidence:** [Foundation methodology and setup](phase-3-postgresql-fastapi.md) · [API implementation](../backend/main.py) · [Verification results](../analysis/results/v2/api-foundation/verification.json).
+
+### Remaining application steps
+
+Evaluation will cover authenticated tenant/brand isolation, request and response contracts, CRM behavior and integration authorization as the next milestones are implemented.
 
 ## 6. Phase 4 — AI automation
 
@@ -305,7 +327,7 @@ Record deployment environment, automated and manual test results, actual pilot o
 
 The work to date demonstrates a research pathway from provenance and feature eligibility to comparative model evaluation, explanations and a research UI. It has established practical experience with SQL-oriented data architecture, Python data preparation, machine learning and deep learning, time-aware and signature-disjoint evaluation, predictive ranking, forecasting, NLP and interpretable model reporting.
 
-The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The next development phase will use these findings to establish the application's authenticated data and service foundation.
+The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The native database and API foundation is now verified. The next development step will establish authentication and company workspaces.
 
 The final conclusion, evaluation against project objectives, implementation walkthrough and business impact discussion will be revised as the remaining phases are verified.
 
@@ -326,7 +348,8 @@ This is an append-only project log. The phase narratives above are revised as re
 | Phase 2.5 | Audited real messages and evaluated NLP models | [4dcb153](https://github.com/meroebeigi/signal-to-pipeline/commit/4dcb153) |
 | Phase 2.6 | Integrated Model Lab and verified SHAP explanations | [1df6b8f](https://github.com/meroebeigi/signal-to-pipeline/commit/1df6b8f) |
 | Documentation | Organized README, core values, product scope and six phases | [15f2d49](https://github.com/meroebeigi/signal-to-pipeline/commit/15f2d49) |
-| Living report | Consolidated Phase 1–2 evidence and established ongoing report maintenance | Current report |
+| Living report | Consolidated Phase 1–2 evidence and established ongoing report maintenance | [89e5234](https://github.com/meroebeigi/signal-to-pipeline/commit/89e5234) |
+| Phase 3.1 | Deployed PostgreSQL and FastAPI foundation, verified 43 tests and six HTTP checks | [Verification evidence](../analysis/results/v2/api-foundation/verification.json) |
 
 ## 12. Sources, technical evidence and reproduction
 

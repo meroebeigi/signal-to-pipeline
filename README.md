@@ -33,7 +33,7 @@ The platform focuses on the complete customer journey, from prospect discovery a
 | Revenue analytics | Funnel reporting, attribution, recorded revenue, forecasts and commercial KPIs |
 | Integrations and settings | Workspace administration, roles, credential management, synchronization and audit logs |
 
-These are product scope areas. Model Lab exists as a research prototype. The authenticated application, operational integrations and live business workflows are planned in Phases 3–6.
+These are product scope areas. Model Lab exists as a research prototype. The read-only FastAPI foundation is running locally. Authentication, operational integrations and business workflows remain planned in Phases 3–6.
 
 ## Implementation roadmap
 
@@ -41,7 +41,7 @@ These are product scope areas. Model Lab exists as a research prototype. The aut
 |---|---|---|
 | 1 | Scope and data architecture | Completed |
 | 2 | Machine learning and data science | Research milestones completed; specific validation prerequisites remain open |
-| 3 | Core application | Next |
+| 3 | Core application | In progress — Step 1 implemented |
 | 4 | AI automation | Planned |
 | 5 | Revenue intelligence | Planned |
 | 6 | Testing and deployment | Planned |
@@ -65,7 +65,7 @@ Establish the product scope, source provenance and data foundation for a multi-c
 - [UCI Iranian Churn](docs/phase-1-iranian-churn-data-audit.md)
 - [KKBox subscription churn](docs/phase-1-kkbox-data-audit.md)
 
-The local raw archives are excluded from Git. Native PostgreSQL deployment and application integration are scheduled for Phase 3.
+The local raw archives are excluded from Git. Native PostgreSQL deployment and the initial FastAPI foundation are complete in Phase 3 Step 1.
 
 ### Phase 2 — Machine learning and data science
 
@@ -113,9 +113,9 @@ These results describe different historical outcomes and evaluation designs. Ope
 
 ![Olist observed-win global SHAP](analysis/results/v2/model-lab/olist_observed_win_xgboost_global.png)
 
-### Phase 3 — Core application (next)
+### Phase 3 — Core application (in progress)
 
-- [ ] Create the PostgreSQL database and FastAPI services.
+- [x] Create and verify the PostgreSQL database and FastAPI services. [Implementation and verification](docs/phase-3-postgresql-fastapi.md).
 - [ ] Implement authentication, company workspaces and role-based permissions.
 - [ ] Build CRM and configurable sales pipeline interfaces.
 - [ ] Integrate validated source-compatible predictive models.
@@ -159,17 +159,17 @@ flowchart LR
     G --> B
 ```
 
-This diagram represents the target architecture. The data contracts and historical research evidence are already implemented; application services and live execution integrations remain planned.
+This diagram represents the target architecture. The database, data contracts, historical research evidence and read-only API foundation are implemented; authenticated application services and live integrations remain planned.
 
 **Technology stack**
 
 | Layer | Implemented research or design | Planned application stack |
 |---|---|---|
-| Data | Python, Pandas, audited CSV/archive inputs, PostgreSQL schema and contracts | PostgreSQL, SQLAlchemy, Alembic |
+| Data | Python, Pandas, audited CSV/archive inputs, native PostgreSQL 16, migrations and contracts | Tenant-aware persistence and ORM integration |
 | ML and forecasting | Scikit-learn, XGBoost, PyTorch, SciPy, native TreeSHAP | Model serving and tenant-aware registry integration |
 | Visualization and UI | Matplotlib, HTML, CSS, JavaScript research prototype | React, TypeScript, Tailwind, React Flow, Plotly or Recharts |
-| APIs and automation | Executable data and model eligibility interfaces | FastAPI, Apollo, Clay, Lemlist, LLM services, Celery/Redis |
-| Testing and delivery | Python regression tests, reproducible source fingerprints, GitHub | Docker, GitHub Actions, integration and deployment testing |
+| APIs and automation | FastAPI, Uvicorn, psycopg, executable data and model eligibility interfaces | Authenticated APIs, Apollo, Clay, Lemlist, LLM services, Celery/Redis |
+| Testing and delivery | Python regression and native PostgreSQL/API tests, reproducible fingerprints, Compose configuration, GitHub | GitHub Actions, broader integration and deployment testing |
 
 ## Repository guide
 
@@ -177,7 +177,8 @@ This diagram represents the target architecture. The data contracts and historic
 analysis/v2/             Audits, research pipelines and explainability
 analysis/results/v2/     Aggregate model evaluation and charts
 data/                    Data inventory and eligibility registry
-database/v2/             PostgreSQL design, migrations and data contracts
+backend/                 FastAPI foundation, database adapter and migration tooling
+database/v2/             PostgreSQL migrations and data contracts
 docs/                    Phase-by-phase methodology and roadmap
 models/v2/               Research and active model registries
 prototype/               UI prototype and Model Lab
@@ -186,7 +187,7 @@ tests/                   Eligibility, database and Model Lab regression checks
 
 To explore the interactive research interface, open [Model Lab](prototype/model-lab.html). For individuals with local trained artifacts and explanations, load the verified local explanation bundle as described in the [Model Lab reproduction guide](docs/phase-2-model-lab.md#5-reproduce).
 
-The latest completed milestone has 31 passing regression tests. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
+The latest completed milestone has 43 passing regression tests, including native PostgreSQL and API integration checks. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
 
 ## Data governance and legacy work
 

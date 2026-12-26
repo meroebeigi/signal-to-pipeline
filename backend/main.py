@@ -1,0 +1,70 @@
+"""FastAPI service foundation. Only health and read-only research metadata are exposed."""
+from pathlib import Path
+import json
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+from backend.database import configured_dsn, readiness, read_sources, DatabaseUnavailable
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Health(BaseModel):
+    status: str
+    service: str
+
+
+class Readiness(BaseModel):
+    status: str
+    database: str
+    server_version: int
+    migration_count: int
+
+
+class HistoricalSource(BaseModel):
+    source_id: str
+    mode: str
+    context_key: str
+    eligibility: str
+    publisher: str
+    source_uri: str
+    license_terms: str
+
+
+def unavailable():
+    return HTTPException(status_code=503, detail="Database unavailable or migrations incomplete")
+
+
+def create_app(database_url=None):
+    api = FastAPI(title="Signal to Pipeline API", version="2.0.0",
+                  description="Phase 3 foundation: health, source catalog and versioned data contracts.")
+    dsn = database_url if database_url is not None else configured_dsn()
+
+    @api.get("/health/live", response_model=Health, tags=["Health"])
+    def liveness():
+        return {"status": "ok", "service": "signal-to-pipeline"}
+
+    @api.get("/health/ready", response_model=Readiness, tags=["Health"])
+    def ready():
+        try:
+            return readiness(dsn)
+        except DatabaseUnavailable:
+            raise unavailable() from None
+
+    @api.get("/api/v2/research/sources", response_model=list[HistoricalSource], tags=["Research"])
+    def sources():
+        try:
+            readiness(dsn)
+            return read_sources(dsn)
+        except DatabaseUnavailable:
+            raise unavailable() from None
+
+    @api.get("/api/v2/contracts/schema", tags=["Contracts"])
+    def schema():
+        return json.loads((ROOT / "database/v2/data-contracts-v2.schema.json").read_text(encoding="utf-8"))
+
+    return api
+
+
+app = create_app()
