@@ -1,0 +1,200 @@
+{
+  "bank_pre_contact": {
+    "source_id": "uci_bank_marketing",
+    "contract_id": "campaign_response_pre_contact",
+    "features": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "balance",
+      "housing",
+      "loan",
+      "pdays",
+      "previous",
+      "poutcome"
+    ],
+    "input_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+    "selection": "maximum validation average precision",
+    "selected_model": "pytorch_mlp",
+    "selected_test": {
+      "model": "pytorch_mlp",
+      "threshold": 0.04561444744467735,
+      "average_precision": 0.4208949788483469,
+      "roc_auc": 0.6230158258551521,
+      "brier": 0.287495493888855,
+      "precision": 0.4094931617055511,
+      "recall": 0.5346638655462185,
+      "f1": 0.46378132118451026,
+      "precision_at_20pct": 0.4494195688225539,
+      "lift_at_20pct": 1.4230046081450822
+    },
+    "artifact_sha256": "867ccd3be46a463537fa74bf40658985384285e955ed8842fd84766d98b06ed6",
+    "partitions": {
+      "train": {
+        "rows": 27126,
+        "positive": 1367,
+        "prevalence": 0.05039445550394456
+      },
+      "validation": {
+        "rows": 9042,
+        "positive": 1066,
+        "prevalence": 0.11789427117894272
+      },
+      "test": {
+        "rows": 9043,
+        "positive": 2856,
+        "prevalence": 0.31582439455932765
+      }
+    },
+    "novel_test_rows": 8898
+  },
+  "bank_history_only": {
+    "source_id": "uci_bank_marketing",
+    "contract_id": "campaign_response_pre_contact",
+    "features": [
+      "pdays",
+      "previous",
+      "poutcome"
+    ],
+    "input_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+    "selection": "maximum validation average precision",
+    "selected_model": "smoothed_rule",
+    "selected_test": {
+      "model": "smoothed_rule",
+      "threshold": 0.05041919288487353,
+      "average_precision": 0.46771234235064424,
+      "roc_auc": 0.6451894480113041,
+      "brier": 0.2770737768803052,
+      "precision": 0.3490247836926236,
+      "recall": 0.8333333333333334,
+      "f1": 0.49198966408268735,
+      "precision_at_20pct": 0.5757205903011529,
+      "lift_at_20pct": 1.8229136197805762
+    },
+    "artifact_sha256": "de7bafe124467834f211b17f3ac6288d299c112d4069d360500ff572d5ddbde1",
+    "partitions": {
+      "train": {
+        "rows": 27126,
+        "positive": 1367,
+        "prevalence": 0.05039445550394456
+      },
+      "validation": {
+        "rows": 9042,
+        "positive": 1066,
+        "prevalence": 0.11789427117894272
+      },
+      "test": {
+        "rows": 9043,
+        "positive": 2856,
+        "prevalence": 0.31582439455932765
+      }
+    },
+    "novel_test_rows": 2763
+  },
+  "shoppers_arrival": {
+    "source_id": "uci_online_shoppers",
+    "contract_id": "purchase_arrival_context",
+    "features": [
+      "SpecialDay",
+      "Month",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType",
+      "Weekend"
+    ],
+    "input_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "selection": "maximum validation average precision",
+    "selected_model": "logistic",
+    "selected_test": {
+      "model": "logistic",
+      "threshold": 0.17058295011520386,
+      "average_precision": 0.27624502126826866,
+      "roc_auc": 0.687577686541866,
+      "brier": 0.1230422705411911,
+      "precision": 0.25829383886255924,
+      "recall": 0.5706806282722513,
+      "f1": 0.3556280587275693,
+      "precision_at_20pct": 0.3016194331983806,
+      "lift_at_20pct": 1.9478930411005366
+    },
+    "artifact_sha256": "d99e979a146f7295a0026e5e13467c41dcbf768fc6fc923d1d2ec43bfb3c62a3",
+    "partitions": {
+      "train": {
+        "rows": 7397,
+        "positive": 1144,
+        "prevalence": 0.1546572934973638
+      },
+      "validation": {
+        "rows": 2466,
+        "positive": 382,
+        "prevalence": 0.1549067315490673
+      },
+      "test": {
+        "rows": 2467,
+        "positive": 382,
+        "prevalence": 0.154843940008107
+      }
+    },
+    "signature_groups": 4745,
+    "cross_partition_signature_overlap": 0
+  },
+  "shoppers_session_summary": {
+    "source_id": "uci_online_shoppers",
+    "contract_id": "purchase_session_summary",
+    "features": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "SpecialDay",
+      "Month",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType",
+      "Weekend"
+    ],
+    "input_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "selection": "maximum validation average precision",
+    "selected_model": "xgboost",
+    "selected_test": {
+      "model": "xgboost",
+      "threshold": 0.2014472782611847,
+      "average_precision": 0.320165905974742,
+      "roc_auc": 0.7446488327923546,
+      "brier": 0.11822034418582916,
+      "precision": 0.29445234708392604,
+      "recall": 0.5418848167539267,
+      "f1": 0.3815668202764977,
+      "precision_at_20pct": 0.32793522267206476,
+      "lift_at_20pct": 2.116984971490345
+    },
+    "artifact_sha256": "804c1975890f606c05908b4afaa70904b2899fa880d05a0803a300ad209d8433",
+    "partitions": {
+      "train": {
+        "rows": 7398,
+        "positive": 1145,
+        "prevalence": 0.15477155988104893
+      },
+      "validation": {
+        "rows": 2466,
+        "positive": 381,
+        "prevalence": 0.15450121654501217
+      },
+      "test": {
+        "rows": 2466,
+        "positive": 382,
+        "prevalence": 0.1549067315490673
+      }
+    },
+    "signature_groups": 12199,
+    "cross_partition_signature_overlap": 0
+  }
+}
