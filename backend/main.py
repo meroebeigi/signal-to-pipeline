@@ -10,6 +10,8 @@ from pydantic import BaseModel
 
 from backend.database import configured_dsn, readiness, read_sources, DatabaseUnavailable
 from backend.auth_routes import router as auth_router
+from backend.crm_routes import router as crm_router
+from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -75,6 +77,8 @@ def create_app(database_url=None):
         return json.loads((ROOT / "database/v2/data-contracts-v2.schema.json").read_text(encoding="utf-8"))
 
     api.include_router(auth_router(dsn))
+    api.include_router(crm_router(dsn))
+    api.mount("/crm",StaticFiles(directory=ROOT/"frontend/crm",html=True),name="crm")
     return api
 
 

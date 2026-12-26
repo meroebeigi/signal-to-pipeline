@@ -5,6 +5,7 @@ import os
 from uuid import UUID
 
 import psycopg
+from analysis.v2.eligibility import EligibilityGuard
 from backend.auth import hash_password, normalize_email
 
 ROLES = ("owner", "admin", "marketing", "sales", "partnerships", "revops", "analyst", "viewer", "service")
@@ -88,6 +89,31 @@ def deactivate_membership(conn, workspace, email):
                  (workspace,actor))
 
 
+def authorize_operational_source(conn, workspace, brand, source_id, admin_email, purpose, evidence_ref):
+    source = EligibilityGuard().authorize_source(source_id, "operational")
+    actor = user_id(conn, admin_email)
+    membership = conn.execute("""SELECT 1 FROM stp.workspace_members m JOIN stp.brands b ON b.workspace_id=m.workspace_id
+        WHERE m.workspace_id=%s AND m.user_id=%s AND m.active AND m.role IN ('owner','admin')
+        AND b.id=%s AND b.active""", (workspace,actor,brand)).fetchone()
+    if not membership or not purpose.strip() or not evidence_ref.strip():
+        raise ValueError("Brand administrator, purpose and documented evidence required")
+    if source.get("join_context")!="company":
+        raise ValueError("Approved operational source must use company context")
+    conn.execute("""INSERT INTO stp.source_catalog(source_id,mode,context_key,eligibility,publisher,source_uri,license_terms,audit_reference)
+        VALUES (%s,'operational','company','approved',%s,%s,%s,%s)
+        ON CONFLICT(source_id,mode) DO NOTHING""",
+        (source_id,source["publisher"],source["source"],source["publisher_license"],source["audit_document"]))
+    for file_id,record in source.get("audited_inputs",{}).items():
+        EligibilityGuard().inspect_file(source_id,file_id,"operational")
+        conn.execute("""INSERT INTO stp.source_files(source_id,mode,file_id,content_sha256,bytes,storage_ref)
+            VALUES (%s,'operational',%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
+            (source_id,file_id,record["sha256"],record["bytes"],"data/"+record["path"]))
+    return conn.execute("""INSERT INTO stp.source_authorizations(workspace_id,brand_id,mode,context_key,source_id,
+        status,purpose,evidence_ref,authorized_by,valid_from)
+        VALUES (%s,%s,'operational','company',%s,'active',%s,%s,%s,now()) RETURNING id""",
+        (workspace,brand,source_id,purpose.strip(),evidence_ref.strip(),actor)).fetchone()[0]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="command",required=True)
@@ -103,6 +129,13 @@ def main():
     grant.add_argument("--brand-id",type=UUID,action="append",default=[])
     revoke=sub.add_parser("deactivate"); revoke.add_argument("--workspace-id",type=UUID,required=True)
     revoke.add_argument("--email",required=True)
+    source=sub.add_parser("authorize-source")
+    source.add_argument("--workspace-id",type=UUID,required=True)
+    source.add_argument("--brand-id",type=UUID,required=True)
+    source.add_argument("--source-id",required=True)
+    source.add_argument("--admin-email",required=True)
+    source.add_argument("--purpose",required=True)
+    source.add_argument("--evidence-ref",required=True)
     args=parser.parse_args()
     dsn=os.environ.get("STP_MIGRATION_DATABASE_URL")
     if not dsn: parser.error("Set the operator database connection")
@@ -122,6 +155,9 @@ def main():
         elif args.command=="grant":
             grant_membership(conn,args.workspace_id,args.email,args.role,args.brand_id)
             print("Membership updated")
+        elif args.command=="authorize-source":
+            print("Created source authorization",authorize_operational_source(conn,args.workspace_id,args.brand_id,
+                args.source_id,args.admin_email,args.purpose,args.evidence_ref))
         elif args.command=="deactivate":
             deactivate_membership(conn,args.workspace_id,args.email)
             print("Membership deactivated")

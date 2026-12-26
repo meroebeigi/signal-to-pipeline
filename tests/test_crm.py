@@ -1,0 +1,177 @@
+"""Native CRM workflow probes in a disposable database; no operational source becomes eligible."""
+import os
+import unittest
+import hashlib
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+from uuid import uuid4
+
+import psycopg
+from psycopg import sql
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
+from fastapi.testclient import TestClient
+from analysis.v2.eligibility import EligibilityGuard, EligibilityError
+from backend.main import create_app
+from backend.migrate import migrate
+from backend.provision import create_user, create_company, create_brand, grant_membership, authorize_operational_source
+
+OWNER=os.environ.get("STP_MIGRATION_DATABASE_URL")
+RUNTIME=os.environ.get("STP_DATABASE_URL")
+PW="structural-test-password-2026"
+TEST_SOURCE="structural_crm_test"
+original=EligibilityGuard.authorize_source
+TEST_INPUTS={}
+
+
+def temporary_source(self,source_id,mode="benchmark"):
+    # The only substitute is a structural authorization in the isolated test database.
+    if source_id==TEST_SOURCE and mode=="operational":
+        return {"id":TEST_SOURCE,"join_context":"company","publisher":"Structural test",
+                "source":"https://example.test","publisher_license":"test-only","audit_document":"../docs/phase-1-eligibility-guard.md","audited_inputs":TEST_INPUTS}
+    return original(self,source_id,mode)
+
+
+class CRMUnitTests(unittest.TestCase):
+    def test_interface_and_unauthenticated_routes(self):
+        client=TestClient(create_app(""))
+        w,b=uuid4(),uuid4(); root=f"/api/v2/workspaces/{w}/brands/{b}/crm"
+        self.assertEqual(client.get("/crm/").status_code,200)
+        self.assertEqual(client.get(root+"/accounts").status_code,401)
+        self.assertEqual(client.get(root+"/stages").status_code,401)
+
+
+@unittest.skipUnless(OWNER and RUNTIME,"Native PostgreSQL integration DSNs not configured")
+class CRMIntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.name="stp_crm_test_"+uuid4().hex
+        admin=conninfo_to_dict(OWNER); admin["dbname"]="postgres"; cls.admin=make_conninfo(**admin)
+        with psycopg.connect(cls.admin,autocommit=True) as conn:
+            conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(cls.name)))
+        owner=conninfo_to_dict(OWNER); owner["dbname"]=cls.name; cls.owner=make_conninfo(**owner)
+        runtime=conninfo_to_dict(RUNTIME); runtime["dbname"]=cls.name; cls.runtime=make_conninfo(**runtime)
+        try:
+            root=Path(__file__).resolve().parents[1]
+            cls.temp=tempfile.TemporaryDirectory(dir=root/"data/raw")
+            for file_id,content in {"accounts":"name,domain,employees\nStructural CSV A,csv-a.example.test,5\nStructural CSV B,csv-b.example.test,7\n",
+                                    "invalid":"name,domain,employees\nStructural invalid first,invalid-first.example.test,2\nStructural invalid second,invalid-second.example.test,invalid\n"}.items():
+                file=Path(cls.temp.name)/(file_id+".csv")
+                # Literal line breaks in test CSV, never retained in the operational dataset.
+                file.write_text(content,encoding="utf-8")
+                raw=file.read_bytes()
+                TEST_INPUTS[file_id]={"path":file.relative_to(root/"data").as_posix(),"sha256":hashlib.sha256(raw).hexdigest(),
+                                      "bytes":len(raw),"delimiter":","}
+            migrate(cls.owner)
+            with psycopg.connect(cls.owner) as conn:
+                cls.members={}
+                for role in ("owner","sales","viewer","other","marketing"):
+                    cls.members[role]=create_user(conn,f"{role}@example.test",PW)
+                _,cls.work=create_company(conn,"Structural A","Workspace A","owner@example.test")
+                _,cls.other_work=create_company(conn,"Structural B","Workspace B","other@example.test")
+                cls.brand=create_brand(conn,cls.work,"Brand A","EUR")
+                cls.other_brand=create_brand(conn,cls.work,"Brand A2","EUR")
+                cls.foreign_brand=create_brand(conn,cls.other_work,"Brand B","EUR")
+                for role in ("sales","viewer","marketing"):
+                    grant_membership(conn,cls.work,f"{role}@example.test",role,[cls.brand])
+                with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+                    cls.source=authorize_operational_source(conn,cls.work,cls.brand,TEST_SOURCE,"owner@example.test","structural test","isolated audit probe")
+            cls.client=TestClient(create_app(cls.runtime))
+            cls.root=f"/api/v2/workspaces/{cls.work}/brands/{cls.brand}/crm"
+        except BaseException:
+            cls.tearDownClass(); raise
+
+    @classmethod
+    def tearDownClass(cls):
+        if cls.name.startswith("stp_crm_test_") and len(cls.name)==len("stp_crm_test_")+32:
+            with psycopg.connect(cls.admin,autocommit=True) as conn:
+                conn.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(cls.name)))
+        if hasattr(cls,"temp"): cls.temp.cleanup()
+        TEST_INPUTS.clear()
+
+    def login(self,role):
+        result=self.client.post("/api/v2/auth/login",json={"email":f"{role}@example.test","password":PW})
+        self.assertEqual(result.status_code,200)
+        return {"Authorization":"Bearer "+result.json()["access_token"]}
+
+    def post(self,path,body,headers):
+        return self.client.post(self.root+path,json=body,headers=headers)
+    def get(self,path,headers):
+        return self.client.get(self.root+path,headers=headers)
+    def stage(self,headers,code,lifecycle,outcome,ordinal):
+        result=self.post("/stages",{"request_id":str(uuid4()),"code":code,"name":code,"lifecycle":lifecycle,"outcome":outcome,"ordinal":ordinal},headers)
+        self.assertEqual(result.status_code,201,result.text)
+        return result.json()["id"]
+
+    def test_01_policy_and_scope_denials(self):
+        owner=self.login("owner"); viewer=self.login("viewer"); marketing=self.login("marketing")
+        body={"request_id":str(uuid4()),"source_authorization_id":str(self.source),"name":"Probe account"}
+        self.assertEqual(self.post("/accounts",body,owner).status_code,403)
+        self.assertEqual(self.get("/sources",owner).json(),[])
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            self.assertEqual(self.post("/accounts",body,viewer).status_code,403)
+            self.assertEqual(self.client.get(f"/api/v2/workspaces/{self.other_work}/brands/{self.foreign_brand}/crm/accounts",headers=owner).status_code,403)
+            self.assertEqual(self.client.get(f"/api/v2/workspaces/{self.work}/brands/{self.other_brand}/crm/accounts",headers=marketing).status_code,403)
+            self.assertEqual(self.post("/stages",{"request_id":str(uuid4()),"code":"forbidden","name":"Forbidden","lifecycle":"lead","outcome":"open","ordinal":0},marketing).status_code,403)
+        with psycopg.connect(self.owner) as conn:
+            with self.assertRaises(EligibilityError):
+                authorize_operational_source(conn,self.work,self.brand,"authorized_company_data","owner@example.test","test","test")
+
+    def test_02_account_contact_pipeline_and_handoff(self):
+        owner=self.login("owner"); sales=self.login("sales"); viewer=self.login("viewer")
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            self.assertEqual(len(self.get("/sources",owner).json()),1)
+            lead=self.stage(owner,"lead","lead","open",1); sql_stage=self.stage(owner,"sql","sql","open",2)
+            won=self.stage(owner,"won","customer","won",3)
+            acc={"request_id":str(uuid4()),"source_authorization_id":str(self.source),"name":"Structural account","domain":"example.test"}
+            res=self.post("/accounts",acc,owner); self.assertEqual(res.status_code,201,res.text); account=res.json()["id"]
+            self.assertEqual(self.post("/accounts",acc,owner).json()["id"],account)
+            changed={**acc,"name":"Updated structural account"}
+            self.assertEqual(self.client.put(self.root+"/accounts/"+account,json=changed,headers=owner).status_code,200)
+            duplicate={**acc,"request_id":str(uuid4())}
+            self.assertEqual(self.post("/accounts",duplicate,owner).status_code,409)
+            contact={"request_id":str(uuid4()),"source_authorization_id":str(self.source),"account_id":account,"name":"Structural contact","email":"probe@example.test"}
+            res=self.post("/contacts",contact,owner); self.assertEqual(res.status_code,201,res.text); contact_id=res.json()["id"]
+            self.assertEqual(len(self.get("/accounts",viewer).json()),1)
+            deal={"request_id":str(uuid4()),"source_authorization_id":str(self.source),"account_id":account,"contact_id":contact_id,
+                  "stage_id":lead,"currency":"EUR","expected_value_minor":100}
+            res=self.post("/opportunities",deal,owner); self.assertEqual(res.status_code,201,res.text); opportunity=res.json()["id"]
+            missing={**deal,"request_id":str(uuid4()),"stage_id":str(uuid4())}
+            self.assertEqual(self.post("/opportunities",missing,owner).status_code,404)
+            move={"request_id":str(uuid4()),"previous_stage_id":lead,"next_stage_id":sql_stage,"reason":"Structural review"}
+            res=self.post(f"/opportunities/{opportunity}/transition",move,owner); self.assertEqual(res.status_code,200,res.text)
+            self.assertEqual(res.json()["stage_id"],sql_stage)
+            self.assertEqual(self.post(f"/opportunities/{opportunity}/transition",move,owner).status_code,409)
+            request={"request_id":str(uuid4()),"assigned_to":str(self.members["sales"]),"team":"sales","sla_minutes":60}
+            res=self.post(f"/opportunities/{opportunity}/handoffs",request,owner); self.assertEqual(res.status_code,201,res.text); handoff=res.json()["id"]
+            self.assertEqual(self.post(f"/handoffs/{handoff}/decision",{"decision":"accepted","reason":"Structural acceptance"},self.login("marketing")).status_code,403)
+            res=self.post(f"/handoffs/{handoff}/decision",{"decision":"accepted","reason":"Structural acceptance"},sales)
+            self.assertEqual(res.status_code,200,res.text)
+            self.assertEqual(self.get("/opportunities",owner).json()[0]["owner_id"],str(self.members["sales"]))
+            close={"request_id":str(uuid4()),"previous_stage_id":sql_stage,"next_stage_id":won,"reason":"Structural closing","won_value_minor":100}
+            res=self.post(f"/opportunities/{opportunity}/transition",close,owner)
+            self.assertEqual(res.status_code,200,res.text); self.assertEqual(res.json()["outcome"],"won")
+            self.assertEqual(len(self.get("/history",owner).json()),2)
+            self.assertEqual(len(self.get("/activity",owner).json()),3)
+            self.assertEqual(len(self.get("/handoffs",owner).json()),1)
+            import_body={"request_id":str(uuid4()),"source_authorization_id":str(self.source),"file_id":"accounts",
+                         "file_sha256":TEST_INPUTS["accounts"]["sha256"]}
+            result=self.post("/imports/accounts",import_body,owner)
+            self.assertEqual(result.status_code,201,result.text)
+            self.assertEqual(result.json()["accepted_rows"],2)
+            self.assertEqual(self.post("/imports/accounts",import_body,owner).json()["id"],result.json()["id"])
+            self.assertEqual(self.post("/imports/accounts",{**import_body,"request_id":str(uuid4()),"file_sha256":"0"*64},owner).status_code,403)
+            invalid={**import_body,"request_id":str(uuid4()),"file_id":"invalid","file_sha256":TEST_INPUTS["invalid"]["sha256"]}
+            self.assertEqual(self.post("/imports/accounts",invalid,owner).status_code,409)
+            self.assertEqual(len(self.get("/accounts",owner).json()),3)
+            with psycopg.connect(self.owner) as conn:
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.import_jobs").fetchone()[0],1)
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.opportunities").fetchone()[0],1)
+                self.assertGreaterEqual(conn.execute("SELECT count(*) FROM stp.audit_events").fetchone()[0],9)
+                conn.execute("UPDATE stp.source_authorizations SET status='revoked' WHERE id=%s",(self.source,))
+            self.assertEqual(self.get("/sources",owner).json(),[])
+            self.assertEqual(self.post("/accounts",{**acc,"request_id":str(uuid4())},owner).status_code,403)
+
+
+if __name__=="__main__":
+    unittest.main()

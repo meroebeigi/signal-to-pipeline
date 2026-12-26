@@ -1,0 +1,76 @@
+{
+  "database": {
+    "engine": "PostgreSQL",
+    "version": "16.16",
+    "tables": 56,
+    "rls_tables": 47,
+    "policies": 111,
+    "row_counts": {
+      "source_catalog": 8,
+      "source_files": 26,
+      "feature_contracts": 4,
+      "organizations": 0,
+      "accounts": 0,
+      "auth_credentials": 0,
+      "auth_sessions": 0,
+      "workspaces": 0,
+      "brands": 0,
+      "contacts": 0,
+      "opportunities": 0,
+      "pipeline_stages": 0,
+      "handoffs": 0,
+      "import_jobs": 0,
+      "audit_events": 0
+    }
+  },
+  "migrations": [
+    {
+      "version": "001_initial_schema.sql",
+      "sha256": "9aa9fe3682862b36d579a6e069ab3221fd08e5bfe80f2ae4ec2d16da23317100"
+    },
+    {
+      "version": "002_seed_audited_catalog.sql",
+      "sha256": "05447f3c78767d7caa2c82b000df90684e666422f1794dfe67b7bd3ed5b626ec"
+    },
+    {
+      "version": "003_api_foundation.sql",
+      "sha256": "a4cdb56eae7a09665df3f24eb402148770dd3efef3f73c3c449ecd2520b1fa43"
+    },
+    {
+      "version": "004_auth_workspaces.sql",
+      "sha256": "0b4204766ab14fc563e0e43a6a8192cbf0d3d8ded49ef590feda5d991c37f9c9"
+    },
+    {
+      "version": "005_crm_pipeline.sql",
+      "sha256": "c2751de8f8732e170f397729fac7bfcf3dd8eba79e24e651db3d2c0889005863"
+    }
+  ],
+  "tests": {
+    "passed": 56,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "http_smoke": {
+    "/health/live": 200,
+    "/health/ready": 200,
+    "/api/v2/research/sources": 200,
+    "/api/v2/contracts/schema": 200,
+    "/docs": 200,
+    "/openapi.json": 200,
+    "/api/v2/auth/me": 401,
+    "/api/v2/workspaces": 401,
+    "POST /api/v2/auth/login (unknown user)": 401,
+    "GET CRM accounts (unauthenticated)": 401,
+    "/crm/": 200,
+    "/crm/app.js": 200,
+    "/crm/style.css": 200
+  },
+  "ready": {
+    "status": "ready",
+    "database": "postgresql",
+    "server_version": 160016,
+    "migration_count": 5
+  },
+  "catalog_rows": 8
+}

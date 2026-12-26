@@ -3,15 +3,15 @@
 **Project:** AI-powered B2B marketing automation and revenue intelligence  
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
-**Report status:** Working report, updated through Phase 3 Step 2<br>
-**Next milestone:** Phase 3, Step 3 — CRM and sales pipeline interfaces<br>
+**Report status:** Working report, updated through Phase 3 Step 3<br>
+**Next milestone:** Phase 3, Step 4 — Source-compatible predictive model integration<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
 ## Abstract
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. The remaining work integrates CRM workflows, marketing automation, revenue intelligence and deployment.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. The remaining work integrates predictive models, providers, automation, revenue intelligence and deployment.
 
 The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
@@ -50,7 +50,7 @@ See the [requirements and six-phase roadmap](signal-to-pipeline-v2-plan.md) and 
 |---|---|---|
 | 1. Scope and data architecture | Requirements, source audits, policy and database design | Completed |
 | 2. Machine learning and data science | Independent research models, analysis and explainability | Research milestones completed; outcome and operational prerequisites remain open |
-| 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database, API and authentication foundation complete |
+| 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database, API, authentication and CRM interface complete |
 | 4. AI automation | ICP, ABM, outreach approval, campaign feedback and visual workflows | Planned |
 | 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | Planned |
 | 6. Testing and deployment | Independent validation, authorized pilot, integration testing and deployment | Planned |
@@ -238,13 +238,13 @@ The Olist observed-win model's global attribution highlights contact month, land
 
 ## 5. Phase 3 — Core application
 
-**Status:** In progress. PostgreSQL, FastAPI, authentication and tenant access completed and verified locally.
+**Status:** In progress. PostgreSQL, FastAPI, authentication, tenant access and CRM interfaces completed and verified locally.
 
 | Step | Planned deliverable | Status |
 |---|---|---|
 | 1 | PostgreSQL deployment and FastAPI services | Completed |
 | 2 | Authentication, companies, workspaces, brands and permissions | Completed |
-| 3 | CRM and sales pipeline interfaces | Pending |
+| 3 | CRM and sales pipeline interfaces | Completed |
 | 4 | Source-compatible predictive model integration | Pending |
 | 5 | Apollo and Clay integrations | Pending |
 
@@ -287,6 +287,24 @@ Seven authentication and workspace API endpoints were added. Native integration 
 Tests cover password and session validation, lockout, expiry, logout, multi-company access, brand isolation, role capabilities, membership revocation, protected owner status and private credential storage. Live HTTP checks confirmed API readiness and rejection of unauthenticated workspace requests. Production identity recovery, TLS and edge throttling remain deployment prerequisites.
 
 **Evidence:** [Authentication and workspace methodology](phase-3-auth-workspaces.md) · [Native integration tests](../tests/test_auth_workspaces.py) · [Aggregate verification](../analysis/results/v2/auth-workspaces/verification.json).
+
+### Step 3. CRM and sales pipeline interfaces
+
+The authenticated CRM browser workspace connects directly to the scoped FastAPI and PostgreSQL services. It provides company and brand selection, accounts, contacts, configurable pipeline stages, opportunities and handoff review. It applies the existing operational source and command validation boundary. Pending or revoked sources cannot be used for new records, and roles restrict stage configuration and writes. The trusted operator can register independently approved real source authorizations and audited file metadata.
+
+The opportunity flow records each stage transition, activity and history transactionally. Sales and partnerships handoffs carry an assignee, team and SLA; accepting a handoff transfers ownership. Closed-won value must be provided explicitly and remains distinct from accounting revenue. Account/contact create requests use stable request IDs, and per-brand identity constraints prevent duplicates. The reviewed CSV importer validates the authorized file fingerprint, account columns and every row, and writes job/row evidence atomically. A malformed batch rolls back and repeating a successful job does not duplicate records.
+
+| Measured verification | Result |
+|---|---:|
+| Applied migrations | 5 |
+| Database tables / RLS-enabled tables | 56 / 47 |
+| Row-level policies | 111 |
+| Full regression suite | 56 passed, 0 skipped |
+| Active operational CRM records | 0 |
+
+Native tests exercised the complete CRM lifecycle, access denial, source revocation, duplicate prevention, handoff ownership transfer and verified CSV import replay/rollback in a disposable database. Live HTTP checks confirmed interface assets and protected API access. Real-company data authorization and broader provider imports remain prerequisites for operational use.
+
+**Evidence:** [CRM implementation and workflow report](phase-3-crm-pipeline.md) · [Native tests](../tests/test_crm.py) · [Aggregate verification](../analysis/results/v2/crm-pipeline/verification.json) · [CRM interface](../frontend/crm/).
 
 ### Remaining application steps
 
@@ -347,7 +365,7 @@ Record deployment environment, automated and manual test results, actual pilot o
 
 The work to date demonstrates a research pathway from provenance and feature eligibility to comparative model evaluation, explanations and a research UI. It has established practical experience with SQL-oriented data architecture, Python data preparation, machine learning and deep learning, time-aware and signature-disjoint evaluation, predictive ranking, forecasting, NLP and interpretable model reporting.
 
-The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The native database, API, authentication and workspace foundation has been verified. The next development step will integrate CRM and the sales pipeline with authenticated tenant scopes.
+The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The native database, API, authentication and workspace foundation has been verified. The CRM and sales pipeline have now been integrated with authenticated tenant scopes. The next development step will connect source-compatible predictive models to those interfaces.
 
 The final conclusion, evaluation against project objectives, implementation walkthrough and business impact discussion will be revised as the remaining phases are verified.
 
@@ -370,7 +388,8 @@ This is an append-only project log. The phase narratives above are revised as re
 | Documentation | Organized README, core values, product scope and six phases | [15f2d49](https://github.com/meroebeigi/signal-to-pipeline/commit/15f2d49) |
 | Living report | Consolidated Phase 1–2 evidence and established ongoing report maintenance | [89e5234](https://github.com/meroebeigi/signal-to-pipeline/commit/89e5234) |
 | Phase 3.1 | Deployed PostgreSQL and FastAPI foundation, verified 43 tests and six HTTP checks | [30aeb23](https://github.com/meroebeigi/signal-to-pipeline/commit/30aeb23) |
-| Phase 3.2 | Implemented authentication, workspace and brand permissions; verified 53 tests | [Verification evidence](../analysis/results/v2/auth-workspaces/verification.json) |
+| Phase 3.2 | Implemented authentication, workspace and brand permissions; verified 53 tests | [217809b](https://github.com/meroebeigi/signal-to-pipeline/commit/217809b) |
+| Phase 3.3 | Implemented CRM, sales pipeline and audited account CSV import; verified 56 tests | [Verification evidence](../analysis/results/v2/crm-pipeline/verification.json) |
 
 ## 12. Sources, technical evidence and reproduction
 
