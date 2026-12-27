@@ -121,7 +121,7 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 
 ### Phase 5 — Revenue intelligence
 
-- [ ] Build marketing and sales dashboards.
+- [x] Build marketing and sales dashboards with recorded KPI definitions, interactive charts and brand comparison. [Implementation and verification](phase-5-marketing-sales-dashboards.md).
 - [ ] Integrate churn alerts and revenue forecasts.
 - [ ] Add campaign optimization recommendations.
 - [ ] Implement source and model compatibility checks.

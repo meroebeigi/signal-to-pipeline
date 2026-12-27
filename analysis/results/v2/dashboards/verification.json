@@ -1,0 +1,11 @@
+{
+  "milestone": "5.1",
+  "regression_tests": {"passed": 94, "failed": 0, "skipped": 0},
+  "final_targeted_tests": {"dashboard_unit_passed": 4, "native_crm_passed": 9},
+  "frontend_javascript_syntax": "passed",
+  "local_http_smoke": {"readiness": 200, "crm": 200, "dashboard_javascript": 200, "unauthenticated_dashboard": 401},
+  "browser_ui_smoke": {"status": "passed", "browser": "headless Chrome", "data": "isolated structural aggregate responses", "checks": ["KPI currency formatting", "UTC period and market filters", "chart rendering", "existing Workflow Studio regression", "no browser errors"], "visualization": "structural-dashboard.png"},
+  "reference_case_eur_minor_units": {"booked_win": 150000, "net_cash": 90000, "open_pipeline_known": 80000, "observed_spend": 30000, "observed_cost_per_first_win": 30000, "closed_win_rate_pct": 50, "campaign_booked_return_proxy_pct": 400},
+  "native_crm": "Disposable PostgreSQL structural reference verified independent monetary grains, source eligibility, multi-currency filtering, first-touch attribution, market filter, authorized brand comparison, access denial and source revocation.",
+  "operational_prerequisites": "Authorized real company facts, actual accounting/campaign source coverage and eligible operational models; visualization is isolated test data, not business performance. No main operational records inserted."
+}

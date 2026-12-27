@@ -1,0 +1,239 @@
+{
+  "label": "STRUCTURAL CALCULATION REFERENCE \u2014 not customer performance",
+  "dashboard": {
+    "state": "observed",
+    "currency": "EUR",
+    "market": null,
+    "start": "2026-01-01",
+    "end": "2026-01-31",
+    "as_of": "2026-01-31 12:00:00+00:00",
+    "source_count": 1,
+    "available_markets": [
+      "DE",
+      "DK"
+    ],
+    "metrics": {
+      "new_accounts": 3,
+      "new_contacts": 0,
+      "new_customer_accounts": 1,
+      "created_opportunities": 3,
+      "open_opportunities": 1,
+      "open_known_value_count": 1,
+      "open_pipeline_minor": 80000,
+      "closed_won": 1,
+      "closed_lost": 1,
+      "win_rate_pct": 50.0,
+      "cohort_win_pct": 33.33,
+      "booked_won_minor": 150000,
+      "net_cash_minor": 90000,
+      "average_closed_days": 10.0,
+      "observed_spend_minor": 30000,
+      "spend_per_first_win_minor": 30000.0,
+      "velocity_minor_per_day": 7500.0,
+      "recorded_subscription_exits": 0,
+      "approved_abm_accounts": 1
+    },
+    "monthly": [
+      {
+        "month": "2026-01",
+        "booked_value_minor": 150000,
+        "net_cash_minor": 90000,
+        "wins": 1,
+        "new_accounts": 3
+      }
+    ],
+    "pipeline": [
+      {
+        "stage": "Lead",
+        "lifecycle": "lead",
+        "current_open": 1,
+        "cohort_reached": 2,
+        "cohort_reach_pct": 66.67
+      },
+      {
+        "stage": "Won",
+        "lifecycle": "customer",
+        "current_open": 0,
+        "cohort_reached": 1,
+        "cohort_reach_pct": 33.33
+      },
+      {
+        "stage": "Lost",
+        "lifecycle": "lost",
+        "current_open": 0,
+        "cohort_reached": 1,
+        "cohort_reach_pct": 33.33
+      }
+    ],
+    "acquisition_sources": [
+      {
+        "channel": "Unattributed",
+        "accounts": 2
+      },
+      {
+        "channel": "web",
+        "accounts": 1
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "Structural campaign",
+        "channel": "web",
+        "touchpoints": 2,
+        "accounts_touched": 1,
+        "first_touch_wins": 1,
+        "booked_value_minor": 150000,
+        "spend_minor": 30000,
+        "cost_partial": false,
+        "booked_return_pct": 400.0
+      }
+    ],
+    "partners": [
+      {
+        "name": "Structural partner",
+        "wins": 1,
+        "booked_minor": 150000
+      }
+    ],
+    "subscription_states": {
+      "paused": 1
+    },
+    "retention_priorities": {
+      "high": 1
+    },
+    "abm_targets": {
+      "approved": 1
+    },
+    "icp_fit": {
+      "High": 1
+    },
+    "coverage": {
+      "partially_overlapping_spend_rows": 0,
+      "market_spend_unavailable": false,
+      "unattributed_wins": 0,
+      "eligible_account_records": 3,
+      "cash_event_count": 2,
+      "observed_subscriptions": 1,
+      "cohort_history_unavailable": 0,
+      "first_touch_attributed_wins": 1
+    }
+  },
+  "market_dk": {
+    "state": "observed",
+    "currency": "EUR",
+    "market": "DK",
+    "start": "2026-01-01",
+    "end": "2026-01-31",
+    "as_of": "2026-01-31 12:00:00+00:00",
+    "source_count": 1,
+    "available_markets": [
+      "DE",
+      "DK"
+    ],
+    "metrics": {
+      "new_accounts": 2,
+      "new_contacts": 0,
+      "new_customer_accounts": 1,
+      "created_opportunities": 3,
+      "open_opportunities": 1,
+      "open_known_value_count": 1,
+      "open_pipeline_minor": 80000,
+      "closed_won": 1,
+      "closed_lost": 1,
+      "win_rate_pct": 50.0,
+      "cohort_win_pct": 33.33,
+      "booked_won_minor": 150000,
+      "net_cash_minor": 90000,
+      "average_closed_days": 10.0,
+      "observed_spend_minor": null,
+      "spend_per_first_win_minor": null,
+      "velocity_minor_per_day": 7500.0,
+      "recorded_subscription_exits": 0,
+      "approved_abm_accounts": 1
+    },
+    "monthly": [
+      {
+        "month": "2026-01",
+        "booked_value_minor": 150000,
+        "net_cash_minor": 90000,
+        "wins": 1,
+        "new_accounts": 2
+      }
+    ],
+    "pipeline": [
+      {
+        "stage": "Lead",
+        "lifecycle": "lead",
+        "current_open": 1,
+        "cohort_reached": 2,
+        "cohort_reach_pct": 66.67
+      },
+      {
+        "stage": "Won",
+        "lifecycle": "customer",
+        "current_open": 0,
+        "cohort_reached": 1,
+        "cohort_reach_pct": 33.33
+      },
+      {
+        "stage": "Lost",
+        "lifecycle": "lost",
+        "current_open": 0,
+        "cohort_reached": 1,
+        "cohort_reach_pct": 33.33
+      }
+    ],
+    "acquisition_sources": [
+      {
+        "channel": "Unattributed",
+        "accounts": 1
+      },
+      {
+        "channel": "web",
+        "accounts": 1
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "Structural campaign",
+        "channel": "web",
+        "touchpoints": 2,
+        "accounts_touched": 1,
+        "first_touch_wins": 1,
+        "booked_value_minor": 150000,
+        "spend_minor": null,
+        "cost_partial": false,
+        "booked_return_pct": null
+      }
+    ],
+    "partners": [
+      {
+        "name": "Structural partner",
+        "wins": 1,
+        "booked_minor": 150000
+      }
+    ],
+    "subscription_states": {
+      "paused": 1
+    },
+    "retention_priorities": {
+      "high": 1
+    },
+    "abm_targets": {
+      "approved": 1
+    },
+    "icp_fit": {
+      "High": 1
+    },
+    "coverage": {
+      "partially_overlapping_spend_rows": 0,
+      "market_spend_unavailable": true,
+      "unattributed_wins": 0,
+      "eligible_account_records": 2,
+      "cash_event_count": 2,
+      "observed_subscriptions": 1,
+      "cohort_history_unavailable": 0,
+      "first_touch_attributed_wins": 1
+    }
+  }
+}

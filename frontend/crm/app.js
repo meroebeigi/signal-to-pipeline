@@ -1,13 +1,13 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
-let token=null, workspaces=[], brands=[], work="", brand="", role="", tab="accounts", records={}, edit=null, more={};
+let token=null, workspaces=[], brands=[], work="", brand="", role="", tab="dashboard", records={}, edit=null, more={};
 const money=(n,c)=>n==null?"—":new Intl.NumberFormat("en",{style:"currency",currency:c}).format(n/100);
 const opt=(values,field="name",key="id")=>values.map(v=>`<option value="${esc(v[key])}">${esc(v[field])}</option>`).join("");
 const path=()=>`/api/v2/workspaces/${work}/brands/${brand}/crm`;
 async function api(url,method="GET",body){const headers={};if(token)headers.Authorization="Bearer "+token;if(body)headers["Content-Type"]="application/json";const r=await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined});if(!r.ok){const d=await r.json().catch(()=>({}));if(r.status===401&&token){signout();}throw Error(typeof d.detail==="string"?d.detail:"Check the submitted fields.");}return r.status===204?null:r.json()}
 function message(text,error=false){$("status").innerHTML=text?`<div class="notice ${error?"error":""}">${esc(text)}</div>`:""}
-function signout(){pendingClay=null;abmSelected=null;outreachContact=null;outreachRevision=null;outreachFollowup=null;retentionContact=null;retentionSubscription=null;resetWorkflow();token=null;workspaces=[];brands=[];records={};work="";brand="";$("workspace").hidden=true;$("login").hidden=false;$("login-form").reset()}
+function signout(){pendingClay=null;abmSelected=null;outreachContact=null;outreachRevision=null;outreachFollowup=null;retentionContact=null;retentionSubscription=null;resetWorkflow();resetDashboard();token=null;workspaces=[];brands=[];records={};work="";brand="";$("workspace").hidden=true;$("login").hidden=false;$("login-form").reset()}
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-error").textContent="";try{const d=Object.fromEntries(new FormData(e.target));token=(await api("/api/v2/auth/login","POST",d)).access_token;e.target.reset();const me=await api("/api/v2/auth/me");$("identity").textContent=me.email;workspaces=await api("/api/v2/workspaces");$("login").hidden=true;$("workspace").hidden=false;$("work-select").innerHTML=opt(workspaces.map(w=>({...w,name:w.organization_name+" / "+w.name})));await selectWork()}catch(e){$("login-error").textContent=e.message}});
 $("logout").addEventListener("click",async()=>{try{await api("/api/v2/auth/logout","POST")}finally{signout()}});
 $("work-select").addEventListener("change",selectWork);$("brand-select").addEventListener("change",selectBrand);
@@ -23,8 +23,9 @@ const input=(label,name,value="",type="text",extra="")=>`<label>${label}<input n
 const select=(label,name,options)=>`<label>${label}<select name="${name}" required>${options}</select></label>`;
 const empty=text=>`<div class="empty">${text}</div>`;
 const table=(heads,rows)=>rows.length?`<div class="table"><table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`:empty("No records in this brand.");
-function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={workflows:"Workflow Studio",retention:"Follow-up & retention",outreach:"Outreach & approval",abm:"AI ICP & ABM",prospects:"Prospect discovery",accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
+function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={dashboard:"Revenue intelligence",workflows:"Workflow Studio",retention:"Follow-up & retention",outreach:"Outreach & approval",abm:"AI ICP & ABM",prospects:"Prospect discovery",accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
 if(!brand){$("body").innerHTML=empty("No authorized operational brands are available. Ask the workspace operator to provision access.");return}
+if(tab==="dashboard"){renderDashboard();return}
 if(tab==="workflows"){renderWorkflow();return}
 if(tab==="retention"){renderRetention();return}
 if(tab==="outreach"){renderOutreach();return}
@@ -54,7 +55,7 @@ else if(f.id==="opportunity-form"){url+="/opportunities";body.currency=brands.fi
 else if(f.dataset.transition)url+=`/opportunities/${f.dataset.transition}/transition`;
 else if(f.dataset.handoff)url+=`/opportunities/${f.dataset.handoff}/handoffs`;
 else if(f.dataset.decision){url+=`/handoffs/${f.dataset.decision}/decision`;delete body.request_id}
-else if(f.dataset.workflowForm){return workflowSubmit(f,body)} else if(f.dataset.retentionForm){return retentionSubmit(f,body)} else if(f.dataset.outreachForm){return outreachSubmit(f,body)} else if(f.dataset.abmForm){return abmSubmit(f,body)} else if(f.dataset.providerForm){return providerSubmit(f,body)} else return;
+else if(f.dataset.dashboardForm){return dashboardSubmit(f,body)} else if(f.dataset.workflowForm){return workflowSubmit(f,body)} else if(f.dataset.retentionForm){return retentionSubmit(f,body)} else if(f.dataset.outreachForm){return outreachSubmit(f,body)} else if(f.dataset.abmForm){return abmSubmit(f,body)} else if(f.dataset.providerForm){return providerSubmit(f,body)} else return;
 try{await api(url,method,body);edit=null;await refresh();message("Saved.")}catch(e){message(e.message,true)}});
 
 const integrationPath=()=>path().replace(/\/crm$/, "/integrations");

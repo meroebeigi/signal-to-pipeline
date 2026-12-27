@@ -3,15 +3,15 @@
 **Project:** AI-powered B2B marketing automation and revenue intelligence  
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
-**Report status:** Working report, updated through Phase 4 Step 4<br>
-**Next milestone:** Phase 5, Step 1 — marketing and sales dashboards<br>
+**Report status:** Working report, updated through Phase 5 Step 1<br>
+**Next milestone:** Phase 5, Step 2 — churn alerts and forecasts<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
 ## Abstract
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Step 3 implemented evidence-backed follow-up and descriptive customer retention recommendations with reviewed internal tasks. Step 4 implemented a visual workflow editor, validated AI graph generation, version review and side-effect-free run traces. Subsequent work develops revenue intelligence and deployment. Campaign activity can be recorded through authorized inputs.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Step 3 implemented evidence-backed follow-up and descriptive customer retention recommendations with reviewed internal tasks. Step 4 implemented a visual workflow editor, validated AI graph generation, version review and side-effect-free run traces. Phase 5 Step 1 implements revenue intelligence dashboards over eligible operational facts. Subsequent work develops churn alerts, forecasts, campaign optimization and deployment. Campaign activity can be recorded through authorized inputs.
 
 The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
@@ -52,7 +52,7 @@ See the [requirements and six-phase roadmap](signal-to-pipeline-v2-plan.md) and 
 | 2. Machine learning and data science | Independent research models, analysis and explainability | Research milestones completed; outcome and operational prerequisites remain open |
 | 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database, API, authentication, CRM and research model integration complete |
 | 4. AI automation | ICP, ABM, outreach approval, follow-up, retention and visual workflows | Completed locally |
-| 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | Planned |
+| 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | In progress |
 | 6. Testing and deployment | Independent validation, authorized pilot, integration testing and deployment | Planned |
 
 Research benchmarks are evaluated independently within their original source, target and observation-window context. The project requires traceable data, appropriate held-out evaluation and documented limitations. Synthetic customer records, generated training examples and fabricated outcomes are excluded.
@@ -389,16 +389,26 @@ Report evidence-backed recommendations, approval checks, provider events, retry 
 
 ## 7. Phase 5 — Revenue intelligence
 
-**Status:** Planned.
+**Status:** In progress. Marketing and sales dashboards implemented and verified on isolated structural evidence.
 
 | Step | Planned deliverable | Status |
 |---|---|---|
-| 1 | Marketing and sales dashboards | Pending |
+| 1 | Marketing and sales dashboards | Completed for implementation, reference KPI verification and interactive visualization; actual authorized business performance pending |
 | 2 | Churn alerts and forecasts | Pending |
 | 3 | Campaign optimization recommendations | Pending |
 | 4 | End-to-end source and model compatibility checks | Pending |
 
-Record KPI definitions, measured dashboard results, data lineage, limitations, forecast accuracy and business validation evidence.
+### Step 1. Marketing and sales dashboards
+
+The authenticated CRM Revenue intelligence screen provides UTC-date, currency, market and accessible-brand filters. The reporting API independently validates operational sources and related business records before calculating marketing and sales KPIs. Open pipeline and current customer/ABM state are reported as current snapshots. Period acquisition, booked opportunities, cash payments/refunds, win rate, cohort conversion, cycle duration and estimated velocity use the defined recorded fact grain. Campaign touch counts, explicitly linked first-touch opportunity/campaign/partner attribution, contained spend and qualified observed cost and booked-return proxies are shown independently, avoiding touchpoint/payment fan-out. Incomplete cost intervals, absent market allocation, unobserved values and missing evidence return coverage flags or unavailable values. Current subscription states and descriptive retention priorities reuse the reviewed existing application rules; no operational churn probability is fabricated.
+
+The isolated arithmetic reference verifies EUR 1,500 booked value, EUR 900 net cash, EUR 800 known open pipeline, 50% closed win rate, EUR 300 observed spend, EUR 300 observed cost per first-won account and 400% booked-return proxy. These are structural calculation checks, not business outcomes. Native disposable PostgreSQL tests verify actual database aggregation, exact results, currency and market filtering, authorized brand comparison, access denial and source revocation. The visual dashboard includes KPI cards, monthly charts, sales stages, acquisition channels, campaign/partner attribution, ABM, subscription, retention and evidence coverage. All 94 regression tests passed without skips; the final targeted KPI/native CRM tests and headless Chrome dashboard and workflow UI checks also passed.
+
+**Evidence:** [Implementation, KPI definitions and visualization](phase-5-marketing-sales-dashboards.md) · [Structural reference aggregate](../analysis/results/v2/dashboards/structural_reference.json) · [Unit tests](../tests/test_dashboard.py) · [Native CRM tests](../tests/test_crm.py) · [Browser verification](../tests/verify_dashboard_ui.cjs) · [Aggregate verification](../analysis/results/v2/dashboards/verification.json). Actual company data authorization, complete cost and attribution coverage and observed business outcomes remain pilot prerequisites.
+
+### Remaining revenue intelligence steps
+
+Record forecast accuracy, campaign recommendations and business validation evidence as later milestones are implemented.
 
 ## 8. Phase 6 — Testing and deployment
 
@@ -460,6 +470,7 @@ This is an append-only project log. The phase narratives above are revised as re
 | Phase 4 plan revision | Removed the planned external campaign delivery integration; renumbered follow-up and workflow editor milestones | [Updated roadmap](signal-to-pipeline-v2-plan.md) |
 | Phase 4.3 | Implemented evidence-backed follow-up and reviewed retention recommendations; both bounded live AI tests verified; 84 regression tests passed | [Implementation and verification](phase-4-followup-retention.md) |
 | Phase 4.4 | Implemented visual Workflow Studio, AI graph generation, reviewed definitions and side-effect-free dry-run traces; live AI graph verified; 89 regression tests and browser smoke passed | [Implementation and verification](phase-4-visual-workflow-studio.md) |
+| Phase 5.1 | Implemented scoped marketing and sales KPI dashboards, charts and brand comparison; verified structural reference calculations; 94 regression tests and browser checks passed | [Implementation and verification](phase-5-marketing-sales-dashboards.md) |
 
 ## 12. Sources, technical evidence and reproduction
 

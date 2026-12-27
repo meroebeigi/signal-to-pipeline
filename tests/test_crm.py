@@ -399,6 +399,55 @@ class CRMIntegrationTests(unittest.TestCase):
                 for table in ("tasks","outreach_drafts","outreach_dispatches"):
                     self.assertEqual(conn.execute(sql.SQL("SELECT count(*) FROM stp.{} WHERE workspace_id=%s AND brand_id=%s").format(sql.Identifier(table)),(self.work,brand)).fetchone()[0],0)
 
+    def test_00_revenue_dashboard(self):
+        from datetime import datetime,timezone,timedelta
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            now=datetime.now(timezone.utc);start=(now-timedelta(days=30)).date();end=now.date()
+            with psycopg.connect(self.owner) as conn:
+                brand=create_brand(conn,self.work,"Dashboard structural","EUR")
+                grant_membership(conn,self.work,"viewer@example.test","viewer",[self.brand,brand])
+                source=authorize_operational_source(conn,self.work,brand,TEST_SOURCE,"owner@example.test","reporting test","isolated test")
+                lead=conn.execute("INSERT INTO stp.pipeline_stages(workspace_id,brand_id,code,name,lifecycle,outcome,ordinal) VALUES (%s,%s,'lead','Lead','lead','open',1) RETURNING id",(self.work,brand)).fetchone()[0]
+                won=conn.execute("INSERT INTO stp.pipeline_stages(workspace_id,brand_id,code,name,lifecycle,outcome,ordinal) VALUES (%s,%s,'won','Won','customer','won',2) RETURNING id",(self.work,brand)).fetchone()[0]
+                lost=conn.execute("INSERT INTO stp.pipeline_stages(workspace_id,brand_id,code,name,lifecycle,outcome,ordinal) VALUES (%s,%s,'lost','Lost','lost','lost',3) RETURNING id",(self.work,brand)).fetchone()[0]
+                accounts=[]
+                for name,market in (("A","DK"),("B","DE"),("C","DK")):
+                    accounts.append(conn.execute("INSERT INTO stp.accounts(workspace_id,brand_id,source_authorization_id,name,country_code,created_at) VALUES (%s,%s,%s,%s,%s,%s) RETURNING id",(self.work,brand,source,name,market,now-timedelta(days=25))).fetchone()[0])
+                a,b,c=accounts
+                campaign=conn.execute("INSERT INTO stp.campaigns(workspace_id,brand_id,source_authorization_id,name,channel) VALUES (%s,%s,%s,'Structural campaign','web') RETURNING id",(self.work,brand,source)).fetchone()[0]
+                partner=conn.execute("INSERT INTO stp.partners(workspace_id,brand_id,source_authorization_id,name) VALUES (%s,%s,%s,'Structural partner') RETURNING id",(self.work,brand,source)).fetchone()[0]
+                touch=conn.execute("INSERT INTO stp.touchpoints(workspace_id,brand_id,source_authorization_id,account_id,campaign_id,partner_id,external_key,channel,occurred_at) VALUES (%s,%s,%s,%s,%s,%s,'touch-1','web',%s) RETURNING id",(self.work,brand,source,a,campaign,partner,now-timedelta(days=24))).fetchone()[0]
+                conn.execute("INSERT INTO stp.touchpoints(workspace_id,brand_id,source_authorization_id,account_id,campaign_id,external_key,channel,occurred_at) VALUES (%s,%s,%s,%s,%s,'touch-2','web',%s)",(self.work,brand,source,a,campaign,now-timedelta(days=23)))
+                ids=[]
+                for account,stage,outcome,currency,expected,value,first in ((a,won,"won","EUR",150000,150000,touch),(c,lost,"lost","EUR",40000,None,None),(c,lead,"open","EUR",80000,None,None),(b,won,"won","USD",90000,90000,None)):
+                    ids.append(conn.execute("""INSERT INTO stp.opportunities(workspace_id,brand_id,account_id,source_authorization_id,stage_id,outcome,currency,expected_value_minor,won_value_minor,created_at,closed_at,first_touch_id)
+                        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",(self.work,brand,account,source,stage,outcome,currency,expected,value,now-timedelta(days=20),now-timedelta(days=10) if outcome!="open" else None,first)).fetchone()[0])
+                for kind,amount,ext in (("payment",100000,"payment"),("refund",10000,"refund"),("invoice",150000,"invoice")):
+                    conn.execute("INSERT INTO stp.revenue_events(workspace_id,brand_id,account_id,opportunity_id,source_authorization_id,external_key,kind,amount_minor,currency,occurred_at,evidence_ref) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,'EUR',%s,'structural')",(self.work,brand,a,ids[0],source,ext,kind,amount,now-timedelta(days=5)))
+                conn.execute("INSERT INTO stp.campaign_spend(workspace_id,brand_id,campaign_id,source_authorization_id,external_key,period_start,period_end,amount_minor,currency) VALUES (%s,%s,%s,%s,'cost-1',%s,%s,30000,'EUR')",(self.work,brand,campaign,source,start,end))
+            root=f"/api/v2/workspaces/{self.work}/brands/{brand}/dashboard"
+            query=f"?start={start}&end={end}&currency=EUR"; viewer=self.login("viewer")
+            self.assertEqual(self.client.get(root+query).status_code,401)
+            result=self.client.get(root+query,headers=viewer)
+            self.assertEqual(result.status_code,200,result.text)
+            m=result.json()["metrics"]
+            self.assertEqual((m["booked_won_minor"],m["net_cash_minor"],m["open_pipeline_minor"]),(150000,90000,80000))
+            self.assertEqual((m["win_rate_pct"],m["spend_per_first_win_minor"],m["velocity_minor_per_day"]),(50,30000,7500))
+            self.assertEqual(result.json()["campaigns"][0]["accounts_touched"],1)
+            self.assertEqual(result.json()["campaigns"][0]["booked_return_pct"],400)
+            self.assertEqual(result.json()["partners"][0]["wins"],1)
+            dk=self.client.get(root+query+"&market=DK",headers=viewer).json()
+            self.assertEqual(dk["metrics"]["new_accounts"],2);self.assertIsNone(dk["metrics"]["observed_spend_minor"])
+            compare=self.client.get(f"/api/v2/workspaces/{self.work}/dashboard/brands"+query,headers=viewer)
+            self.assertEqual(compare.status_code,200,compare.text)
+            self.assertEqual({x["id"] for x in compare.json()},{str(self.brand),str(brand)})
+            self.assertEqual(self.client.get(f"/api/v2/workspaces/{self.work}/brands/{self.other_brand}/dashboard"+query,headers=viewer).status_code,403)
+            with psycopg.connect(self.owner) as conn:
+                conn.execute("UPDATE stp.source_authorizations SET status='revoked' WHERE id=%s",(source,))
+            revoked=self.client.get(root+query,headers=viewer).json()
+            self.assertEqual(revoked["state"],"awaiting_source")
+            self.assertIsNone(revoked["metrics"]["booked_won_minor"])
+
     def login(self,role):
         result=self.client.post("/api/v2/auth/login",json={"email":f"{role}@example.test","password":PW})
         self.assertEqual(result.status_code,200)
