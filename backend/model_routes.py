@@ -82,11 +82,23 @@ def independent_evidence(card):
         return {"status":"verification_required","metrics":[]}
     return {"status":"compatible independent cohort pending","metrics":[]}
 
+def public_platform_evidence(card):
+    """Report source-native aggregate evidence for the authorized experiment."""
+    root=models.ROOT
+    try:
+        report=json.loads((root/"analysis/results/v2/public-platform-evaluation/results.json").read_text(encoding="utf-8"))
+        digest=hashlib.sha256((root/"data/dataset-registry-v2.json").read_bytes()).hexdigest()
+        if report["registry_sha256"]!=digest:
+            return None
+        return report["sources"].get(card["source_id"])
+    except (OSError,ValueError,KeyError,TypeError):
+        return None
+
 def describe(card,grants):
     keys=("id","title","source_id","source_url","license","contract_id","target","status","version",
           "features","split_policy","selected_model","partition","metrics","limitations")
     return {**{k:card.get(k) for k in keys},
-            "authorization_ids":[a["id"] for a in grants],"independent_validation":independent_evidence(card),
+            "authorization_ids":[a["id"] for a in grants],"independent_validation":independent_evidence(card),"public_platform_evaluation":public_platform_evidence(card),
             "models":models.candidates(card),
             "default_model":models.selected(card) if card["status"]=="evaluated" else None,
             "explanations":[{k:x[k] for k in ("id","model","method","scope","rows","max_additivity_error")} for x in card["explanations"]]}

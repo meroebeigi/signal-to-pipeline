@@ -44,7 +44,7 @@ These are product scope areas. Model Lab exists as a research prototype. The Fas
 | 3 | Core application | Completed locally; operational source approval pending |
 | 4 | AI automation | Completed locally — ICP, ABM, outreach, retention and Workflow Studio |
 | 5 | Revenue intelligence | Implemented — dashboards, churn alerts, forecasting scenarios, campaign optimization and compatibility monitoring |
-| 6 | Testing and deployment | In progress — independent validation study completed for eligible tasks |
+| 6 | Testing and deployment | In progress — independent validation and public dataset platform evaluation completed for eligible tasks |
 
 ### Phase 1 — Scope and data architecture
 
@@ -138,7 +138,7 @@ These results describe different historical outcomes and evaluation designs. Ope
 ### Phase 6 — Testing and deployment (in progress)
 
 - [x] Conduct independent real-data validation study, document transfer failures and outstanding model-specific compatibility requirements. [Implementation and results](docs/phase-6-independent-validation.md).
-- [ ] Conduct authorized B2B company pilots.
+- [x] Conduct public business dataset platform evaluation in source-authorized benchmark workspaces. [Implementation and limitations](docs/phase-6-public-platform-evaluation.md). Actual company pilots remain future validation.
 - [ ] Test permissions, integrations and workflow safeguards.
 - [ ] Deploy the application and prepare portfolio documentation.
 

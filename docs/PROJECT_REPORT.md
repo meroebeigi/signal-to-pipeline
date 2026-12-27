@@ -3,15 +3,15 @@
 **Project:** AI-powered B2B marketing automation and revenue intelligence  
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
-**Report status:** Working report, updated through Phase 6 Step 1<br>
-**Next milestone:** Phase 6, Step 2 — authorized B2B company pilots<br>
+**Report status:** Working report, updated through Phase 6 Step 2<br>
+**Next milestone:** Phase 6, Step 3 — permission, integration and workflow testing<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
 ## Abstract
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Step 3 implemented evidence-backed follow-up and descriptive customer retention recommendations with reviewed internal tasks. Step 4 implemented a visual workflow editor, validated AI graph generation, version review and side-effect-free run traces. Phase 5 Step 1 implements revenue intelligence dashboards over eligible operational facts. Step 2 implemented evidence-based observed customer alerts and transparent recorded-value scenarios with historical research links. Step 3 implemented evidence-constrained campaign analysis, AI optimization recommendations and reviewed campaign-level internal tasks. Phase 5 Step 4 implemented source and model compatibility auditing and brand-scoped lineage monitoring. Phase 6 Step 1 evaluated frozen SMS models on independent YouTube spam and reproduced RFM and forecasting methods on UCI Online Retail. Subsequent work develops authorized pilot validation and deployment. Campaign activity can be recorded through authorized inputs.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Step 3 implemented evidence-backed follow-up and descriptive customer retention recommendations with reviewed internal tasks. Step 4 implemented a visual workflow editor, validated AI graph generation, version review and side-effect-free run traces. Phase 5 Step 1 implements revenue intelligence dashboards over eligible operational facts. Step 2 implemented evidence-based observed customer alerts and transparent recorded-value scenarios with historical research links. Step 3 implemented evidence-constrained campaign analysis, AI optimization recommendations and reviewed campaign-level internal tasks. Phase 5 Step 4 implemented source and model compatibility auditing and brand-scoped lineage monitoring. Phase 6 Step 1 evaluated frozen SMS models on independent YouTube spam and reproduced RFM and forecasting methods on UCI Online Retail. Phase 6 Step 2 evaluates the platform with audited public datasets and authenticated benchmark workspaces because company pilot access is unavailable. Subsequent work develops integration verification and deployment. Campaign activity can be recorded through authorized inputs.
 
 The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
@@ -53,7 +53,7 @@ See the [requirements and six-phase roadmap](signal-to-pipeline-v2-plan.md) and 
 | 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database, API, authentication, CRM and research model integration complete |
 | 4. AI automation | ICP, ABM, outreach approval, follow-up, retention and visual workflows | Completed locally |
 | 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | Implemented; pilot validation pending |
-| 6. Testing and deployment | Independent validation, authorized pilot, integration testing and deployment | In progress |
+| 6. Testing and deployment | Independent validation, public business dataset evaluation, integration testing and deployment | In progress |
 
 Research benchmarks are evaluated independently within their original source, target and observation-window context. The project requires traceable data, appropriate held-out evaluation and documented limitations. Synthetic customer records, generated training examples and fabricated outcomes are excluded.
 
@@ -436,12 +436,12 @@ Record forecast accuracy, campaign recommendations and business validation evide
 
 ## 8. Phase 6 — Testing and deployment
 
-**Status:** Independent research evaluation completed for eligible selected tasks; remaining experiment-specific external validation and company pilots pending.
+**Status:** Independent research and public business dataset platform evaluation completed for eligible tasks; remaining model-specific external validation and actual company pilots pending.
 
 | Step | Planned deliverable | Status |
 |---|---|---|
 | 1 | Independent eligible real-data evaluation | Study completed for eligible tasks; remaining contracts documented |
-| 2 | Authorized B2B company pilots | Pending |
+| 2 | Public business dataset platform evaluation (revised) | Completed in benchmark mode; actual company pilot pending |
 | 3 | Permission, integration and workflow testing | Pending |
 | 4 | Application deployment and portfolio documentation | Pending |
 
@@ -453,7 +453,14 @@ Online Retail provides independent GBP transaction data. Source-native reproduct
 
 **Evidence:** [Independent evaluation study and coverage matrix](phase-6-independent-validation.md) · [Measured results](../analysis/results/v2/independent-validation/results.json) · [Validation registry](../data/validation-registry-v1.json).
 
-Record deployment environment, automated and manual test results, actual pilot outcomes, usability feedback and remaining limitations. The final project conclusion will be written after these results are available.
+### Step 2. Public business dataset platform evaluation
+
+The project revised the original company pilot milestone because no participating B2B company is available. The approved alternative evaluates source-native research records from Olist Marketing Funnel and E-commerce, UCI Bank Marketing, Online Shoppers, Iranian Churn and Online Retail. The separate historical contexts are preserved. Guarded ingestion computes 8,000 seller leads with 690 90-day recorded links, 99,441 marketplace orders, 45,211 bank campaign observations with 5,289 responses, 12,330 shopper sessions with 1,908 purchases, 3,150 telecom observations with 495 churn labels, and 530,104 positive retail sale lines. These are published historical observations and cannot establish actual business impact.
+
+A disposable native PostgreSQL test exercises five benchmark workspaces, nine source-authorized research predictions, corresponding evaluation charts, idempotent retry, isolated prediction history and cross-source/revoked-source denials. All six attempted operational source registrations are denied. The operational CRM rejects a benchmark grant; its dashboard reports awaiting source with unavailable KPIs. There are zero operational accounts, predictions and outreach dispatches. The Model Lab displays verified source-native aggregates. All 111 regression tests and the browser verification passed. Existing operational modules are tested structurally; company-specific personalization, consent, real workflow efficiency, user satisfaction and causal revenue/retention improvements remain unmeasured.
+
+**Evidence:** [Public dataset platform evaluation and limitations](phase-6-public-platform-evaluation.md) · [Measured aggregates](../analysis/results/v2/public-platform-evaluation/results.json) · [Native platform checks](../analysis/results/v2/public-platform-evaluation/platform-verification.json).
+Record deployment environment, automated and manual test results, usability feedback and remaining limitations; actual company pilot outcomes remain future evidence. The final project conclusion will be written after these results are available.
 
 ## 9. Current limitations and research questions
 
@@ -509,6 +516,8 @@ This is an append-only project log. The phase narratives above are revised as re
 | Phase 5.4 | Implemented source and model compatibility verification and authenticated monitoring; 26 files, 10 contracts, 11 evaluated experiments and 63 evidence references verified with zero audit failures; 106 regression tests and browser checks passed | [Implementation and verification](phase-5-source-model-compatibility.md) |
 
 | Phase 6.1 | Independently evaluated frozen SMS classifiers and reproduced retail RFM and forecasting methods; recorded transfer degradation and remaining model compatibility limits; 109 regression tests and seven targeted tests passed | [Independent validation study](phase-6-independent-validation.md) |
+
+| Phase 6.2 | Revised company pilot to public-source evaluation; verified six datasets, five benchmark workspaces, nine source-authorized research predictions and all six operational source denials; 111 regression tests and browser check passed | [Evaluation and limitations](phase-6-public-platform-evaluation.md) |
 
 ## 12. Sources, technical evidence and reproduction
 

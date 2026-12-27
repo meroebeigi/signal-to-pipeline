@@ -1,0 +1,110 @@
+{
+  "sources": [
+    {
+      "source_id": "olist_funnel",
+      "experiments": [
+        {
+          "experiment_id": "olist_observed_win",
+          "model": "logistic",
+          "chart": 200,
+          "prediction": 201,
+          "idempotent_replay": true
+        }
+      ],
+      "history_count": 1,
+      "foreign_source_chart_denied": true
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "experiments": [
+        {
+          "experiment_id": "olist_seller_segments",
+          "model": "kmeans",
+          "chart": 200,
+          "prediction": 201,
+          "idempotent_replay": true
+        },
+        {
+          "experiment_id": "olist_customer_segments",
+          "model": "kmeans",
+          "chart": 200,
+          "prediction": 201,
+          "idempotent_replay": true
+        },
+        {
+          "experiment_id": "olist_forecast",
+          "model": "holt_winters",
+          "chart": 200,
+          "prediction": 201,
+          "idempotent_replay": true
+        }
+      ],
+      "history_count": 3,
+      "foreign_source_chart_denied": true
+    },
+    {
+      "source_id": "uci_bank_marketing",
+      "experiments": [
+        {
+          "experiment_id": "bank_pre_contact",
+          "model": "pytorch_mlp",
+          "chart": 200,
+          "prediction": 201,
+          "idempotent_replay": true
+        },
+        {
+          "experiment_id": "bank_history_only",
+          "model": "smoothed_rule",
+          "chart": 200,
+          "prediction": 201,
+          "idempotent_replay": true
+        }
+      ],
+      "history_count": 2,
+      "foreign_source_chart_denied": true
+    },
+    {
+      "source_id": "uci_online_shoppers",
+      "experiments": [
+        {
+          "experiment_id": "shoppers_arrival",
+          "model": "logistic",
+          "chart": 200,
+          "prediction": 201,
+          "idempotent_replay": true
+        },
+        {
+          "experiment_id": "shoppers_session_summary",
+          "model": "xgboost",
+          "chart": 200,
+          "prediction": 201,
+          "idempotent_replay": true
+        }
+      ],
+      "history_count": 2,
+      "foreign_source_chart_denied": true
+    },
+    {
+      "source_id": "uci_iranian_churn",
+      "experiments": [
+        {
+          "experiment_id": "iranian",
+          "model": "random_forest",
+          "chart": 200,
+          "prediction": 201,
+          "idempotent_replay": true
+        }
+      ],
+      "history_count": 1,
+      "foreign_source_chart_denied": true
+    }
+  ],
+  "operational_grants_denied": 6,
+  "operational_predictions": 0,
+  "crm_research_grant_denied": true,
+  "operational_dashboard_state": "awaiting_source",
+  "revoked_source_history_withheld": true,
+  "research_prediction_runs": 9,
+  "operational_accounts": 0,
+  "outreach_dispatches": 0
+}

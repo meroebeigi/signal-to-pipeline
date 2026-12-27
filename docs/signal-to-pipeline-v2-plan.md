@@ -129,7 +129,7 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 ### Phase 6 — Testing and deployment
 
 - [x] Conduct independent eligible real-data evaluation and document incompatible or pending model populations. [Results](phase-6-independent-validation.md).
-- [ ] Conduct authorized B2B company pilots.
+- [x] Evaluate the platform on audited public business datasets in benchmark mode. [Results and limitations](phase-6-public-platform-evaluation.md). Authorized company pilot validation remains outside the completed benchmark milestone.
 - [ ] Test permissions, integrations and workflow safeguards.
 - [ ] Deploy application and prepare portfolio documentation.
 

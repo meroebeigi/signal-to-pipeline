@@ -1,0 +1,8 @@
+{
+  "public_dataset_evaluation": "passed",
+  "native_benchmark_api_evaluation": "passed",
+  "full_native_regression": {"passed": 111, "failed": 0, "skipped": 0},
+  "model_lab_browser": "passed",
+  "model_lab_javascript_syntax": "passed",
+  "actual_company_pilot": "unavailable"
+}

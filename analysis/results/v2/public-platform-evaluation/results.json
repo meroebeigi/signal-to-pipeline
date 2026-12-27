@@ -1,0 +1,78 @@
+{
+  "evaluated_at": "2026-12-27T15:48:21.778022+00:00",
+  "registry_sha256": "08c027ede1c550fd79b8bfb6fea5f1f8e5d50e9ddf9b6dbfc3f91abd88a9df0c",
+  "validation_registry_sha256": "7a5591969b5fc253159fc65402582cc551e4160863322a7cd82545be01bafeef",
+  "sources": {
+    "olist_funnel": {
+      "scope": "Historical seller acquisition",
+      "metrics": {
+        "leads": 8000,
+        "linked_deals": 842,
+        "recorded_win_within_90_days": 690,
+        "unlinked_leads": 7158,
+        "recorded_link_rate": 0.08625
+      },
+      "limitations": "Unlinked lead dispositions are unknown; recorded-link rate is not a true conversion rate.",
+      "operational_access": "denied"
+    },
+    "olist_ecommerce": {
+      "scope": "Historical marketplace orders",
+      "metrics": {
+        "orders": 99441,
+        "orders_with_items": 98666,
+        "item_rows": 112650,
+        "recorded_item_value_brl": 13591643.7,
+        "order_item_coverage": 0.9922064339658692
+      },
+      "limitations": "Item prices include the recorded order statuses; cash, net revenue, cost and attribution are unavailable.",
+      "operational_access": "denied"
+    },
+    "uci_bank_marketing": {
+      "scope": "Historical bank campaign",
+      "metrics": {
+        "observations": 45211,
+        "deposit_responses": 5289,
+        "observed_positive_rate": 0.11698480458295547,
+        "feature_columns": 11
+      },
+      "limitations": "Campaign response is observed; no cost, causal lift or permission.",
+      "operational_access": "denied"
+    },
+    "uci_online_shoppers": {
+      "scope": "Historical e-commerce sessions",
+      "metrics": {
+        "observations": 12330,
+        "purchase_sessions": 1908,
+        "observed_positive_rate": 0.15474452554744525,
+        "feature_columns": 8
+      },
+      "limitations": "Session purchase is not a person-level conversion or recorded revenue.",
+      "operational_access": "denied"
+    },
+    "uci_iranian_churn": {
+      "scope": "Historical telecom cohort",
+      "metrics": {
+        "observations": 3150,
+        "month12_churn": 495,
+        "observed_positive_rate": 0.15714285714285714,
+        "feature_columns": 9
+      },
+      "limitations": "Observed churn label is not an operational alert or retention result.",
+      "operational_access": "denied"
+    },
+    "uci_online_retail": {
+      "scope": "Historical UK retailer",
+      "metrics": {
+        "transaction_lines": 541909,
+        "positive_sale_lines": 530104,
+        "positive_invoices": 19960,
+        "identified_customers": 4338,
+        "recorded_positive_value_gbp": 10666684.544,
+        "missing_customer_rows": 132220
+      },
+      "limitations": "No unique line ID; positive item value excludes refunds and is not net cash or accounting revenue.",
+      "operational_access": "denied"
+    }
+  },
+  "scope": "research benchmark only"
+}
