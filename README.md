@@ -128,12 +128,12 @@ These results describe different historical outcomes and evaluation designs. Ope
 - [x] Develop evidence-backed AI follow-up drafts and retention recommendations, with reviewed internal tasks. [Implementation and verification](docs/phase-4-followup-retention.md).
 - [x] Build the AI-powered visual workflow editor with versioned definitions, review and dry-run traces. [Implementation and verification](docs/phase-4-visual-workflow-studio.md).
 
-### Phase 5 — Revenue intelligence (in progress)
+### Phase 5 — Revenue intelligence (implemented)
 
 - [x] Build authenticated marketing and sales dashboards with interactive filters, charts and brand-level comparisons. [Implementation and verification](docs/phase-5-marketing-sales-dashboards.md).
 - [x] Integrate observed churn alerts, recorded-value forecasting scenarios and historical Model Lab links. [Implementation and verification](docs/phase-5-churn-forecast-intelligence.md).
 - [x] Add evidence-constrained campaign optimization recommendations, audience comparison and human-reviewed internal tasks. [Implementation and verification](docs/phase-5-campaign-optimization.md).
-- [ ] Enforce source and model compatibility checks throughout business intelligence workflows.
+- [x] Implement the source and model compatibility verification and authenticated monitoring dashboard. [Implementation and verification](docs/phase-5-source-model-compatibility.md).
 
 ### Phase 6 — Testing and deployment (planned)
 

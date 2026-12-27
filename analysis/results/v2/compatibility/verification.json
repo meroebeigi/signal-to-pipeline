@@ -1,0 +1,7 @@
+{
+  "registry_audit": "passed",
+  "full_regression": {"passed": 106, "failed": 0, "skipped": 0},
+  "targeted_crm_regression": {"passed": 12, "failed": 0, "skipped": 0},
+  "browser": "passed",
+  "operational_pilot": "pending"
+}

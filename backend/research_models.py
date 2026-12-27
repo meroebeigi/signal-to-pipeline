@@ -18,7 +18,7 @@ from analysis.v2.olist_forecasting import lag_features
 
 ROOT=Path(__file__).resolve().parents[1]
 REGISTRY=ROOT/"models/v2/research-registry.json"
-GUARD=EligibilityGuard(ROOT)
+
 
 
 class Incompatible(ValueError):
@@ -45,17 +45,17 @@ def catalog():
 def validate_card(card):
     if card["status"]!="evaluated" or card["operational"]:
         raise Incompatible("Experiment is blocked or incompatible")
-    definition=GUARD.sources[card["source_id"]]["contracts"][card["contract_id"]]
+    definition=EligibilityGuard(ROOT).authorize_source(card["source_id"],"benchmark").get("contracts",{}).get(card["contract_id"],{})
     if definition.get("kind")=="derived_research":
-        definition=GUARD.authorize_derived_research(card["source_id"],card["contract_id"])
+        definition=EligibilityGuard(ROOT).authorize_derived_research(card["source_id"],card["contract_id"])
         inputs=definition["inputs"]
     else:
-        definition=GUARD.authorize_contract(card["source_id"],card["contract_id"])
+        definition=EligibilityGuard(ROOT).authorize_contract(card["source_id"],card["contract_id"])
         inputs=[definition["input"]]
     digest=hashlib.sha256(json.dumps(definition,sort_keys=True).encode()).hexdigest()
     if digest!=card["contract_sha256"] or not set(card["features"]).issubset(definition["features"]):
         raise Incompatible("Research feature contract changed")
-    hashes={name:GUARD.file_record(card["source_id"],name)["sha256"] for name in inputs}
+    hashes={name:EligibilityGuard(ROOT).file_record(card["source_id"],name)["sha256"] for name in inputs}
     if hashes!=card["input_fingerprints"]:
         raise Incompatible("Model source fingerprints changed")
     with verified(card["evaluation"],("analysis","results","v2")):
@@ -148,7 +148,7 @@ def tabular(card,model,index,bundle):
         threshold=None
         actual=int(y[index])
     else:
-        batch=GUARD.load_training_data(card["source_id"],card["contract_id"])
+        batch=EligibilityGuard(ROOT).load_training_data(card["source_id"],card["contract_id"])
         X=batch.X[features]
         positive="yes" if card["id"].startswith("bank") else True
         y=(batch.y==positive).astype(int).to_numpy()
@@ -182,9 +182,9 @@ def tabular(card,model,index,bundle):
 def segment(card,index,bundle):
     source=card["source_id"]
     def read(file,cols):
-        with GUARD.open_audited_input(source,file) as stream:
+        with EligibilityGuard(ROOT).open_audited_input(source,file) as stream:
             return pd.read_csv(stream,usecols=cols)
-    GUARD.authorize_relationship((source,"items"),(source,"orders"),["order_id"])
+    EligibilityGuard(ROOT).authorize_relationship((source,"items"),(source,"orders"),["order_id"])
     population="seller" if card["id"]=="olist_seller_segments" else "customer"
     key="seller_id" if population=="seller" else "customer_unique_id"
     items=read("items",["order_id","seller_id","price"])
@@ -195,10 +195,10 @@ def segment(card,index,bundle):
     observed=orders[(orders.purchase>="2017-01-01")&(orders.purchase<cutoff)&(orders.delivery<cutoff)&(orders.delivery>=orders.purchase)]
     tx=items.merge(observed,on="order_id",validate="many_to_one")
     if population=="seller":
-        GUARD.authorize_relationship((source,"items"),(source,"sellers"),["seller_id"])
+        EligibilityGuard(ROOT).authorize_relationship((source,"items"),(source,"sellers"),["seller_id"])
         tx=tx.merge(read("sellers",["seller_id"]),on="seller_id",validate="many_to_one")
     else:
-        GUARD.authorize_relationship((source,"orders"),(source,"customers"),["customer_id"])
+        EligibilityGuard(ROOT).authorize_relationship((source,"orders"),(source,"customers"),["customer_id"])
         tx=tx.merge(read("customers",["customer_id","customer_unique_id"]),on="customer_id",validate="many_to_one")
     frame=tx.groupby(key).agg(last=("purchase","max"),frequency_orders=("order_id","nunique"),merchandise_value=("price","sum"))
     frame["recency_days"]=(cutoff-frame["last"]).dt.total_seconds()/86400
@@ -239,7 +239,7 @@ def text_prediction(card,model,index,bundle):
 
 def forecast(card,model,index,bundle):
     if index!=0: raise Incompatible("Forecast accepts only the evaluated final-origin configuration")
-    GUARD.inspect_file(card["source_id"],"items"); GUARD.inspect_file(card["source_id"],"orders")
+    EligibilityGuard(ROOT).inspect_file(card["source_id"],"items"); EligibilityGuard(ROOT).inspect_file(card["source_id"],"orders")
     state=bundle["holt_winters"]
     dates=pd.date_range(pd.Timestamp(bundle["as_of"])+pd.Timedelta(days=1),periods=7)
     values=bundle["last_28_days"].tolist()

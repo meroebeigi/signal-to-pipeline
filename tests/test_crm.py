@@ -89,6 +89,22 @@ class CRMIntegrationTests(unittest.TestCase):
         if hasattr(cls,"temp"): cls.temp.cleanup()
         TEST_INPUTS.clear()
 
+    def test_00_compatibility_monitor(self):
+        owner=self.login("owner")
+        endpoint=self.root.removesuffix("/crm")+"/compatibility"
+        self.assertEqual(self.client.get(endpoint).status_code,401)
+        self.assertEqual(self.client.get(endpoint,headers=self.login("other")).status_code,403)
+        denied=self.client.get(endpoint,headers=owner)
+        self.assertEqual(denied.status_code,200,denied.text)
+        self.assertEqual(denied.json()["authorizations"]["active"],0)
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            report=self.client.get(endpoint,headers=owner)
+            self.assertEqual(report.status_code,200,report.text)
+            self.assertGreaterEqual(report.json()["authorizations"]["active"],1)
+            self.assertEqual(report.json()["operational_prediction_count"],0)
+            self.assertEqual(report.headers["cache-control"],"no-store")
+        self.assertEqual(self.client.get(endpoint,headers=owner).json()["state"],"awaiting_source")
+
     def test_00_provider_crm_flow(self):
         from backend import providers
         from backend.register_provider import register

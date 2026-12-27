@@ -1,0 +1,249 @@
+{
+  "verified_at": "2026-12-27T14:04:39.039520+00:00",
+  "fingerprints": {
+    "data/dataset-registry-v2.json": "08c027ede1c550fd79b8bfb6fea5f1f8e5d50e9ddf9b6dbfc3f91abd88a9df0c",
+    "models/v2/research-registry.json": "89f31d7c7613d6fbda2b8b24e4d364088d57f0adf60e2e29bc3db910dfe5b437",
+    "models/v2/registry.json": "9a214813189ce7c6adec1270acd893deb47797e7b6ff9132fb2a247ebe275ef4"
+  },
+  "state": "verified",
+  "sources": [
+    {
+      "source_id": "olist_funnel",
+      "status": "audited_restricted_noncommercial_benchmark",
+      "modes": [
+        "benchmark"
+      ],
+      "files_verified": 2,
+      "contracts_verified": 1,
+      "contracts_deferred": 1,
+      "state": "verified"
+    },
+    {
+      "source_id": "olist_ecommerce",
+      "status": "audited_restricted_noncommercial_benchmark",
+      "modes": [
+        "benchmark"
+      ],
+      "files_verified": 9,
+      "contracts_verified": 3,
+      "contracts_deferred": 0,
+      "state": "verified"
+    },
+    {
+      "source_id": "uci_online_shoppers",
+      "status": "audited_independent_research_benchmark",
+      "modes": [
+        "benchmark"
+      ],
+      "files_verified": 1,
+      "contracts_verified": 2,
+      "contracts_deferred": 1,
+      "state": "verified"
+    },
+    {
+      "source_id": "uci_iranian_churn",
+      "status": "audited_independent_research_benchmark",
+      "modes": [
+        "benchmark"
+      ],
+      "files_verified": 1,
+      "contracts_verified": 1,
+      "contracts_deferred": 1,
+      "state": "verified"
+    },
+    {
+      "source_id": "uci_bank_marketing",
+      "status": "audited_independent_research_benchmark",
+      "modes": [
+        "benchmark"
+      ],
+      "files_verified": 2,
+      "contracts_verified": 1,
+      "contracts_deferred": 1,
+      "state": "verified"
+    },
+    {
+      "source_id": "kkbox",
+      "status": "audited_restricted_research_benchmark",
+      "modes": [
+        "benchmark"
+      ],
+      "files_verified": 9,
+      "contracts_verified": 0,
+      "contracts_deferred": 1,
+      "state": "verified"
+    },
+    {
+      "source_id": "x_education",
+      "status": "blocked_provenance_unverified",
+      "modes": [],
+      "files_verified": 0,
+      "contracts_verified": 0,
+      "contracts_deferred": 0,
+      "state": "withheld"
+    },
+    {
+      "source_id": "maven_crm_sales",
+      "status": "excluded_fictional",
+      "modes": [],
+      "files_verified": 0,
+      "contracts_verified": 0,
+      "contracts_deferred": 0,
+      "state": "withheld"
+    },
+    {
+      "source_id": "synthetic_saas_churn",
+      "status": "excluded_synthetic",
+      "modes": [],
+      "files_verified": 0,
+      "contracts_verified": 0,
+      "contracts_deferred": 0,
+      "state": "withheld"
+    },
+    {
+      "source_id": "bitext_intent",
+      "status": "excluded_hybrid_synthetic",
+      "modes": [],
+      "files_verified": 0,
+      "contracts_verified": 0,
+      "contracts_deferred": 0,
+      "state": "withheld"
+    },
+    {
+      "source_id": "fictional_intent_scenarios",
+      "status": "excluded_fictional",
+      "modes": [],
+      "files_verified": 0,
+      "contracts_verified": 0,
+      "contracts_deferred": 0,
+      "state": "withheld"
+    },
+    {
+      "source_id": "ga4_public_obfuscated_demo",
+      "status": "excluded_obfuscated_placeholders",
+      "modes": [],
+      "files_verified": 0,
+      "contracts_verified": 0,
+      "contracts_deferred": 0,
+      "state": "withheld"
+    },
+    {
+      "source_id": "authorized_company_data",
+      "status": "pending_authorized_access",
+      "modes": [],
+      "files_verified": 0,
+      "contracts_verified": 0,
+      "contracts_deferred": 0,
+      "state": "withheld"
+    },
+    {
+      "source_id": "cfpb_complaint_text",
+      "status": "audited_independent_research_benchmark",
+      "modes": [
+        "benchmark"
+      ],
+      "files_verified": 1,
+      "contracts_verified": 1,
+      "contracts_deferred": 0,
+      "state": "verified"
+    },
+    {
+      "source_id": "uci_sms_spam",
+      "status": "audited_independent_research_benchmark",
+      "modes": [
+        "benchmark"
+      ],
+      "files_verified": 1,
+      "contracts_verified": 1,
+      "contracts_deferred": 0,
+      "state": "verified"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "olist_seller_segments",
+      "source_id": "olist_ecommerce",
+      "state": "verified",
+      "references_verified": 3
+    },
+    {
+      "experiment_id": "olist_customer_segments",
+      "source_id": "olist_ecommerce",
+      "state": "verified",
+      "references_verified": 3
+    },
+    {
+      "experiment_id": "olist_observed_win",
+      "source_id": "olist_funnel",
+      "state": "verified",
+      "references_verified": 8
+    },
+    {
+      "experiment_id": "bank_pre_contact",
+      "source_id": "uci_bank_marketing",
+      "state": "verified",
+      "references_verified": 7
+    },
+    {
+      "experiment_id": "bank_history_only",
+      "source_id": "uci_bank_marketing",
+      "state": "verified",
+      "references_verified": 7
+    },
+    {
+      "experiment_id": "shoppers_arrival",
+      "source_id": "uci_online_shoppers",
+      "state": "verified",
+      "references_verified": 7
+    },
+    {
+      "experiment_id": "shoppers_session_summary",
+      "source_id": "uci_online_shoppers",
+      "state": "verified",
+      "references_verified": 5
+    },
+    {
+      "experiment_id": "iranian",
+      "source_id": "uci_iranian_churn",
+      "state": "verified",
+      "references_verified": 7
+    },
+    {
+      "experiment_id": "kkbox",
+      "source_id": "kkbox",
+      "state": "withheld",
+      "references_verified": 0
+    },
+    {
+      "experiment_id": "cfpb",
+      "source_id": "cfpb_complaint_text",
+      "state": "verified",
+      "references_verified": 5
+    },
+    {
+      "experiment_id": "sms",
+      "source_id": "uci_sms_spam",
+      "state": "verified",
+      "references_verified": 5
+    },
+    {
+      "experiment_id": "olist_forecast",
+      "source_id": "olist_ecommerce",
+      "state": "verified",
+      "references_verified": 5
+    }
+  ],
+  "local_explanations": "verified",
+  "operational_models": [],
+  "summary": {
+    "source_verified": 8,
+    "source_withheld": 7,
+    "files_verified": 26,
+    "contracts_verified": 10,
+    "experiment_verified": 11,
+    "experiment_withheld": 1,
+    "references_verified": 63,
+    "operational_models_verified": 0,
+    "failures": 0
+  }
+}

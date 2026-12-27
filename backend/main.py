@@ -20,6 +20,7 @@ from backend.workflow_routes import router as workflow_router
 from backend.dashboard_routes import router as dashboard_router
 from backend.intelligence_routes import router as intelligence_router
 from backend.campaign_routes import router as campaign_router
+from backend.compatibility_routes import router as compatibility_router
 from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +97,7 @@ def create_app(database_url=None):
     api.include_router(dashboard_router(dsn))
     api.include_router(intelligence_router(dsn))
     api.include_router(campaign_router(dsn))
+    api.include_router(compatibility_router(dsn))
     api.mount("/crm",StaticFiles(directory=ROOT/"frontend/crm",html=True),name="crm")
     api.mount("/model-lab",StaticFiles(directory=ROOT/"frontend/model-lab",html=True),name="model-lab")
     return api

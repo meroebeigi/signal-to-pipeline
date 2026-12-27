@@ -5,7 +5,7 @@ from uuid import UUID
 from fastapi import APIRouter,Depends,HTTPException,Response,Query
 from pydantic import BaseModel,ConfigDict,Field
 from psycopg.types.json import Jsonb
-from analysis.v2.eligibility import EligibilityError
+from analysis.v2.eligibility import EligibilityError, EligibilityGuard
 from backend import research_models as models
 from backend.auth import authenticated,Forbidden,InvalidCredentials,select_workspace
 from backend.auth_routes import token,unauthorized
@@ -48,7 +48,7 @@ def authorized_card(conn,workspace,experiment,authorization=None):
     allowed=[a for a in grants if card and a["source_id"]==card["source_id"]
              and (authorization is None or a["id"]==authorization)]
     if not allowed: raise Forbidden("Source or experiment unavailable in this workspace")
-    models.GUARD.authorize_source(card["source_id"],"benchmark")
+    EligibilityGuard().authorize_source(card["source_id"],"benchmark")
     return card,digest,allowed
 
 
@@ -70,7 +70,7 @@ def list_experiments(dsn,access,workspace):
         for card in catalog["experiments"]:
             allowed=[a for a in grants if a["source_id"]==card["source_id"]]
             if allowed:
-                try: models.GUARD.authorize_source(card["source_id"],"benchmark")
+                try: EligibilityGuard().authorize_source(card["source_id"],"benchmark")
                 except EligibilityError: continue
                 output.append(describe(card,allowed))
         return {"role":role,"can_run":role in RUN_ROLES,"experiments":output}
@@ -107,12 +107,27 @@ def history(dsn,access,workspace,limit,offset):
     with scope(dsn,access,workspace) as (conn,_,_):
         rows=conn.execute("""SELECT * FROM stp.research_prediction_runs WHERE workspace_id=%s
             ORDER BY created_at DESC,id LIMIT %s OFFSET %s""",(workspace,limit,offset)).fetchall()
-        allowed={g["source_id"] for g in authorizations(conn,workspace)}
+        allowed={g["id"] for g in authorizations(conn,workspace)}
         visible=[]
+        catalog,digest=models.catalog()
+        cards={card["id"]:card for card in catalog["experiments"]}
         for row in rows:
-            if row["source_id"] in allowed:
-                try: models.GUARD.authorize_source(row["source_id"],"benchmark")
-                except EligibilityError: continue
+            if row["source_authorization_id"] in allowed:
+                try:
+                    card=cards[row["experiment_id"]]
+                    if (row["catalog_sha256"]!=digest or row["source_id"]!=card["source_id"]
+                        or row["contract_sha256"]!=card["contract_sha256"]
+                        or row["evaluation_sha256"]!=card["evaluation"]["sha256"]):
+                        continue
+                    models.validate_card(card)
+                    ref=card["artifact"]
+                    if row["model_name"]=="pytorch_mlp" and row["experiment_id"]=="olist_observed_win":
+                        ref=card["additional_artifacts"][0]
+                    if row["artifact_sha256"]!=ref["sha256"]:
+                        continue
+                    with models.verified(ref,("data","processed")):
+                        pass
+                except (EligibilityError,models.Incompatible,KeyError,OSError,ValueError): continue
                 visible.append(row)
         return visible
 

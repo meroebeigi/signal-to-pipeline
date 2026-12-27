@@ -23,10 +23,11 @@ const input=(label,name,value="",type="text",extra="")=>`<label>${label}<input n
 const select=(label,name,options)=>`<label>${label}<select name="${name}" required>${options}</select></label>`;
 const empty=text=>`<div class="empty">${text}</div>`;
 const table=(heads,rows)=>rows.length?`<div class="table"><table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`:empty("No records in this brand.");
-function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={dashboard:"Revenue intelligence",intelligence:"Churn & forecasting",campaignOptimization:"Campaign optimization",workflows:"Workflow Studio",retention:"Follow-up & retention",outreach:"Outreach & approval",abm:"AI ICP & ABM",prospects:"Prospect discovery",accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
+function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("page-title").textContent={dashboard:"Revenue intelligence",intelligence:"Churn & forecasting",campaignOptimization:"Campaign optimization",compatibility:"Compatibility monitor",workflows:"Workflow Studio",retention:"Follow-up & retention",outreach:"Outreach & approval",abm:"AI ICP & ABM",prospects:"Prospect discovery",accounts:"Accounts",contacts:"Contacts",pipeline:"Sales pipeline",handoffs:"Sales handoffs",stages:"Pipeline settings"}[tab];$("context").textContent=brand?`${brands.find(b=>b.id===brand)?.name} · ${role}`:"Select an authorized company and brand";
 if(!brand){$("body").innerHTML=empty("No authorized operational brands are available. Ask the workspace operator to provision access.");return}
 if(tab==="dashboard"){renderDashboard();return}
 if(tab==="intelligence"){renderIntelligence();return}
+if(tab==="compatibility"){renderCompatibility();return}
 if(tab==="campaignOptimization"){renderCampaignOptimization();return}
 if(tab==="workflows"){renderWorkflow();return}
 if(tab==="retention"){renderRetention();return}
