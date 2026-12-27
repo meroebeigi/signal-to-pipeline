@@ -448,6 +448,55 @@ class CRMIntegrationTests(unittest.TestCase):
             self.assertEqual(revoked["state"],"awaiting_source")
             self.assertIsNone(revoked["metrics"]["booked_won_minor"])
 
+    def test_00_observed_alerts_and_forecasts(self):
+        from datetime import datetime,timezone,timedelta
+        from backend.forecast_scenarios import shift
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            now=datetime.now(timezone.utc);latest=shift(now.strftime("%Y-%m"),-1)
+            with psycopg.connect(self.owner) as conn:
+                brand=create_brand(conn,self.work,"Intelligence structural","EUR")
+                for role in ("sales","viewer"): grant_membership(conn,self.work,f"{role}@example.test",role,[self.brand,brand])
+                source=authorize_operational_source(conn,self.work,brand,TEST_SOURCE,"owner@example.test","intelligence test","isolated test")
+                account=conn.execute("INSERT INTO stp.accounts(workspace_id,brand_id,source_authorization_id,name,country_code,created_at) VALUES (%s,%s,%s,'Intelligence structural account','DK',%s) RETURNING id",(self.work,brand,source,now-timedelta(days=400))).fetchone()[0]
+                sub=conn.execute("INSERT INTO stp.subscriptions(workspace_id,brand_id,account_id,source_authorization_id,external_key,state,started_at) VALUES (%s,%s,%s,%s,'sub-1','paused',%s) RETURNING id",(self.work,brand,account,source,now-timedelta(days=380))).fetchone()[0]
+                conn.execute("INSERT INTO stp.subscription_events(workspace_id,brand_id,subscription_id,source_authorization_id,external_key,event_type,occurred_at,evidence_ref) VALUES (%s,%s,%s,%s,'pause-1','paused',%s,'structural')",(self.work,brand,sub,source,now-timedelta(days=3)))
+                for i in range(12):
+                    month=shift(latest,i-11);observed=datetime.fromisoformat(month+"-15T10:00:00+00:00")
+                    conn.execute("INSERT INTO stp.revenue_events(workspace_id,brand_id,account_id,subscription_id,source_authorization_id,external_key,kind,amount_minor,currency,occurred_at,evidence_ref) VALUES (%s,%s,%s,%s,%s,%s,'payment',%s,'EUR',%s,'structural')",(self.work,brand,account,sub,source,f"payment-{i}",100000+i*10000,observed))
+            root=f"/api/v2/workspaces/{self.work}/brands/{brand}/intelligence"
+            sales=self.login("sales");viewer=self.login("viewer")
+            self.assertEqual(self.client.get(root+"/alerts").status_code,401)
+            self.assertEqual(self.client.post(root+"/alerts/refresh",headers=viewer).status_code,403)
+            refresh=self.client.post(root+"/alerts/refresh",headers=sales)
+            self.assertEqual(refresh.status_code,200,refresh.text)
+            self.assertEqual(refresh.json()["created"],1)
+            self.assertEqual(self.client.post(root+"/alerts/refresh",headers=sales).json()["created"],0)
+            alerts=self.client.get(root+"/alerts",headers=viewer)
+            self.assertEqual(alerts.status_code,200,alerts.text)
+            self.assertEqual(alerts.json()[0]["priority"],"high")
+            self.assertTrue(alerts.json()[0]["current_signal"])
+            key=alerts.json()[0]["id"]
+            review={"state":"reviewed","reason":"Reviewed observed pause"}
+            self.assertEqual(self.client.post(root+f"/alerts/{key}/review",json=review,headers=viewer).status_code,403)
+            reviewed=self.client.post(root+f"/alerts/{key}/review",json=review,headers=sales)
+            self.assertEqual(reviewed.status_code,200,reviewed.text)
+            self.assertEqual(reviewed.json()["state"],"reviewed")
+            self.assertEqual(self.client.post(root+f"/alerts/{key}/review",json={"state":"resolved","reason":"Reviewed evidence"},headers=sales).status_code,200)
+            self.assertEqual(self.client.post(root+f"/alerts/{key}/review",json=review,headers=sales).status_code,409)
+            forecast=self.client.get(root+"/forecasts?currency=EUR",headers=viewer)
+            self.assertEqual(forecast.status_code,200,forecast.text)
+            result=forecast.json()["net_cash"]
+            self.assertEqual(result["status"],"scenario_available")
+            self.assertEqual(result["selected_method"],"linear_trend")
+            self.assertEqual([p["estimate_minor"] for p in result["forecast"]],[220000,230000,240000])
+            self.assertEqual(forecast.json()["booked_won"]["status"],"awaiting_observations")
+            self.assertEqual(self.client.get(root+"/forecasts?currency=USD",headers=viewer).json()["net_cash"]["status"],"awaiting_observations")
+            self.assertEqual(self.client.get(root+"/forecasts?currency=EUR&market=DE",headers=viewer).json()["net_cash"]["status"],"awaiting_observations")
+            with psycopg.connect(self.owner) as conn:
+                conn.execute("UPDATE stp.source_authorizations SET status='revoked' WHERE id=%s",(source,))
+            self.assertEqual(self.client.get(root+"/alerts",headers=viewer).json(),[])
+            self.assertEqual(self.client.get(root+"/forecasts?currency=EUR",headers=viewer).json()["net_cash"]["status"],"awaiting_observations")
+
     def login(self,role):
         result=self.client.post("/api/v2/auth/login",json={"email":f"{role}@example.test","password":PW})
         self.assertEqual(result.status_code,200)

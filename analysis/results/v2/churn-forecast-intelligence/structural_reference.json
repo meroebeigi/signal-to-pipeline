@@ -1,0 +1,383 @@
+{
+  "label": "STRUCTURAL CALCULATION REFERENCE \u2014 not actual customer results",
+  "forecasts": {
+    "currency": "EUR",
+    "market": null,
+    "as_of": "2026-01-15T12:00:00Z",
+    "latest_closed_month": "2025-12",
+    "source_count": 1,
+    "available_markets": [
+      "DK",
+      "DE"
+    ],
+    "net_cash": {
+      "status": "scenario_available",
+      "history": [
+        {
+          "month": "2024-07",
+          "value_minor": 100000
+        },
+        {
+          "month": "2024-08",
+          "value_minor": 113000
+        },
+        {
+          "month": "2024-09",
+          "value_minor": 108000
+        },
+        {
+          "month": "2024-10",
+          "value_minor": 131000
+        },
+        {
+          "month": "2024-11",
+          "value_minor": 122000
+        },
+        {
+          "month": "2024-12",
+          "value_minor": 146000
+        },
+        {
+          "month": "2025-01",
+          "value_minor": 139000
+        },
+        {
+          "month": "2025-02",
+          "value_minor": 157000
+        },
+        {
+          "month": "2025-03",
+          "value_minor": 151000
+        },
+        {
+          "month": "2025-04",
+          "value_minor": 171000
+        },
+        {
+          "month": "2025-05",
+          "value_minor": 166000
+        },
+        {
+          "month": "2025-06",
+          "value_minor": 188000
+        },
+        {
+          "month": "2025-07",
+          "value_minor": 177000
+        },
+        {
+          "month": "2025-08",
+          "value_minor": 202000
+        },
+        {
+          "month": "2025-09",
+          "value_minor": 194000
+        },
+        {
+          "month": "2025-10",
+          "value_minor": 215000
+        },
+        {
+          "month": "2025-11",
+          "value_minor": 203000
+        },
+        {
+          "month": "2025-12",
+          "value_minor": 226000
+        }
+      ],
+      "forecast": [
+        {
+          "month": "2026-01",
+          "estimate_minor": 228327,
+          "lower_minor": 215352,
+          "upper_minor": 241302
+        },
+        {
+          "month": "2026-02",
+          "estimate_minor": 235350,
+          "lower_minor": 222375,
+          "upper_minor": 248325
+        },
+        {
+          "month": "2026-03",
+          "estimate_minor": 242372,
+          "lower_minor": 229397,
+          "upper_minor": 255347
+        }
+      ],
+      "comparison": [
+        {
+          "method": "last_observed",
+          "development": {
+            "mae_minor": 14666.67,
+            "wape_pct": 7.68,
+            "points": 3
+          }
+        },
+        {
+          "method": "mean_3",
+          "development": {
+            "mae_minor": 10666.67,
+            "wape_pct": 5.58,
+            "points": 3
+          }
+        },
+        {
+          "method": "linear_trend",
+          "development": {
+            "mae_minor": 9696.33,
+            "wape_pct": 5.08,
+            "points": 3
+          }
+        },
+        {
+          "method": "seasonal_12",
+          "development": {
+            "mae_minor": 84000.0,
+            "wape_pct": 43.98,
+            "points": 3
+          }
+        }
+      ],
+      "selected_method": "linear_trend",
+      "holdout_metrics": {
+        "mae_minor": 8969.33,
+        "wape_pct": 4.18,
+        "points": 3
+      },
+      "holdout": [
+        {
+          "month": "2025-10",
+          "actual_minor": 215000,
+          "estimate_minor": 206971
+        },
+        {
+          "month": "2025-11",
+          "actual_minor": 203000,
+          "estimate_minor": 215975
+        },
+        {
+          "month": "2025-12",
+          "actual_minor": 226000,
+          "estimate_minor": 220096
+        }
+      ],
+      "error_envelope_minor": 12975,
+      "consecutive_months": 18,
+      "reason": "Observed-record baseline scenario; the band is the maximum absolute holdout error, not a calibrated prediction interval"
+    },
+    "booked_won": {
+      "status": "scenario_available",
+      "history": [
+        {
+          "month": "2024-07",
+          "value_minor": 130000
+        },
+        {
+          "month": "2024-08",
+          "value_minor": 141000
+        },
+        {
+          "month": "2024-09",
+          "value_minor": 135000
+        },
+        {
+          "month": "2024-10",
+          "value_minor": 158000
+        },
+        {
+          "month": "2024-11",
+          "value_minor": 149000
+        },
+        {
+          "month": "2024-12",
+          "value_minor": 174000
+        },
+        {
+          "month": "2025-01",
+          "value_minor": 163000
+        },
+        {
+          "month": "2025-02",
+          "value_minor": 185000
+        },
+        {
+          "month": "2025-03",
+          "value_minor": 180000
+        },
+        {
+          "month": "2025-04",
+          "value_minor": 196000
+        },
+        {
+          "month": "2025-05",
+          "value_minor": 193000
+        },
+        {
+          "month": "2025-06",
+          "value_minor": 218000
+        },
+        {
+          "month": "2025-07",
+          "value_minor": 204000
+        },
+        {
+          "month": "2025-08",
+          "value_minor": 225000
+        },
+        {
+          "month": "2025-09",
+          "value_minor": 219000
+        },
+        {
+          "month": "2025-10",
+          "value_minor": 247000
+        },
+        {
+          "month": "2025-11",
+          "value_minor": 236000
+        },
+        {
+          "month": "2025-12",
+          "value_minor": 259000
+        }
+      ],
+      "forecast": [
+        {
+          "month": "2026-01",
+          "estimate_minor": 247333,
+          "lower_minor": 216333,
+          "upper_minor": 278333
+        },
+        {
+          "month": "2026-02",
+          "estimate_minor": 247444,
+          "lower_minor": 216444,
+          "upper_minor": 278444
+        },
+        {
+          "month": "2026-03",
+          "estimate_minor": 251259,
+          "lower_minor": 220259,
+          "upper_minor": 282259
+        }
+      ],
+      "comparison": [
+        {
+          "method": "last_observed",
+          "development": {
+            "mae_minor": 13666.67,
+            "wape_pct": 6.33,
+            "points": 3
+          }
+        },
+        {
+          "method": "mean_3",
+          "development": {
+            "mae_minor": 8333.33,
+            "wape_pct": 3.86,
+            "points": 3
+          }
+        },
+        {
+          "method": "linear_trend",
+          "development": {
+            "mae_minor": 8683.33,
+            "wape_pct": 4.02,
+            "points": 3
+          }
+        },
+        {
+          "method": "seasonal_12",
+          "development": {
+            "mae_minor": 80666.67,
+            "wape_pct": 37.35,
+            "points": 3
+          }
+        }
+      ],
+      "selected_method": "mean_3",
+      "holdout_metrics": {
+        "mae_minor": 20555.67,
+        "wape_pct": 8.31,
+        "points": 3
+      },
+      "holdout": [
+        {
+          "month": "2025-10",
+          "actual_minor": 247000,
+          "estimate_minor": 216000
+        },
+        {
+          "month": "2025-11",
+          "actual_minor": 236000,
+          "estimate_minor": 230333
+        },
+        {
+          "month": "2025-12",
+          "actual_minor": 259000,
+          "estimate_minor": 234000
+        }
+      ],
+      "error_envelope_minor": 31000,
+      "consecutive_months": 18,
+      "reason": "Observed-record baseline scenario; the band is the maximum absolute holdout error, not a calibrated prediction interval"
+    },
+    "model_status": "No operational churn or revenue prediction is promoted from benchmark research; these are transparent observed-record scenarios."
+  },
+  "market_de": {
+    "currency": "EUR",
+    "market": "DE",
+    "as_of": "2026-01-15T12:00:00Z",
+    "latest_closed_month": "2025-12",
+    "source_count": 1,
+    "available_markets": [
+      "DK",
+      "DE"
+    ],
+    "net_cash": {
+      "status": "awaiting_observations",
+      "history": [],
+      "forecast": [],
+      "comparison": [],
+      "reason": "No eligible recorded observations in closed months"
+    },
+    "booked_won": {
+      "status": "awaiting_observations",
+      "history": [],
+      "forecast": [],
+      "comparison": [],
+      "reason": "No eligible recorded observations in closed months"
+    },
+    "model_status": "No operational churn or revenue prediction is promoted from benchmark research; these are transparent observed-record scenarios."
+  },
+  "alerts": [
+    {
+      "id": "structural-alert-1",
+      "account_name": "Structural paused account",
+      "priority": "high",
+      "evidence": {
+        "context": {
+          "reason": "Recorded subscription paused"
+        }
+      },
+      "current_signal": true,
+      "state": "open",
+      "reason": null
+    },
+    {
+      "id": "structural-alert-2",
+      "account_name": "Structural trial account",
+      "priority": "medium",
+      "evidence": {
+        "context": {
+          "reason": "Trial age is at least 14 days"
+        }
+      },
+      "current_signal": true,
+      "state": "reviewed",
+      "reason": "Reviewed structural signal"
+    }
+  ]
+}

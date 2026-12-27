@@ -66,7 +66,7 @@ class NativePostgresTests(unittest.TestCase):
                 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
                 WHERE n.nspname='stp' AND c.relkind='r'""").fetchone()
             policies = conn.execute("SELECT count(*) FROM pg_policies WHERE schemaname='stp'").fetchone()[0]
-            self.assertEqual((tables, rls, policies), (57, 48, 113))
+            self.assertEqual((tables, rls, policies), (58, 49, 116))
             self.assertEqual(conn.execute("SELECT count(*) FROM stp.source_catalog").fetchone()[0], 8)
             self.assertEqual(conn.execute("SELECT count(*) FROM stp.source_files").fetchone()[0], 26)
             self.assertEqual(conn.execute("SELECT count(*) FROM stp.feature_contracts").fetchone()[0], 4)
@@ -100,7 +100,7 @@ class NativePostgresTests(unittest.TestCase):
 
     def test_migration_transaction_rolls_back_on_failure(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
-            probe = Path(directory) / "007_rollback_probe.sql"
+            probe = Path(directory) / "008_rollback_probe.sql"
             probe.write_text("BEGIN;\nCREATE TABLE stp_meta.phase3_probe (id integer);\nSELECT 1/0;\nCOMMIT;\n")
             files = migration_files()
             with patch("backend.migrate.migration_files", return_value=[*files, probe]):

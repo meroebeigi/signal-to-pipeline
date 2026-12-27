@@ -1,0 +1,12 @@
+{
+  "milestone": "5.2",
+  "regression_tests": {"passed": 99, "failed": 0, "skipped": 0},
+  "final_targeted_native_crm_tests": {"passed": 10, "failed": 0},
+  "migration": {"applied": "007_observed_health_alerts.sql", "total_migrations": 7, "tables": 58, "rls_tables": 49, "policies": 116},
+  "frontend_javascript_syntax": "passed",
+  "local_http_smoke": {"readiness": 200, "crm": 200, "intelligence_javascript": 200, "unauthenticated_forecasts": 401},
+  "browser_ui_smoke": {"status": "passed", "browser": "headless Chrome", "data": "isolated mocked structural aggregate responses", "checks": ["alert refresh and review", "forecast lines and residual bands", "market filter", "no browser errors", "existing dashboard regression"], "visualization": "structural-intelligence.png"},
+  "structural_scenario_reference": {"net_cash": {"method": "linear_trend", "holdout_mae_minor": 8969.33, "holdout_wape_pct": 4.18, "error_envelope_minor": 12975}, "booked_won": {"method": "mean_3", "holdout_mae_minor": 20555.67, "holdout_wape_pct": 8.31, "error_envelope_minor": 31000}},
+  "native_crm": "Disposable PostgreSQL tests verified observed-alert creation, deduplication, reviewer rights, review/resolution terminal state, exact scenario calculation, market/currency filtering and source revocation.",
+  "operational_prerequisites": "Authorized real company observations and financial coverage; compatible independently approved operational models. No benchmark predictions or structural records were promoted to the operational database."
+}

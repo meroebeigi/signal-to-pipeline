@@ -43,7 +43,7 @@ These are product scope areas. Model Lab exists as a research prototype. The Fas
 | 2 | Machine learning and data science | Research milestones completed; specific validation prerequisites remain open |
 | 3 | Core application | Completed locally; operational source approval pending |
 | 4 | AI automation | Completed locally — ICP, ABM, outreach, retention and Workflow Studio |
-| 5 | Revenue intelligence | In progress — marketing and sales dashboards implemented |
+| 5 | Revenue intelligence | In progress — dashboards, observed churn alerts and forecasting scenarios implemented |
 | 6 | Testing and deployment | Planned |
 
 ### Phase 1 — Scope and data architecture
@@ -131,7 +131,7 @@ These results describe different historical outcomes and evaluation designs. Ope
 ### Phase 5 — Revenue intelligence (in progress)
 
 - [x] Build authenticated marketing and sales dashboards with interactive filters, charts and brand-level comparisons. [Implementation and verification](docs/phase-5-marketing-sales-dashboards.md).
-- [ ] Integrate compatible churn alerts and revenue forecasts.
+- [x] Integrate observed churn alerts, recorded-value forecasting scenarios and historical Model Lab links. [Implementation and verification](docs/phase-5-churn-forecast-intelligence.md).
 - [ ] Add campaign optimization recommendations.
 - [ ] Enforce source and model compatibility checks throughout business intelligence workflows.
 
