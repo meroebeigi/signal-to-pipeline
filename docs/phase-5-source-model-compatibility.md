@@ -39,3 +39,5 @@ The screenshot combines real local registry results with an empty isolated brand
 - Run the browser test with the application running locally using `node tests/verify_compatibility_ui.cjs` (optionally set STP_UI_URL).
 
 The full native regression suite passed 106 tests with zero failures and zero skips. Following the expanded outreach/workflow monitor, all 12 native CRM tests passed again. Headless Chrome verified the dashboard, audit charts, withheld and unavailable states, and screenshot generation.
+
+The final targeted Model Lab run passed all nine tests after the research history evidence recheck.
