@@ -1,5 +1,7 @@
 """Authenticated private Model Lab API. No arbitrary feature input or operational serving."""
 from contextlib import contextmanager
+import hashlib
+import json
 from uuid import UUID
 
 from fastapi import APIRouter,Depends,HTTPException,Response,Query
@@ -52,11 +54,39 @@ def authorized_card(conn,workspace,experiment,authorization=None):
     return card,digest,allowed
 
 
+def independent_evidence(card):
+    """Expose aggregate external evidence only through an authorized original experiment."""
+    root=models.ROOT
+    try:
+        report=json.loads((root/"analysis/results/v2/independent-validation/results.json").read_text(encoding="utf-8"))
+        digest=hashlib.sha256((root/"data/validation-registry-v1.json").read_bytes()).hexdigest()
+        if report["registry_sha256"]!=digest:
+            return {"status":"verification_required","metrics":[]}
+        if card["id"]=="sms":
+            result=report["sms"]
+            if result["artifact_sha256"]!=card["artifact"]["sha256"]:
+                return {"status":"verification_required","metrics":[]}
+            return {"status":"frozen cross-channel transfer","metrics":[
+                {key:row[key] for key in ("model","original_macro_f1","macro_f1","accuracy","roc_auc")}
+                for row in result["metrics"]]}
+        if card["id"]=="olist_customer_segments":
+            result=report["retail"]["segmentation"]
+            return {"status":"independent method refit","metrics":[
+                {"model":"kmeans","original_silhouette":card["metrics"][0]["silhouette"],
+                 "silhouette":result["silhouette"],"included":result["rows"]}]}
+        if card["id"]=="olist_forecast":
+            return {"status":"independent rolling method refit","metrics":[
+                {key:row[key] for key in ("model","original_wape","wape")}
+                for row in report["retail"]["forecast"]["metrics"]]}
+    except (OSError,ValueError,KeyError,TypeError):
+        return {"status":"verification_required","metrics":[]}
+    return {"status":"compatible independent cohort pending","metrics":[]}
+
 def describe(card,grants):
     keys=("id","title","source_id","source_url","license","contract_id","target","status","version",
           "features","split_policy","selected_model","partition","metrics","limitations")
     return {**{k:card.get(k) for k in keys},
-            "authorization_ids":[a["id"] for a in grants],
+            "authorization_ids":[a["id"] for a in grants],"independent_validation":independent_evidence(card),
             "models":models.candidates(card),
             "default_model":models.selected(card) if card["status"]=="evaluated" else None,
             "explanations":[{k:x[k] for k in ("id","model","method","scope","rows","max_additivity_error")} for x in card["explanations"]]}

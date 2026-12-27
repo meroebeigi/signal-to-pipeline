@@ -1,0 +1,642 @@
+{
+  "registry_sha256": "7a5591969b5fc253159fc65402582cc551e4160863322a7cd82545be01bafeef",
+  "sms": {
+    "audit": {
+      "source_rows": 1956,
+      "empty": 8,
+      "conflicting_rows": 0,
+      "original_corpus_overlap": 2,
+      "duplicate_rows": 331,
+      "evaluation_rows": 1615,
+      "label_counts": {
+        "ham": 850,
+        "spam": 765
+      },
+      "zero_vector_rows": 32
+    },
+    "artifact_sha256": "d58ca7c0f5097ec5975b6d8711d56fb888f9182f83a62801108bd4f851ccf94e",
+    "metrics": [
+      {
+        "model": "majority",
+        "accuracy": 0.5263157894736842,
+        "macro_f1": 0.3448275862068966,
+        "weighted_f1": 0.3629764065335753,
+        "top3_accuracy": 1.0,
+        "log_loss": 1.0269961379018953,
+        "roc_auc": 0.5,
+        "average_precision": 0.47368421052631576,
+        "original_macro_f1": 0.4641654642,
+        "confusion_matrix": [
+          [
+            850,
+            0
+          ],
+          [
+            765,
+            0
+          ]
+        ]
+      },
+      {
+        "model": "complement_nb",
+        "accuracy": 0.5739938080495356,
+        "macro_f1": 0.49194887664698694,
+        "weighted_f1": 0.5026943607289849,
+        "top3_accuracy": 1.0,
+        "log_loss": 1.2319432113032724,
+        "roc_auc": 0.5122137639369473,
+        "average_precision": 0.5458263954665425,
+        "original_macro_f1": 0.9525161334,
+        "confusion_matrix": [
+          [
+            788,
+            62
+          ],
+          [
+            626,
+            139
+          ]
+        ]
+      },
+      {
+        "model": "tfidf_logistic",
+        "accuracy": 0.5523219814241486,
+        "macro_f1": 0.45925462818241813,
+        "weighted_f1": 0.4710616804593541,
+        "top3_accuracy": 1.0,
+        "log_loss": 1.104736328125,
+        "roc_auc": 0.6674309880815071,
+        "average_precision": 0.5959714863002729,
+        "original_macro_f1": 0.9710283631,
+        "confusion_matrix": [
+          [
+            781,
+            69
+          ],
+          [
+            654,
+            111
+          ]
+        ]
+      },
+      {
+        "model": "pytorch_mlp",
+        "accuracy": 0.5708978328173374,
+        "macro_f1": 0.5103279181274422,
+        "weighted_f1": 0.5193920778961765,
+        "top3_accuracy": 1.0,
+        "log_loss": 2.384890079498291,
+        "roc_auc": 0.5837939254133026,
+        "average_precision": 0.5453347736957262,
+        "original_macro_f1": 0.9440942669,
+        "confusion_matrix": [
+          [
+            745,
+            105
+          ],
+          [
+            588,
+            177
+          ]
+        ]
+      }
+    ],
+    "cohorts": [
+      {
+        "model": "majority",
+        "cohort": "Youtube01",
+        "rows": 324,
+        "macro_f1": 0.34808853118712274
+      },
+      {
+        "model": "majority",
+        "cohort": "Youtube02",
+        "rows": 314,
+        "macro_f1": 0.3512396694214876
+      },
+      {
+        "model": "majority",
+        "cohort": "Youtube03",
+        "rows": 317,
+        "macro_f1": 0.36726546906187624
+      },
+      {
+        "model": "majority",
+        "cohort": "Youtube04",
+        "rows": 384,
+        "macro_f1": 0.3191489361702128
+      },
+      {
+        "model": "majority",
+        "cohort": "Youtube05",
+        "rows": 276,
+        "macro_f1": 0.3412887828162291
+      },
+      {
+        "model": "complement_nb",
+        "cohort": "Youtube01",
+        "rows": 324,
+        "macro_f1": 0.45970386453425255
+      },
+      {
+        "model": "complement_nb",
+        "cohort": "Youtube02",
+        "rows": 314,
+        "macro_f1": 0.518020507152944
+      },
+      {
+        "model": "complement_nb",
+        "cohort": "Youtube03",
+        "rows": 317,
+        "macro_f1": 0.5619421101774043
+      },
+      {
+        "model": "complement_nb",
+        "cohort": "Youtube04",
+        "rows": 384,
+        "macro_f1": 0.4569430111225777
+      },
+      {
+        "model": "complement_nb",
+        "cohort": "Youtube05",
+        "rows": 276,
+        "macro_f1": 0.46864191085296614
+      },
+      {
+        "model": "tfidf_logistic",
+        "cohort": "Youtube01",
+        "rows": 324,
+        "macro_f1": 0.4214729370008873
+      },
+      {
+        "model": "tfidf_logistic",
+        "cohort": "Youtube02",
+        "rows": 314,
+        "macro_f1": 0.5444874274661509
+      },
+      {
+        "model": "tfidf_logistic",
+        "cohort": "Youtube03",
+        "rows": 317,
+        "macro_f1": 0.46934505126595516
+      },
+      {
+        "model": "tfidf_logistic",
+        "cohort": "Youtube04",
+        "rows": 384,
+        "macro_f1": 0.39767598194564485
+      },
+      {
+        "model": "tfidf_logistic",
+        "cohort": "Youtube05",
+        "rows": 276,
+        "macro_f1": 0.47764798016054294
+      },
+      {
+        "model": "pytorch_mlp",
+        "cohort": "Youtube01",
+        "rows": 324,
+        "macro_f1": 0.4315612445108848
+      },
+      {
+        "model": "pytorch_mlp",
+        "cohort": "Youtube02",
+        "rows": 314,
+        "macro_f1": 0.5401549508692366
+      },
+      {
+        "model": "pytorch_mlp",
+        "cohort": "Youtube03",
+        "rows": 317,
+        "macro_f1": 0.5865848930245674
+      },
+      {
+        "model": "pytorch_mlp",
+        "cohort": "Youtube04",
+        "rows": 384,
+        "macro_f1": 0.46885544915640676
+      },
+      {
+        "model": "pytorch_mlp",
+        "cohort": "Youtube05",
+        "rows": 276,
+        "macro_f1": 0.5437452685896149
+      }
+    ],
+    "selected_original": "tfidf_logistic",
+    "mode": "frozen cross-channel transfer"
+  },
+  "retail": {
+    "audit": {
+      "source_rows": 541909,
+      "missing_customer_id": 135080,
+      "exact_duplicate_rows_retained": 5268,
+      "excluded_nonpositive_cancelled_or_missing": 11805,
+      "positive_sale_rows": 530104,
+      "calendar_days": 373,
+      "calendar_days_without_recorded_positive_sales": 69,
+      "period": [
+        "2010-12-01",
+        "2011-12-08"
+      ]
+    },
+    "segmentation": {
+      "rows": 4337,
+      "silhouette": 0.4357442693599883,
+      "seed_stability_ari": 1.0,
+      "profiles": [
+        {
+          "cluster": 0,
+          "members": 1658,
+          "median_recency": 15.461805555555555,
+          "median_orders": 6.0,
+          "median_value_gbp": 2068.96
+        },
+        {
+          "cluster": 1,
+          "members": 2679,
+          "median_recency": 94.575,
+          "median_orders": 1.0,
+          "median_value_gbp": 364.6
+        }
+      ]
+    },
+    "forecast": {
+      "metrics": [
+        {
+          "model": "holt_winters",
+          "original_wape": 0.1049778406917543,
+          "mae": 53673.57792930645,
+          "rmse": 63780.04608376298,
+          "wape": 0.17479667178158384,
+          "bias_pct": -0.02465633740458304
+        },
+        {
+          "model": "pytorch_mlp",
+          "original_wape": 0.1671071348504161,
+          "mae": 67370.52085546874,
+          "rmse": 82169.30423476716,
+          "wape": 0.21940297770418984,
+          "bias_pct": -0.07836252639609587
+        },
+        {
+          "model": "seasonal_naive",
+          "original_wape": 0.1505220657691543,
+          "mae": 50037.00549999999,
+          "rmse": 61471.59029331407,
+          "wape": 0.1629535865642602,
+          "bias_pct": -0.03620870990292794
+        },
+        {
+          "model": "xgboost",
+          "original_wape": 0.1139310257317512,
+          "mae": 52109.30724951171,
+          "rmse": 63070.212857090526,
+          "wape": 0.16970237177136707,
+          "bias_pct": -0.03205427601176052
+        }
+      ],
+      "weekly": [
+        {
+          "fold": 1,
+          "model": "seasonal_naive",
+          "origin": "2011-09-15",
+          "actual": 310267.32999999996,
+          "forecast": 252254.59999999998
+        },
+        {
+          "fold": 1,
+          "model": "holt_winters",
+          "origin": "2011-09-15",
+          "actual": 310267.32999999996,
+          "forecast": 263315.6341509336
+        },
+        {
+          "fold": 1,
+          "model": "xgboost",
+          "origin": "2011-09-15",
+          "actual": 310267.32999999996,
+          "forecast": 196900.18969726562
+        },
+        {
+          "fold": 1,
+          "model": "pytorch_mlp",
+          "origin": "2011-09-15",
+          "actual": 310267.32999999996,
+          "forecast": 205311.80859375
+        },
+        {
+          "fold": 2,
+          "model": "seasonal_naive",
+          "origin": "2011-09-22",
+          "actual": 227783.04200000002,
+          "forecast": 310267.32999999996
+        },
+        {
+          "fold": 2,
+          "model": "holt_winters",
+          "origin": "2011-09-22",
+          "actual": 227783.04200000002,
+          "forecast": 328765.8774468205
+        },
+        {
+          "fold": 2,
+          "model": "xgboost",
+          "origin": "2011-09-22",
+          "actual": 227783.04200000002,
+          "forecast": 259287.89111328125
+        },
+        {
+          "fold": 2,
+          "model": "pytorch_mlp",
+          "origin": "2011-09-22",
+          "actual": 227783.04200000002,
+          "forecast": 232338.060546875
+        },
+        {
+          "fold": 3,
+          "model": "seasonal_naive",
+          "origin": "2011-09-29",
+          "actual": 309663.88,
+          "forecast": 227783.04200000002
+        },
+        {
+          "fold": 3,
+          "model": "holt_winters",
+          "origin": "2011-09-29",
+          "actual": 309663.88,
+          "forecast": 231641.42945591142
+        },
+        {
+          "fold": 3,
+          "model": "xgboost",
+          "origin": "2011-09-29",
+          "actual": 309663.88,
+          "forecast": 231477.388671875
+        },
+        {
+          "fold": 3,
+          "model": "pytorch_mlp",
+          "origin": "2011-09-29",
+          "actual": 309663.88,
+          "forecast": 158838.611328125
+        },
+        {
+          "fold": 4,
+          "model": "seasonal_naive",
+          "origin": "2011-10-06",
+          "actual": 236732.68,
+          "forecast": 309663.88
+        },
+        {
+          "fold": 4,
+          "model": "holt_winters",
+          "origin": "2011-10-06",
+          "actual": 236732.68,
+          "forecast": 316273.30022126634
+        },
+        {
+          "fold": 4,
+          "model": "xgboost",
+          "origin": "2011-10-06",
+          "actual": 236732.68,
+          "forecast": 318482.88671875
+        },
+        {
+          "fold": 4,
+          "model": "pytorch_mlp",
+          "origin": "2011-10-06",
+          "actual": 236732.68,
+          "forecast": 348498.5
+        },
+        {
+          "fold": 5,
+          "model": "seasonal_naive",
+          "origin": "2011-10-13",
+          "actual": 259449.22,
+          "forecast": 236732.68
+        },
+        {
+          "fold": 5,
+          "model": "holt_winters",
+          "origin": "2011-10-13",
+          "actual": 259449.22,
+          "forecast": 228737.49293895473
+        },
+        {
+          "fold": 5,
+          "model": "xgboost",
+          "origin": "2011-10-13",
+          "actual": 259449.22,
+          "forecast": 291713.02734375
+        },
+        {
+          "fold": 5,
+          "model": "pytorch_mlp",
+          "origin": "2011-10-13",
+          "actual": 259449.22,
+          "forecast": 227651.73828125
+        },
+        {
+          "fold": 6,
+          "model": "seasonal_naive",
+          "origin": "2011-10-20",
+          "actual": 260984.5,
+          "forecast": 259449.22
+        },
+        {
+          "fold": 6,
+          "model": "holt_winters",
+          "origin": "2011-10-20",
+          "actual": 260984.5,
+          "forecast": 261519.9403571205
+        },
+        {
+          "fold": 6,
+          "model": "xgboost",
+          "origin": "2011-10-20",
+          "actual": 260984.5,
+          "forecast": 283207.2429199219
+        },
+        {
+          "fold": 6,
+          "model": "pytorch_mlp",
+          "origin": "2011-10-20",
+          "actual": 260984.5,
+          "forecast": 324358.8125
+        },
+        {
+          "fold": 7,
+          "model": "seasonal_naive",
+          "origin": "2011-10-27",
+          "actual": 271111.06,
+          "forecast": 260984.5
+        },
+        {
+          "fold": 7,
+          "model": "holt_winters",
+          "origin": "2011-10-27",
+          "actual": 271111.06,
+          "forecast": 252689.63196221282
+        },
+        {
+          "fold": 7,
+          "model": "xgboost",
+          "origin": "2011-10-27",
+          "actual": 271111.06,
+          "forecast": 264196.85974121094
+        },
+        {
+          "fold": 7,
+          "model": "pytorch_mlp",
+          "origin": "2011-10-27",
+          "actual": 271111.06,
+          "forecast": 295131.078125
+        },
+        {
+          "fold": 8,
+          "model": "seasonal_naive",
+          "origin": "2011-11-03",
+          "actual": 386641.58,
+          "forecast": 271111.06
+        },
+        {
+          "fold": 8,
+          "model": "holt_winters",
+          "origin": "2011-11-03",
+          "actual": 386641.58,
+          "forecast": 270939.80232228973
+        },
+        {
+          "fold": 8,
+          "model": "xgboost",
+          "origin": "2011-11-03",
+          "actual": 386641.58,
+          "forecast": 275774.6826171875
+        },
+        {
+          "fold": 8,
+          "model": "pytorch_mlp",
+          "origin": "2011-11-03",
+          "actual": 386641.58,
+          "forecast": 313634.61328125
+        },
+        {
+          "fold": 9,
+          "model": "seasonal_naive",
+          "origin": "2011-11-10",
+          "actual": 391615.56999999995,
+          "forecast": 386641.58
+        },
+        {
+          "fold": 9,
+          "model": "holt_winters",
+          "origin": "2011-11-10",
+          "actual": 391615.56999999995,
+          "forecast": 378607.55568922556
+        },
+        {
+          "fold": 9,
+          "model": "xgboost",
+          "origin": "2011-11-10",
+          "actual": 391615.56999999995,
+          "forecast": 396568.76416015625
+        },
+        {
+          "fold": 9,
+          "model": "pytorch_mlp",
+          "origin": "2011-11-10",
+          "actual": 391615.56999999995,
+          "forecast": 337379.2265625
+        },
+        {
+          "fold": 10,
+          "model": "seasonal_naive",
+          "origin": "2011-11-17",
+          "actual": 331312.31,
+          "forecast": 391615.56999999995
+        },
+        {
+          "fold": 10,
+          "model": "holt_winters",
+          "origin": "2011-11-17",
+          "actual": 331312.31,
+          "forecast": 393484.1717255768
+        },
+        {
+          "fold": 10,
+          "model": "xgboost",
+          "origin": "2011-11-17",
+          "actual": 331312.31,
+          "forecast": 375701.77014160156
+        },
+        {
+          "fold": 10,
+          "model": "pytorch_mlp",
+          "origin": "2011-11-17",
+          "actual": 331312.31,
+          "forecast": 385818.6953125
+        },
+        {
+          "fold": 11,
+          "model": "seasonal_naive",
+          "origin": "2011-11-24",
+          "actual": 313519.14,
+          "forecast": 331312.31
+        },
+        {
+          "fold": 11,
+          "model": "holt_winters",
+          "origin": "2011-11-24",
+          "actual": 313519.14,
+          "forecast": 346903.56680784246
+        },
+        {
+          "fold": 11,
+          "model": "xgboost",
+          "origin": "2011-11-24",
+          "actual": 313519.14,
+          "forecast": 350034.64392089844
+        },
+        {
+          "fold": 11,
+          "model": "pytorch_mlp",
+          "origin": "2011-11-24",
+          "actual": 313519.14,
+          "forecast": 315147.349609375
+        },
+        {
+          "fold": 12,
+          "model": "seasonal_naive",
+          "origin": "2011-12-01",
+          "actual": 385674.83,
+          "forecast": 313519.14
+        },
+        {
+          "fold": 12,
+          "model": "holt_winters",
+          "origin": "2011-12-01",
+          "actual": 385674.83,
+          "forecast": 321024.1728874212
+        },
+        {
+          "fold": 12,
+          "model": "xgboost",
+          "origin": "2011-12-01",
+          "actual": 385674.83,
+          "forecast": 323297.6365966797
+        },
+        {
+          "fold": 12,
+          "model": "pytorch_mlp",
+          "origin": "2011-12-01",
+          "actual": 385674.83,
+          "forecast": 251899.92578125
+        }
+      ],
+      "currency": "GBP",
+      "origins": 12
+    },
+    "mode": "source-native refit methodology reproduction; no frozen currency-dependent weight transfer"
+  }
+}
