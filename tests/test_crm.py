@@ -497,6 +497,75 @@ class CRMIntegrationTests(unittest.TestCase):
             self.assertEqual(self.client.get(root+"/alerts",headers=viewer).json(),[])
             self.assertEqual(self.client.get(root+"/forecasts?currency=EUR",headers=viewer).json()["net_cash"]["status"],"awaiting_observations")
 
+    def test_00_campaign_optimization(self):
+        from datetime import datetime,timezone,timedelta
+        from backend import ai_campaign,ai_icp
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            now=datetime.now(timezone.utc);start=(now-timedelta(days=30)).date();end=now.date()
+            with psycopg.connect(self.owner) as conn:
+                brand=create_brand(conn,self.work,"Campaign optimization structural","EUR")
+                for role in ("sales","viewer"): grant_membership(conn,self.work,f"{role}@example.test",role,[self.brand,brand])
+                source=authorize_operational_source(conn,self.work,brand,TEST_SOURCE,"owner@example.test","campaign optimization test","isolated test")
+                stage=conn.execute("INSERT INTO stp.pipeline_stages(workspace_id,brand_id,code,name,lifecycle,outcome,ordinal) VALUES (%s,%s,'won','Won','customer','won',1) RETURNING id",(self.work,brand)).fetchone()[0]
+                campaign=conn.execute("INSERT INTO stp.campaigns(workspace_id,brand_id,source_authorization_id,name,channel) VALUES (%s,%s,%s,'Structural optimization campaign','web') RETURNING id",(self.work,brand,source)).fetchone()[0]
+                for i in range(5):
+                    account=conn.execute("INSERT INTO stp.accounts(workspace_id,brand_id,source_authorization_id,name,country_code,created_at) VALUES (%s,%s,%s,%s,'DK',%s) RETURNING id",(self.work,brand,source,f"Structural campaign account {i}",now-timedelta(days=25))).fetchone()[0]
+                    touch=conn.execute("INSERT INTO stp.touchpoints(workspace_id,brand_id,source_authorization_id,account_id,campaign_id,external_key,channel,occurred_at) VALUES (%s,%s,%s,%s,%s,%s,'web',%s) RETURNING id",(self.work,brand,source,account,campaign,f"touch-{i}",now-timedelta(days=24))).fetchone()[0]
+                    if i<2:
+                        conn.execute("""INSERT INTO stp.opportunities(workspace_id,brand_id,account_id,source_authorization_id,stage_id,outcome,currency,won_value_minor,created_at,closed_at,first_touch_id)
+                            VALUES (%s,%s,%s,%s,%s,'won','EUR',90000,%s,%s,%s)""",(self.work,brand,account,source,stage,now-timedelta(days=20),now-timedelta(days=10),touch))
+                conn.execute("INSERT INTO stp.campaign_spend(workspace_id,brand_id,campaign_id,source_authorization_id,external_key,period_start,period_end,amount_minor,currency) VALUES (%s,%s,%s,%s,'cost-1',%s,%s,200000,'EUR')",(self.work,brand,campaign,source,start,end))
+            root=f"/api/v2/workspaces/{self.work}/brands/{brand}/campaign-optimization"
+            query=f"?start={start}&end={end}&currency=EUR";sales=self.login("sales");viewer=self.login("viewer")
+            self.assertEqual(self.client.get(root+"/overview"+query).status_code,401)
+            overview=self.client.get(root+"/overview"+query,headers=viewer)
+            self.assertEqual(overview.status_code,200,overview.text)
+            row=overview.json()["campaigns"][0]
+            self.assertEqual((row["accounts_touched"],row["first_touch_wins"],row["booked_return_pct"]),(5,2,-10))
+            self.assertIn("review_budget_allocation",row["allowed_actions"])
+            self.assertEqual(self.client.get(root+"/overview"+query+"&market=DK",headers=sales).json()["campaigns"][0]["priority"],"evidence_needed")
+            body={"request_id":str(uuid4()),"campaign_id":str(campaign),"start":str(start),"end":str(end),"currency":"EUR","confirm_context_transfer":True}
+            output={"action":"review_budget_allocation","rationale":"Recorded booked return proxy is negative.","next_steps":"Review attribution and budget allocation.","due_days":3}
+            self.assertEqual(self.client.post(root+"/recommendations",json=body,headers=viewer).status_code,403)
+            self.assertEqual(self.client.post(root+"/recommendations",json={**body,"confirm_context_transfer":False},headers=sales).status_code,422)
+            with patch.object(ai_campaign,"generate",return_value=output) as model:
+                generated=self.client.post(root+"/recommendations",json=body,headers=sales)
+                self.assertEqual(generated.status_code,200,generated.text)
+                self.assertEqual(generated.json()["status"],"completed",generated.text)
+                self.assertNotIn("Structural optimization campaign",str(model.call_args.args[0]))
+                self.assertNotIn(str(campaign),str(model.call_args.args[0]))
+                self.assertEqual(self.client.post(root+"/recommendations",json=body,headers=sales).status_code,200)
+                self.assertEqual(model.call_count,1)
+            key=generated.json()["id"]
+            decision={"decision":"approved","reason":"Reviewed recorded evidence"}
+            self.assertEqual(self.client.post(root+f"/recommendations/{key}/review",json=decision,headers=viewer).status_code,403)
+            approved=self.client.post(root+f"/recommendations/{key}/review",json=decision,headers=sales)
+            self.assertEqual(approved.status_code,200,approved.text)
+            self.assertEqual(approved.json()["task_state"],"open")
+            self.assertEqual(self.client.post(root+f"/recommendations/{key}/review",json=decision,headers=sales).status_code,200)
+            done=self.client.post(root+f"/recommendations/{key}/finish",json={"state":"completed"},headers=sales)
+            self.assertEqual(done.status_code,200,done.text)
+            self.assertEqual(done.json()["task_state"],"completed")
+            self.assertEqual(self.client.post(root+f"/recommendations/{key}/finish",json={"state":"cancelled"},headers=sales).status_code,409)
+            second={**body,"request_id":str(uuid4())}
+            with patch.object(ai_campaign,"generate",return_value=output):
+                self.assertEqual(self.client.post(root+"/recommendations",json=second,headers=sales).status_code,200)
+            with psycopg.connect(self.owner) as conn:
+                conn.execute("INSERT INTO stp.campaign_spend(workspace_id,brand_id,campaign_id,source_authorization_id,external_key,period_start,period_end,amount_minor,currency) VALUES (%s,%s,%s,%s,'cost-2',%s,%s,10000,'EUR')",(self.work,brand,campaign,source,start,end))
+            self.assertEqual(self.client.post(root+f"/recommendations/{second['request_id']}/review",json=decision,headers=sales).status_code,409)
+            rejected=self.client.post(root+f"/recommendations/{second['request_id']}/review",json={"decision":"rejected","reason":"Evidence changed"},headers=sales)
+            self.assertEqual(rejected.status_code,200,rejected.text)
+            self.assertIsNone(rejected.json()["task_state"])
+            with patch.object(ai_campaign,"generate",side_effect=ai_icp.AIError("Unavailable")):
+                fail=self.client.post(root+"/recommendations",json={**body,"request_id":str(uuid4())},headers=sales)
+                self.assertEqual(fail.status_code,200,fail.text)
+                self.assertEqual(fail.json()["status"],"failed")
+            with psycopg.connect(self.owner) as conn:
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.outreach_dispatches WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],0)
+                conn.execute("UPDATE stp.source_authorizations SET status='revoked' WHERE id=%s",(source,))
+            self.assertEqual(self.client.get(root+"/recommendations",headers=viewer).json(),[])
+            self.assertEqual(self.client.get(root+"/overview"+query,headers=viewer).json()["campaigns"],[])
+
     def login(self,role):
         result=self.client.post("/api/v2/auth/login",json={"email":f"{role}@example.test","password":PW})
         self.assertEqual(result.status_code,200)

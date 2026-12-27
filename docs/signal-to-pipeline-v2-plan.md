@@ -123,7 +123,7 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 
 - [x] Build marketing and sales dashboards with recorded KPI definitions, interactive charts and brand comparison. [Implementation and verification](phase-5-marketing-sales-dashboards.md).
 - [x] Integrate observed churn alerts and recorded-value forecasting scenarios, with compatible operational model approval pending. [Implementation and verification](phase-5-churn-forecast-intelligence.md).
-- [ ] Add campaign optimization recommendations.
+- [x] Add campaign optimization recommendations, aggregate audience analysis and reviewed internal tasks. [Implementation and verification](phase-5-campaign-optimization.md).
 - [ ] Implement source and model compatibility checks.
 
 ### Phase 6 — Testing and deployment

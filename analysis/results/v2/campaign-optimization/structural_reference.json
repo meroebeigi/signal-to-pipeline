@@ -1,0 +1,276 @@
+{
+  "label": "STRUCTURAL CALCULATION REFERENCE \u2014 not actual campaign results",
+  "overview": {
+    "currency": "EUR",
+    "market": null,
+    "start": "2026-01-01",
+    "end": "2026-01-31",
+    "source_count": 1,
+    "available_markets": [
+      "DK",
+      "DE"
+    ],
+    "campaigns": [
+      {
+        "id": "00000000-0000-0000-0000-000000000011",
+        "name": "Structural campaign \u00b7 incomplete cost",
+        "channel": "web",
+        "currency": "EUR",
+        "market": null,
+        "touchpoints": 4,
+        "accounts_touched": 3,
+        "first_touch_wins": 0,
+        "booked_value_minor": null,
+        "spend_minor": null,
+        "cost_partial": false,
+        "booked_return_pct": null,
+        "market_spend_unavailable": false,
+        "unattributed_wins": 0,
+        "audience": {
+          "profile_available": true,
+          "assessed_accounts": 3,
+          "high_fit_accounts": 1,
+          "approved_target_accounts": 0
+        },
+        "prior_period": null,
+        "priority": "evidence_needed",
+        "reason": "Recorded spend or attribution coverage is incomplete",
+        "allowed_actions": [
+          "reconcile_spend",
+          "review_tracking"
+        ]
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000012",
+        "name": "Structural campaign \u00b7 targeting review",
+        "channel": "web",
+        "currency": "EUR",
+        "market": null,
+        "touchpoints": 12,
+        "accounts_touched": 8,
+        "first_touch_wins": 2,
+        "booked_value_minor": 180000,
+        "spend_minor": 200000,
+        "cost_partial": false,
+        "booked_return_pct": -10.0,
+        "market_spend_unavailable": false,
+        "unattributed_wins": 0,
+        "audience": {
+          "profile_available": true,
+          "assessed_accounts": 8,
+          "high_fit_accounts": 4,
+          "approved_target_accounts": 3
+        },
+        "prior_period": {
+          "touchpoints": 9,
+          "accounts_touched": 6,
+          "first_touch_wins": 1,
+          "booked_value_minor": 95000,
+          "spend_minor": 120000,
+          "booked_return_pct": -20.83
+        },
+        "priority": "investigate",
+        "reason": "Recorded first-touch booked-return proxy is negative",
+        "allowed_actions": [
+          "review_budget_allocation",
+          "review_message",
+          "review_targeting"
+        ]
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000013",
+        "name": "Structural campaign \u00b7 small sample",
+        "channel": "web",
+        "currency": "EUR",
+        "market": null,
+        "touchpoints": 2,
+        "accounts_touched": 1,
+        "first_touch_wins": 1,
+        "booked_value_minor": 150000,
+        "spend_minor": 30000,
+        "cost_partial": false,
+        "booked_return_pct": 400.0,
+        "market_spend_unavailable": false,
+        "unattributed_wins": 0,
+        "audience": {
+          "profile_available": true,
+          "assessed_accounts": 1,
+          "high_fit_accounts": 0,
+          "approved_target_accounts": 0
+        },
+        "prior_period": null,
+        "priority": "investigate",
+        "reason": "Limited observed account or win sample",
+        "allowed_actions": [
+          "review_sample",
+          "review_message",
+          "review_targeting"
+        ]
+      }
+    ]
+  },
+  "market_dk": {
+    "currency": "EUR",
+    "market": "DK",
+    "start": "2026-01-01",
+    "end": "2026-01-31",
+    "source_count": 1,
+    "available_markets": [
+      "DK",
+      "DE"
+    ],
+    "campaigns": [
+      {
+        "id": "00000000-0000-0000-0000-000000000011",
+        "name": "Structural campaign \u00b7 incomplete cost",
+        "channel": "web",
+        "currency": "EUR",
+        "market": "DK",
+        "touchpoints": 4,
+        "accounts_touched": 3,
+        "first_touch_wins": 0,
+        "booked_value_minor": null,
+        "spend_minor": null,
+        "cost_partial": false,
+        "booked_return_pct": null,
+        "market_spend_unavailable": true,
+        "unattributed_wins": 0,
+        "audience": {
+          "profile_available": true,
+          "assessed_accounts": 3,
+          "high_fit_accounts": 1,
+          "approved_target_accounts": 0
+        },
+        "prior_period": null,
+        "priority": "evidence_needed",
+        "reason": "Recorded spend or attribution coverage is incomplete",
+        "allowed_actions": [
+          "reconcile_spend",
+          "review_tracking"
+        ]
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000012",
+        "name": "Structural campaign \u00b7 targeting review",
+        "channel": "web",
+        "currency": "EUR",
+        "market": "DK",
+        "touchpoints": 12,
+        "accounts_touched": 8,
+        "first_touch_wins": 2,
+        "booked_value_minor": 180000,
+        "spend_minor": null,
+        "cost_partial": false,
+        "booked_return_pct": null,
+        "market_spend_unavailable": true,
+        "unattributed_wins": 0,
+        "audience": {
+          "profile_available": true,
+          "assessed_accounts": 8,
+          "high_fit_accounts": 4,
+          "approved_target_accounts": 3
+        },
+        "prior_period": {
+          "touchpoints": 9,
+          "accounts_touched": 6,
+          "first_touch_wins": 1,
+          "booked_value_minor": 95000,
+          "spend_minor": 120000,
+          "booked_return_pct": -20.83
+        },
+        "priority": "evidence_needed",
+        "reason": "Recorded spend or attribution coverage is incomplete",
+        "allowed_actions": [
+          "reconcile_spend",
+          "review_tracking"
+        ]
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000013",
+        "name": "Structural campaign \u00b7 small sample",
+        "channel": "web",
+        "currency": "EUR",
+        "market": "DK",
+        "touchpoints": 2,
+        "accounts_touched": 1,
+        "first_touch_wins": 1,
+        "booked_value_minor": 150000,
+        "spend_minor": null,
+        "cost_partial": false,
+        "booked_return_pct": null,
+        "market_spend_unavailable": true,
+        "unattributed_wins": 0,
+        "audience": {
+          "profile_available": true,
+          "assessed_accounts": 1,
+          "high_fit_accounts": 0,
+          "approved_target_accounts": 0
+        },
+        "prior_period": null,
+        "priority": "evidence_needed",
+        "reason": "Recorded spend or attribution coverage is incomplete",
+        "allowed_actions": [
+          "reconcile_spend",
+          "review_tracking"
+        ]
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "id": "structural-recommendation",
+      "status": "completed",
+      "recommendation": {
+        "evidence": {
+          "campaign_id": "00000000-0000-0000-0000-000000000012",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "currency": "EUR",
+          "market": null,
+          "context": {
+            "channel": "web",
+            "currency": "EUR",
+            "market": null,
+            "touchpoints": 12,
+            "accounts_touched": 8,
+            "first_touch_wins": 2,
+            "booked_value_minor": 180000,
+            "spend_minor": 200000,
+            "cost_partial": false,
+            "booked_return_pct": -10.0,
+            "market_spend_unavailable": false,
+            "unattributed_wins": 0,
+            "audience": {
+              "profile_available": true,
+              "assessed_accounts": 8,
+              "high_fit_accounts": 4,
+              "approved_target_accounts": 3
+            },
+            "prior_period": {
+              "touchpoints": 9,
+              "accounts_touched": 6,
+              "first_touch_wins": 1,
+              "booked_value_minor": 95000,
+              "spend_minor": 120000,
+              "booked_return_pct": -20.83
+            },
+            "priority": "investigate",
+            "reason": "Recorded first-touch booked-return proxy is negative",
+            "allowed_actions": [
+              "review_budget_allocation",
+              "review_message",
+              "review_targeting"
+            ]
+          }
+        },
+        "suggestion": {
+          "action": "review_targeting",
+          "rationale": "Structural reference: four of eight assessed accounts have high fit, and the recorded first-touch booked-return proxy is negative. Attribution is descriptive and does not establish cause.",
+          "next_steps": "Review account selection with the approved profile and compare future recorded outcomes after a human-approved change.",
+          "due_days": 10
+        }
+      },
+      "review": null
+    }
+  ]
+}

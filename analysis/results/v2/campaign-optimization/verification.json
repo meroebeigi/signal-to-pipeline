@@ -1,0 +1,14 @@
+{
+  "milestone": "5.3",
+  "regression_tests": {"passed": 103, "failed": 0, "skipped": 0},
+  "targeted_tests": {"campaign_unit_passed": 3, "native_crm_passed": 11},
+  "migration": {"applied": "008_campaign_optimization_reviews.sql", "total_migrations": 8, "tables": 59, "rls_tables": 50, "policies": 119},
+  "live_ai_smoke": {"provider": "groq", "model": "openai/gpt-oss-20b", "input": "structural campaign aggregate only", "validated": true, "action": "review_targeting", "due_days": 10},
+  "frontend_javascript_syntax": "passed",
+  "browser_ui_smoke": {"status": "passed", "browser": "headless Chrome", "data": "isolated mocked structural aggregate responses", "checks": ["campaign prioritization", "comparative charts", "market cost suppression", "approval", "internal task completion", "existing dashboard regression", "no browser errors"], "visualization": "structural-campaign.png"},
+  "local_http_smoke": {"readiness": 200, "crm": 200, "campaign_javascript": 200, "unauthenticated_campaign_optimization": 401},
+  "native_structural_reference": {"accounts_touched": 5, "first_touch_wins": 2, "booked_value_eur_minor": 180000, "observed_spend_eur_minor": 200000, "booked_return_proxy_pct": -10},
+  "native_crm": "Disposable PostgreSQL tests verified aggregate source eligibility, comparison, role denial, AI replay and failed generation, stale evidence rejection, immutable review, internal task completion, rejected review without task and source revocation.",
+  "external_dispatches_created": 0,
+  "operational_prerequisites": "Authorized real campaign records, independently established cost and attribution coverage, and an actual business pilot. No live campaign result, external execution or budget change is claimed."
+}

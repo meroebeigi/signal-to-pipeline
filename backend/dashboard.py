@@ -112,7 +112,7 @@ def calculate(data,start,end,currency,market=None,as_of=None):
         incomplete=any(r["campaign_id"]==key and r not in included for r in costs)
         if not touches and not wins and spend_total is None: continue
         value=total(r["won_value_minor"] for r in wins)
-        all_campaign_rows.append({"name":c["name"],"channel":c["channel"],"touchpoints":len(touches),"accounts_touched":len({r["account_id"] for r in touches}),"first_touch_wins":len(wins),"booked_value_minor":value,"spend_minor":spend_total,"cost_partial":incomplete,"booked_return_pct":pct(value-spend_total,spend_total) if value is not None and spend_total and not incomplete and not unattributed else None})
+        all_campaign_rows.append({"campaign_id":key,"name":c["name"],"channel":c["channel"],"touchpoints":len(touches),"accounts_touched":len({r["account_id"] for r in touches}),"first_touch_wins":len(wins),"booked_value_minor":value,"spend_minor":spend_total,"cost_partial":incomplete,"booked_return_pct":pct(value-spend_total,spend_total) if value is not None and spend_total and not incomplete and not unattributed else None})
     # Cohort stage reach is reconstructed only from eligible recorded stage transitions and the immutable initial stage when available.
     history=defaultdict(list)
     for h in data["history"]: history[h["opportunity_id"]].append(h)
