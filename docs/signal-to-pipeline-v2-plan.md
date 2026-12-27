@@ -130,7 +130,7 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 
 - [x] Conduct independent eligible real-data evaluation and document incompatible or pending model populations. [Results](phase-6-independent-validation.md).
 - [x] Evaluate the platform on audited public business datasets in benchmark mode. [Results and limitations](phase-6-public-platform-evaluation.md). Authorized company pilot validation remains outside the completed benchmark milestone.
-- [ ] Test permissions, integrations and workflow safeguards.
+- [x] Test permissions, integrations and workflow safeguards. [Verification results and limitations](phase-6-safeguard-verification.md).
 - [ ] Deploy application and prepare portfolio documentation.
 
 First complete vertical integration: Apollo prospect discovery → Clay enrichment → qualification using verified signals and compatible models/rules → AI outreach draft → human approval → authorized manual outreach → recorded campaign activity and analytics. Progress must remain demonstrable without inventing results. The application can operate on permitted imported records, including authorized campaign outcomes when available.

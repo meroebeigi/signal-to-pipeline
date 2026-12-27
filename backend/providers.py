@@ -41,8 +41,11 @@ def discover(name, location, limit):
     if location:
         filters["organization_locations"] = [location]
     data = request("apollo", "POST", "/mixed_companies/search", filters)
+    rows = data.get("organizations")
+    if not isinstance(rows, list):
+        raise ProviderError("Apollo organization results unavailable")
     results = []
-    for row in data.get("organizations", [])[:limit]:
+    for row in rows[:limit]:
         if not isinstance(row, dict) or not row.get("id") or not row.get("name"):
             continue
         facts = {k: row[k] for k in ("name", "primary_domain", "industry", "estimated_num_employees") if row.get(k) is not None}
@@ -71,10 +74,13 @@ def clay_result(run, host):
     if data.get("status") != "complete":
         raise ProviderError("Clay run failed or returned an unrecognized status")
     rows = data.get("data", [])
-    if len(rows) != 1 or rows[0].get("status") != "complete":
+    if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict) or rows[0].get("status") != "complete":
         raise ProviderError("Clay enrichment row unavailable")
-    company = (rows[0].get("result") or {}).get("Enrich Company") or {}
+    result = rows[0].get("result")
+    if not isinstance(result, dict) or not isinstance(result.get("Enrich Company"), dict):
+        raise ProviderError("Clay company result unavailable")
+    company = result["Enrich Company"]
     fields = {k: company[k] for k in ("name", "domain", "industry", "employee_count", "size", "annual_revenue", "country", "founded") if company.get(k) is not None}
-    if fields and fields.get("domain", "").lower() != host:
+    if fields and (not isinstance(fields.get("domain"), str) or fields["domain"].lower() != host):
         raise ProviderError("Clay company domain did not match the requested account")
     return fields

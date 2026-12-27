@@ -56,6 +56,7 @@ def structured(prompt,evidence,output_schema,name):
             response=client.post(url,headers={"Authorization":"Bearer "+key},json=body)
         if response.status_code!=200: raise AIError(f"AI provider returned HTTP {response.status_code}")
         result=response.json()
+        if not isinstance(result,dict): raise AIError("AI response envelope unavailable")
         if PROVIDER=="groq":
             choices=result.get("choices",[])
             if len(choices)!=1 or choices[0].get("finish_reason")!="stop": raise AIError("AI response was incomplete")
@@ -64,7 +65,7 @@ def structured(prompt,evidence,output_schema,name):
         texts=[c["text"] for item in result.get("output",[]) if item.get("type")=="message" for c in item.get("content",[]) if c.get("type")=="output_text"]
         if len(texts)!=1: raise AIError("AI response did not contain a single structured output")
         return json.loads(texts[0])
-    except (httpx.HTTPError,ValueError,TypeError,KeyError):
+    except (httpx.HTTPError,ValueError,TypeError,KeyError,AttributeError):
         raise AIError("AI provider response or transport unavailable") from None
 
 

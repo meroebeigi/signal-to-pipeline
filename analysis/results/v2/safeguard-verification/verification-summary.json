@@ -1,0 +1,7 @@
+{
+  "final_targeted_fault_and_native_verification": {"passed": 6, "failed": 0, "skipped": 0},
+  "full_regression": {"passed": 115, "failed": 0, "skipped": 0},
+  "browser_scenarios": {"passed": 6, "failed": 0},
+  "read_only_live_provider_credentials": {"passed": 3, "failed": 0},
+  "operational_pilot": "pending"
+}

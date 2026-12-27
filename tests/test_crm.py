@@ -141,6 +141,22 @@ class CRMIntegrationTests(unittest.TestCase):
                 self.assertEqual(response.json()["evidence"]["match_status"],"candidate")
                 self.assertEqual(self.client.post(root+"/enrich",json=job,headers=headers).status_code,200)
                 self.assertEqual(poll.call_count,1)
+            fault={**body,"request_id":str(uuid4())}
+            with patch.object(providers,"discover",side_effect=providers.ProviderError("Provider transport unavailable")):
+                failed=self.client.post(root+"/discover",json=fault,headers=headers)
+                self.assertEqual(failed.status_code,502)
+            with psycopg.connect(self.owner) as conn:
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.provider_events WHERE id=%s",(fault["request_id"],)).fetchone()[0],0)
+            wrong={**job,"request_id":str(uuid4()),"run_id":"unrelated_run"}
+            with patch.object(providers,"clay_result") as poll:
+                self.assertIn(self.client.post(root+"/enrich",json=wrong,headers=headers).status_code,(403,404))
+                poll.assert_not_called()
+            with psycopg.connect(self.owner) as conn:
+                conn.execute("UPDATE stp.source_authorizations SET status='revoked' WHERE id=%s",(provider_source,))
+            with patch.object(providers,"discover") as search:
+                self.assertEqual(self.client.post(root+"/discover",json=body,headers=headers).status_code,403)
+                search.assert_not_called()
+            self.assertEqual(self.client.post(root+f"/candidates/{candidate}/review",json={"accept":True},headers=headers).status_code,403)
 
     def test_00_abm_flow(self):
         from backend import ai_icp
@@ -388,6 +404,7 @@ class CRMIntegrationTests(unittest.TestCase):
             self.assertEqual(self.client.post(root+f"/versions/{key}/dry-run",json=request,headers=sales).status_code,200)
             permission={"request_id":str(uuid4()),"contact_id":str(contact),"channel":"email","source_authorization_id":str(source),"state":"eligible","evidence_ref":"structural permission"}
             self.assertEqual(self.client.post(base+"/outreach/permissions",json=permission,headers=sales).status_code,200)
+            self.assertEqual(self.client.post(root+f"/versions/{key}/review",json={"decision":"approved"},headers=sales).status_code,409)
             result=self.client.post(root+f"/versions/{key}/dry-run",json={**request,"request_id":str(uuid4())},headers=sales)
             self.assertEqual(result.status_code,200,result.text)
             self.assertEqual([s["node_key"] for s in result.json()["steps"]],["start","gate","draft","review","end"])
@@ -411,6 +428,14 @@ class CRMIntegrationTests(unittest.TestCase):
                 failure=self.client.post(root+"/generate",json={**ai,"request_id":str(uuid4())},headers=sales)
                 self.assertEqual(failure.status_code,200,failure.text)
                 self.assertEqual(failure.json()["status"],"failed")
+            current={**request,"request_id":str(uuid4())}
+            revised_key=revised.json()["id"]
+            self.assertEqual(self.client.post(root+f"/versions/{revised_key}/dry-run",json=current,headers=sales).status_code,200)
+            with psycopg.connect(self.owner) as conn:
+                conn.execute("UPDATE stp.source_authorizations SET status='revoked' WHERE id=%s",(source,))
+            self.assertEqual(self.client.post(root+f"/versions/{revised_key}/dry-run",json=current,headers=sales).status_code,403)
+            self.assertEqual(self.client.post(root+f"/versions/{revised_key}/review",json={"decision":"approved"},headers=sales).status_code,409)
+            self.assertEqual(self.client.get(root+f"/versions/{revised_key}/runs",headers=sales).json(),[])
             with psycopg.connect(self.owner) as conn:
                 for table in ("tasks","outreach_drafts","outreach_dispatches"):
                     self.assertEqual(conn.execute(sql.SQL("SELECT count(*) FROM stp.{} WHERE workspace_id=%s AND brand_id=%s").format(sql.Identifier(table)),(self.work,brand)).fetchone()[0],0)

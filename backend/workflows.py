@@ -167,6 +167,7 @@ def dry_run(dsn,token,w,b,key,payload):
         except crm.Missing: previous=None
         if previous:
             if previous["version_id"]!=key or previous["trigger_event_id"]!=payload.trigger_event_id or previous["run_mode"]!="dry_run": raise crm.Conflict("Request ID already in use")
+            context(conn,w,b,crm.one(conn,"activity_events",w,b,previous["trigger_event_id"]))
             return run_view(conn,w,b,payload.request_id)
         event=crm.one(conn,"activity_events",w,b,payload.trigger_event_id)
         data=context(conn,w,b,event)
@@ -187,10 +188,31 @@ def dry_run(dsn,token,w,b,key,payload):
 
 def runs(dsn,token,w,b,key):
     with crm.scope(dsn,token,w,b) as (conn,_,__):
-        crm.one(conn,"workflow_versions",w,b,key)
-        rows=conn.execute("SELECT id FROM stp.workflow_runs WHERE workspace_id=%s AND brand_id=%s AND version_id=%s ORDER BY created_at DESC,id LIMIT 30",(w,b,key)).fetchall()
-        return [run_view(conn,w,b,row["id"]) for row in rows]
+        version(conn,w,b,key)
+        rows=conn.execute("SELECT id,trigger_event_id FROM stp.workflow_runs WHERE workspace_id=%s AND brand_id=%s AND version_id=%s ORDER BY created_at DESC,id LIMIT 30",(w,b,key)).fetchall()
+        visible=[]
+        for row in rows:
+            try:
+                context(conn,w,b,crm.one(conn,"activity_events",w,b,row["trigger_event_id"]))
+            except (Forbidden,EligibilityError,crm.Conflict,crm.Missing):
+                continue
+            visible.append(run_view(conn,w,b,row["id"]))
+        return visible
 
+
+def current_successful_preview(conn,w,b,key):
+    rows=conn.execute("""SELECT id,trigger_event_id FROM stp.workflow_runs
+        WHERE workspace_id=%s AND brand_id=%s AND version_id=%s AND run_mode='dry_run' AND state='completed'
+        ORDER BY created_at DESC""",(w,b,key)).fetchall()
+    for row in rows:
+        try:
+            current=context(conn,w,b,crm.one(conn,"activity_events",w,b,row["trigger_event_id"]))
+        except (Forbidden,EligibilityError,crm.Conflict,crm.Missing):
+            continue
+        trace=run_view(conn,w,b,row["id"])["steps"]
+        if trace and trace[0]["outcome"].get("evidence_context")==current and not any(step["side_effect"] for step in trace):
+            return True
+    return False
 
 def review(dsn,token,w,b,key,payload):
     with crm.scope(dsn,token,w,b,True) as (conn,actor,_):
@@ -202,7 +224,7 @@ def review(dsn,token,w,b,key,payload):
             if prior["decision"]!=payload.decision: raise crm.Conflict("Release already reviewed; create a new version")
             return prior
         if family(conn,w,b,row["workflow_key"])["id"]!=key: raise crm.Conflict("Only the latest version can be reviewed")
-        if payload.decision=="approved" and not conn.execute("SELECT 1 FROM stp.workflow_runs WHERE workspace_id=%s AND brand_id=%s AND version_id=%s AND run_mode='dry_run' AND state='completed'",(w,b,key)).fetchone(): raise crm.Conflict("Complete a successful dry run before release approval")
+        if payload.decision=="approved" and not current_successful_preview(conn,w,b,key): raise crm.Conflict("Complete a successful dry run with current evidence before release approval")
         fields={"version_id":key,"decision":payload.decision,"reviewed_at":now()}
         crm.command("workflow_release",w,b,actor,fields)
         release=crm.insert(conn,"workflow_releases",{"workspace_id":w,"brand_id":b,"reviewer_id":actor,**fields})

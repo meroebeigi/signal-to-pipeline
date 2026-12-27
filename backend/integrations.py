@@ -65,16 +65,21 @@ def discover(dsn, token, workspace, brand, payload):
 def review(dsn,token,workspace,brand,key,payload):
     with crm.scope(dsn,token,workspace,brand,True) as (conn,actor,_):
         row=crm.one(conn,"prospect_candidates",workspace,brand,key,True)
-        if row["status"]=="linked": return row
         origin=crm.one(conn,"provider_events",workspace,brand,row["provider_event_id"])
         c=connection(conn,workspace,brand,origin["connection_id"],"apollo")
+        if row["status"]=="linked":
+            linked=crm.one(conn,"accounts",workspace,brand,row["account_id"])
+            crm.source_for(conn,workspace,brand,linked["source_authorization_id"])
+            return row
         fields={"status":"rejected","reviewed_by":actor,"reviewed_at":datetime.now(timezone.utc)}
         if payload.accept:
             facts=row["facts"]
             host=providers.domain(facts.get("primary_domain"))
             conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))",(f"account:{workspace}:{brand}:{host}",))
-            existing=conn.execute("SELECT id FROM stp.accounts WHERE workspace_id=%s AND brand_id=%s AND lower(domain)=%s AND archived_at IS NULL",(workspace,brand,host)).fetchone()
-            if existing: account_id=existing["id"]
+            existing=conn.execute("SELECT id,source_authorization_id FROM stp.accounts WHERE workspace_id=%s AND brand_id=%s AND lower(domain)=%s AND archived_at IS NULL",(workspace,brand,host)).fetchone()
+            if existing:
+                crm.source_for(conn,workspace,brand,existing["source_authorization_id"])
+                account_id=existing["id"]
             else:
                 account_id=key
                 data={"name":facts["name"],"domain":host,"industry":facts.get("industry"),"employees":facts.get("estimated_num_employees"),"country_code":None}
@@ -94,6 +99,7 @@ def enrich(dsn,token,workspace,brand,payload):
         c=connection(conn,workspace,brand,payload.connection_id,"clay")
         account=crm.one(conn,"accounts",workspace,brand,payload.account_id)
         if account["archived_at"]: raise crm.Conflict("Account archived")
+        crm.source_for(conn,workspace,brand,account["source_authorization_id"])
         host=providers.domain(account["domain"])
         lock(conn,workspace,brand,payload.request_id)
         try: previous=crm.one(conn,"provider_events",workspace,brand,payload.request_id)

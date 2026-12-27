@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "http_status": 200,
+      "provider": "Apollo",
+      "status": "authenticated",
+      "authenticated": true
+    },
+    {
+      "http_status": 200,
+      "provider": "Clay",
+      "status": "authenticated"
+    },
+    {
+      "http_status": 200,
+      "provider": "Groq",
+      "status": "authenticated",
+      "configured_model_available": true
+    }
+  ],
+  "scope": "Read-only credential and model availability checks; no company search, enrichment or generation"
+}
