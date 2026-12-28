@@ -7,7 +7,7 @@ This index preserves reproducibility and prior design decisions. These experimen
 | [Initial requirements](project-requirements.md), [expanded scope](expanded-project-scope.md) | Superseded by general B2B 2.0 scope |
 | [Original inventory](../data/README.md), [additional inventory](../data/ADDITIONAL_DATASETS.md) | Historical records; 2.0 eligibility determined by new registry |
 | [Customer journey](customer-journey-and-automation.md), [SQLite architecture](system-architecture-and-database.md), [schema](../database/schema.sql) | Reuse concepts; redesign for tenant isolation, real records and external integrations |
-| [UI prototype](ui-ux-prototype.md), [fictional HTML prototype](../prototype/index.html) | Legacy design artifact with fictional records. Do not use for current demonstrations or evidence. |
+| [Connected UI](ui-ux-prototype.md), [workspace entry](../prototype/index.html) | The former fictional UI has been replaced by the authenticated local application entry. Historical design remains in Git history. |
 | [Data cleaning and EDA](phase-2-data-cleaning-and-eda.md) | Mixed-source historical analysis; reusable methodological code, rerun with approved sources |
 | [K-means](phase-2-customer-segmentation.md) | Account model uses fictional Maven CRM; lead model uses unverified X Education. Retrain on approved Olist data. |
 | [Predictive lead scoring](phase-2-predictive-lead-scoring.md), [cross-validation](phase-2-enhanced-lead-scoring.md), [SHAP](phase-2-shap-explainability.md) | Education source provenance unverified. Preserve methods and historical results; retrain and re-explain approved real data. |

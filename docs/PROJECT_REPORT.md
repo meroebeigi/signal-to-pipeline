@@ -118,7 +118,7 @@ Business entities, consent and outreach reviews, activity events, opportunities,
 
 ### UI and workflow foundation
 
-The early design explored collaboration between marketing and sales with a purple, black and white interface, a shared dashboard, account detail, segmentation, lead scoring, outreach review, AI assistant and visual automation builder. It established user interactions and presentation structure. The 1.x fictional demonstration is preserved as a legacy design reference. The 2.0 Model Lab introduced during Phase 2 uses verified research evidence.
+The early design explored collaboration between marketing and sales with a purple, black and white interface, a shared dashboard, account detail, segmentation, lead scoring, outreach review, AI assistant and visual automation builder. It established user interactions and presentation structure. The original design has been replaced by a connected local workspace entry. The CRM uses authorized operational records, and Model Lab uses verified public research data. The previous design remains in Git history.
 
 **Evidence:** [UI/UX prototype](ui-ux-prototype.md) · [Customer journey and workflows](customer-journey-and-automation.md) · [Legacy limitations](legacy-experiments.md).
 
@@ -481,7 +481,7 @@ The project owner chose to retain the application and MCP server locally. The ex
 
 The live HTTP verifier checked eight application and health/documentation routes, rejected an unauthenticated MCP call with 401, authenticated the local user, discovered all 20 tools, executed and replayed all 11 evaluated historical model predictions and verified logout. One KKBox experiment remains withheld by its source eligibility contract. Native checks confirm 11 research prediction records, no operational predictions, accounts or outreach dispatches, and no active operational grants. An independent official MCP client connected through actual loopback HTTP, negotiated 2025-11-25 and retrieved the authorized workspaces.
 
-The final source and model audit reverified 26 audited files, ten enabled contracts and 63 evidence references with zero failures. The actual local browser verified CRM selection and its awaiting-source state, the compatibility monitor, Model Lab selection and chart loading, and login/logout. Three actual interface screenshots are preserved. Six additional browser regression scenarios and all 120 automated native regression tests passed. The [local delivery guide](phase-6-local-delivery.md) documents startup, verification and evidence. The [portfolio case study](PORTFOLIO_CASE_STUDY.md) summarizes business context, architecture, implemented features, comparative research results, skills and limitations.
+The final source and model audit reverified 26 audited files, ten enabled contracts and 63 evidence references with zero failures. The actual local browser verified CRM selection and its awaiting-source state, the compatibility monitor, Model Lab selection and chart loading, and login/logout. The connected workspace entry and refreshed real-data interface screenshots are documented in the [UI guide](ui-ux-prototype.md). Six additional browser regression scenarios and all 120 automated native regression tests passed. The [local delivery guide](phase-6-local-delivery.md) documents startup, verification and evidence. The [portfolio case study](PORTFOLIO_CASE_STUDY.md) summarizes business context, architecture, implemented features, comparative research results, skills and limitations.
 
 No public hosting or operational company-data pilot was performed. The completed scope provides a locally executable technical research and automation platform. A future remote deployment would require hosting, TLS, remote OAuth/secret management, production monitoring and source-specific release rights.
 
@@ -576,6 +576,8 @@ This is an append-only project log. The phase narratives above are revised as re
 | Phase 6 MCP | Implemented 20 authenticated MCP tools using existing CRM, Model Lab, analytics and AI workflow services; verified official SDK discovery and native source/role controls; 120 regression tests and ten targeted checks passed | [MCP integration](phase-6-mcp-integration.md) |
 
 | Phase 6.4 | Completed local loopback application and MCP delivery, provisioned seven private research workspaces and one empty CRM workspace, verified all eleven evaluated model replays, final 120 regression tests, browser checks and portfolio documentation | [Final local delivery](phase-6-local-delivery.md) |
+
+| Phase 6.4 UI refresh | Replaced the fictional prototype with a connected entry to the authenticated CRM and Model Lab; verified eight real-data experiment views, 11 screenshots, zero browser errors and all 120 automated regression tests; prepared a plain-language final report | [UI guide](ui-ux-prototype.md) · [Browser verification](../analysis/results/v2/local-delivery/live-browser-verification.json) · [Final report](FINAL_REPORT.md) |
 
 ## 12. Sources, technical evidence and reproduction
 

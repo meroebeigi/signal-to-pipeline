@@ -19,6 +19,12 @@ async function main(){
     try{
         const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
         page.on("pageerror",error=>errors.push(error.message));
+        await page.goto(base+"/prototype/");
+        assert.equal(await page.locator("#crm").getAttribute("href"),"/crm/");
+        assert.equal(await page.locator("#research").getAttribute("href"),"/model-lab/");
+        await page.screenshot({path:path.join(out,"local-workspace-entry.png")});
+        await page.locator("#crm").click();
+        await page.locator("#login-form").waitFor();
         await login(page,"/crm/");
         await page.getByText("Awaiting independently approved operational data source.",{exact:false}).waitFor();
         assert.equal(await page.locator("#work-select option").count(),1);
@@ -37,6 +43,24 @@ async function main(){
         await page.getByRole("heading",{name:"Iranian telecom churn",exact:true}).waitFor();
         await page.waitForFunction(()=>document.querySelector("#evaluation")?.naturalWidth>0);
         await page.screenshot({path:path.join(out,"local-model-lab.png")});
+        const experiments=[
+            ["Olist marketplace research","olist_customer_segments","olist-segmentation"],
+            ["Olist marketplace research","olist_observed_win","olist-lead-ranking"],
+            ["Olist marketplace research","olist_forecast","olist-forecast"],
+            ["Bank campaign research","bank_pre_contact","bank-campaign"],
+            ["Shopper conversion research","shoppers_arrival","shopper-conversion"],
+            ["Consumer complaint research","cfpb","customer-intent"],
+            ["SMS screening research","sms","sms-screening"]
+        ];
+        for(const [name,id,file] of experiments){
+            const option=page.locator("#work-select option").filter({hasText:name});
+            await page.locator("#work-select").selectOption(await option.getAttribute("value"));
+            const button=page.locator(`[data-experiment="${id}"]`);
+            await button.click();
+            await page.waitForFunction(()=>document.querySelector("#evaluation")?.naturalWidth>0);
+            assert(await page.locator("#body").getByText("Source",{exact:true}).isVisible());
+            await page.screenshot({path:path.join(out,`local-${file}.png`)});
+        }
         await page.locator("#logout").click();
         await page.locator("#login").waitFor({state:"visible"});
         assert.deepEqual(errors,[]);
@@ -44,9 +68,9 @@ async function main(){
             scope:"Actual local browser with provisioned private research login",
             crm_workspace_selection:"passed",crm_empty_state:"passed",compatibility_monitor:"passed",
             model_lab_workspace_selection:"passed",model_lab_evaluation_chart:"passed",logout:"passed",
-            browser_errors:errors.length,screenshots:3
+            prototype_entry:"passed",real_dataset_experiment_views:experiments.length+1,browser_errors:errors.length,screenshots:experiments.length+4
         },null,2)+"\n");
-        console.log("Actual local CRM, compatibility monitor, Model Lab, login and logout passed. Three screenshots saved.");
+        console.log("Actual local CRM, compatibility monitor, Model Lab, login and logout passed. Connected prototype and real-dataset screenshots saved.");
     }finally{await browser.close()}
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1});

@@ -6,6 +6,8 @@
   "model_lab_workspace_selection": "passed",
   "model_lab_evaluation_chart": "passed",
   "logout": "passed",
+  "prototype_entry": "passed",
+  "real_dataset_experiment_views": 8,
   "browser_errors": 0,
-  "screenshots": 3
+  "screenshots": 11
 }

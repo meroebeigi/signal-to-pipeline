@@ -5,7 +5,7 @@ import json
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
 from pydantic import BaseModel
 
 from backend.database import configured_dsn, readiness, read_sources, DatabaseUnavailable
@@ -100,6 +100,10 @@ def create_app(database_url=None):
     api.include_router(campaign_router(dsn))
     api.include_router(compatibility_router(dsn))
     api.include_router(mcp_router(dsn))
+    @api.get("/prototype/", include_in_schema=False)
+    def workspace_entry():
+        return FileResponse(ROOT / "prototype/index.html")
+
     api.mount("/crm",StaticFiles(directory=ROOT/"frontend/crm",html=True),name="crm")
     api.mount("/model-lab",StaticFiles(directory=ROOT/"frontend/model-lab",html=True),name="model-lab")
     return api

@@ -6,7 +6,7 @@ Signal to Pipeline is a solo Copenhagen TechLabs project designed to connect mar
 
 The platform focuses on the complete customer journey, from prospect discovery and qualification to conversion, retention and revenue measurement. Each company can manage its own brands, lifecycle stages, qualification rules and approval workflows.
 
-[Final project report (PDF)](docs/Signal-to-Pipeline-2.0-Final-Report.pdf) · [Editable report](docs/PROJECT_REPORT.md) · [Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) · [Local delivery guide](docs/phase-6-local-delivery.md) · [Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Research Model Lab](prototype/model-lab.html)
+[Final project report (PDF)](docs/Signal-to-Pipeline-2.0-Final-Report.pdf) · [Plain-language report source](docs/FINAL_REPORT.md) · [Detailed living report](docs/PROJECT_REPORT.md) · [Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) · [Local delivery guide](docs/phase-6-local-delivery.md) · [Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Connected workspace](prototype/index.html) · [Research Model Lab](http://127.0.0.1:8000/model-lab/)
 
 ## Core values
 
@@ -212,12 +212,12 @@ frontend/model-lab/      Authenticated research prediction and explainability in
 database/v2/             PostgreSQL migrations and data contracts
 docs/                    Phase-by-phase methodology and roadmap
 models/v2/               Research and active model registries
-prototype/               UI prototype and Model Lab
+prototype/               Connected workspace entry and historical research catalog
 tests/                   Eligibility, database, CRM, MCP and Model Lab regression checks
 scripts/                 Local launcher and delivery verification
 ```
 
-To explore the interactive research interface, open [Model Lab](prototype/model-lab.html). For individuals with local trained artifacts and explanations, load the verified local explanation bundle as described in the [Model Lab reproduction guide](docs/phase-2-model-lab.md#5-reproduce).
+To explore the live research interface, start the local backend and open [the connected workspace](http://127.0.0.1:8000/prototype/) or [Model Lab](http://127.0.0.1:8000/model-lab/). For individuals with local trained artifacts and explanations, load the verified local explanation bundle as described in the [Model Lab reproduction guide](docs/phase-2-model-lab.md#5-reproduce).
 
 Final verification includes 120 passing regression tests, six structural browser scenarios, actual local browser verification and live MCP checks across all 11 evaluated experiments. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
 
@@ -225,4 +225,8 @@ Final verification includes 120 passing regression tests, six structural browser
 
 Historical data and trained artifacts remain local. The current research policy requires real and audited source data. The eligibility guard enforces feature contracts and permitted benchmark use. Public release and operational company access require source-specific rights, privacy and authorization review.
 
-The historical 1.x experiments and UI fixtures are documented in the [legacy index](docs/legacy-experiments.md). Their methodology remains available for reference; the current research evidence and deployment roadmap use the 2.0 source policy.
+The historical 1.x experiments are documented in the [legacy index](docs/legacy-experiments.md). Their methodology remains available for reference; the current research evidence and deployment roadmap use the 2.0 source policy.
+
+## Connected real-data UI
+
+The former fictional CRM prototype now opens the authenticated local CRM or Model Lab. Research screens retrieve source-labelled results from FastAPI, using real public datasets. The operational CRM stays empty until an authorized business source is connected. The renewed browser check verified eight real-data experiment views and captured 11 screenshots, and all 120 automated regression tests passed. See the [UI guide and current screenshots](docs/ui-ux-prototype.md). KKBox remains restricted until its target and time-window checks pass.

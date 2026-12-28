@@ -10,6 +10,7 @@ The existing PostgreSQL 16.16 cluster is bound to 127.0.0.1:55432. The FastAPI/U
 
 | Local interface | Address |
 |---|---|
+| Connected workspace entry | http://127.0.0.1:8000/prototype/ |
 | CRM and revenue intelligence | http://127.0.0.1:8000/crm/ |
 | Private research Model Lab | http://127.0.0.1:8000/model-lab/ |
 | MCP Streamable HTTP | http://127.0.0.1:8000/mcp |
@@ -75,3 +76,7 @@ The optional official SDK probe requires the pinned separate test dependency `mc
 The [portfolio case study](PORTFOLIO_CASE_STUDY.md) summarizes the marketing automation challenge, implemented modules, technical architecture, research results, independent validation findings, screenshots and skills. The [final project report](PROJECT_REPORT.md) records the six phases and their measured evidence.
 
 The local application is a working technical research and automation platform. Actual B2B company use, approved operational predictions, live consent evidence, commercial ROI and productivity outcomes remain unmeasured. The public deployment decision is deferred. Production secrets, external OAuth, public hosting configuration, monitoring and independent company-specific validation would be required before remote operational use.
+
+## Connected UI refresh
+
+The former fictional prototype has been replaced by the authenticated workspace entry. The renewed live browser check verified eight real-dataset experiments, the CRM awaiting-source state, compatibility, sign-in and sign-out, and produced 11 current screenshots with zero browser errors. The full 120-test regression suite was rerun and passed. See the [UI guide](ui-ux-prototype.md) and [browser test evidence](../analysis/results/v2/local-delivery/live-browser-verification.json).
