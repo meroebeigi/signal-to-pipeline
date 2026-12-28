@@ -1,8 +1,8 @@
 # Signal to Pipeline 2.0 — Architecture and data boundaries
 
-## Proposed deployment
+## Implemented local delivery
 
-The target stack is React, TypeScript, Tailwind and React Flow with FastAPI, PostgreSQL, SQLAlchemy and Alembic. Keep previous Python model code as reusable methodology. Celery/Redis are planned for background workflows; their actual adoption requires tested job execution. The initial SQLite schema and browser prototype are legacy references only, not the current data plane.
+The delivered local stack uses authenticated HTML/CSS/JavaScript interfaces, FastAPI/Uvicorn, psycopg, native PostgreSQL 16, reviewed SQL migrations, Pydantic contracts and Python evaluation/serving modules. The PostgreSQL and API listeners are loopback-only; MCP shares the FastAPI application. React, TypeScript, ORM and durable queue orchestration remain potential future work. The initial SQLite schema and browser prototype remain historical references. See [final local delivery](phase-6-local-delivery.md).
 
 ## Workspace design
 

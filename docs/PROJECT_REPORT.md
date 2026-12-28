@@ -1,19 +1,19 @@
-# Signal to Pipeline 2.0 — Living project report
+# Signal to Pipeline 2.0 — Final project report
 
 **Project:** AI-powered B2B marketing automation and revenue intelligence  
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
-**Report status:** Working report, updated through Phase 6 Step 3 and MCP integration<br>
-**Next milestone:** Phase 6, Step 4 — application deployment and portfolio documentation<br>
+**Report status:** Final for the completed local research and application delivery scope<br>
+**Delivery:** Local application and authenticated MCP server; public deployment deferred by project-owner decision<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
 ## Abstract
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Step 3 implemented evidence-backed follow-up and descriptive customer retention recommendations with reviewed internal tasks. Step 4 implemented a visual workflow editor, validated AI graph generation, version review and side-effect-free run traces. Phase 5 Step 1 implements revenue intelligence dashboards over eligible operational facts. Step 2 implemented evidence-based observed customer alerts and transparent recorded-value scenarios with historical research links. Step 3 implemented evidence-constrained campaign analysis, AI optimization recommendations and reviewed campaign-level internal tasks. Phase 5 Step 4 implemented source and model compatibility auditing and brand-scoped lineage monitoring. Phase 6 Step 1 evaluated frozen SMS models on independent YouTube spam and reproduced RFM and forecasting methods on UCI Online Retail. Phase 6 Step 2 evaluates the platform with audited public datasets and authenticated benchmark workspaces because company pilot access is unavailable. Phase 6 Step 3 verifies permission, provider and workflow safety boundaries and corrects malformed provider handling and stale workflow release evidence. An additional pre-deployment milestone adds an authenticated MCP server with source-scoped CRM, model, analytics and AI workflow tools. Subsequent work develops deployment and portfolio documentation. Campaign activity can be recorded through authorized inputs.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Step 3 implemented evidence-backed follow-up and descriptive customer retention recommendations with reviewed internal tasks. Step 4 implemented a visual workflow editor, validated AI graph generation, version review and side-effect-free run traces. Phase 5 Step 1 implements revenue intelligence dashboards over eligible operational facts. Step 2 implemented evidence-based observed customer alerts and transparent recorded-value scenarios with historical research links. Step 3 implemented evidence-constrained campaign analysis, AI optimization recommendations and reviewed campaign-level internal tasks. Phase 5 Step 4 implemented source and model compatibility auditing and brand-scoped lineage monitoring. Phase 6 Step 1 evaluated frozen SMS models on independent YouTube spam and reproduced RFM and forecasting methods on UCI Online Retail. Phase 6 Step 2 evaluates the platform with audited public datasets and authenticated benchmark workspaces because company pilot access is unavailable. Phase 6 Step 3 verifies permission, provider and workflow safety boundaries and corrects malformed provider handling and stale workflow release evidence. An additional pre-deployment milestone adds an authenticated MCP server with source-scoped CRM, model, analytics and AI workflow tools. Phase 6 Step 4 finalizes the locally running application, private research workspaces, live local HTTP and MCP verification, browser evaluation and portfolio documentation. The operational CRM remains ready for independently authorized company data.
 
-The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
+The final results demonstrate an integrated local platform and source-native historical model research, including independent transfer limitations. All 120 automated regression tests passed, and the running local MCP endpoint served all eleven evaluated historical experiments across seven private research workspaces. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
 ## 1. Introduction
 
@@ -50,10 +50,10 @@ See the [requirements and six-phase roadmap](signal-to-pipeline-v2-plan.md) and 
 |---|---|---|
 | 1. Scope and data architecture | Requirements, source audits, policy and database design | Completed |
 | 2. Machine learning and data science | Independent research models, analysis and explainability | Research milestones completed; outcome and operational prerequisites remain open |
-| 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database, API, authentication, CRM and research model integration complete |
+| 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | Completed locally; operational source permission remains pending |
 | 4. AI automation | ICP, ABM, outreach approval, follow-up, retention and visual workflows | Completed locally |
 | 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | Implemented; pilot validation pending |
-| 6. Testing and deployment | Independent validation, public business dataset evaluation, integration testing, MCP and deployment | In progress |
+| 6. Testing and local delivery | Independent validation, public business dataset evaluation, safeguards, MCP and final local delivery | Completed for agreed local scope |
 
 Research benchmarks are evaluated independently within their original source, target and observation-window context. The project requires traceable data, appropriate held-out evaluation and documented limitations. Synthetic customer records, generated training examples and fabricated outcomes are excluded.
 
@@ -77,7 +77,7 @@ flowchart LR
     G --> B
 ```
 
-This is the intended operational architecture. The data design and research interfaces have been implemented; application deployment is a later milestone.
+This architecture underpins the completed local application. The operational path becomes available with independently approved source and permission evidence; source-specific research remains separately scoped.
 
 **Evidence:** [Revised product plan](signal-to-pipeline-v2-plan.md) · [System architecture](system-architecture-v2.md).
 
@@ -434,9 +434,9 @@ The operator verifier checks source approval, audited file identity, feature-con
 
 Record forecast accuracy, campaign recommendations and business validation evidence as later milestones are implemented.
 
-## 8. Phase 6 — Testing and deployment
+## 8. Phase 6 — Testing and local delivery
 
-**Status:** Independent research, public business dataset evaluation, safeguard verification and MCP integration completed for eligible tasks; deployment, remaining model-specific validation and actual company pilots pending.
+**Status:** Completed for the agreed local technical and research scope. Public deployment is deferred; remaining model-specific independent validation and actual company pilots are future work.
 
 | Step | Planned deliverable | Status |
 |---|---|---|
@@ -444,7 +444,7 @@ Record forecast accuracy, campaign recommendations and business validation evide
 | 2 | Public business dataset platform evaluation (revised) | Completed in benchmark mode; actual company pilot pending |
 | 3 | Permission, integration and workflow testing | Completed for reviewed native, fault-injection, credential and browser checks |
 | MCP | Authenticated MCP server integration before deployment | Implemented and verified |
-| 4 | Application deployment and portfolio documentation | Pending |
+| 4 | Local application and MCP delivery, final report and portfolio | Completed |
 
 ### Step 1. Independent real-world validation
 
@@ -475,7 +475,18 @@ The FastAPI application provides stateless Streamable HTTP MCP access at /mcp, w
 Native disposable database tests exercise scoped CRM searches, revenue intelligence, AI drafting, workflow graph generation and dry-run traces, and source-native benchmark model prediction and explanation retrieval. The official Python MCP SDK independently negotiated version 2025-11-25, discovered all 20 tools, decoded structured results and verified controlled invalid-argument responses. All 120 full regression tests and ten final targeted protocol/native cases passed. A final five-workspace benchmark check verified all nine MCP prediction replays with no duplicate research records or operational predictions. The server currently uses the existing bearer authentication scheme; remote OAuth discovery and public deployment remain open.
 
 **Evidence:** [MCP architecture, catalog and usage](phase-6-mcp-integration.md) · [Protocol test suite](../tests/test_mcp_protocol.py) · [Official SDK interoperability evidence](../analysis/results/v2/mcp-integration/sdk-verification.json).
-Record deployment environment, automated and manual test results, usability feedback and remaining limitations; actual company pilot outcomes remain future evidence. The final project conclusion will be written after these results are available.
+### Step 4. Local delivery and portfolio completion
+
+The project owner chose to retain the application and MCP server locally. The existing PostgreSQL 16.16 cluster and FastAPI/Uvicorn process run on loopback ports 55432 and 8000, respectively. A documented launcher resumes the existing native cluster and starts the restricted API process with optional private provider credentials. A local operator command creates a dedicated private portfolio login, seven source-authorized benchmark workspaces and one empty operational CRM workspace. Repeated provisioning preserved workspace counts. A CRM selector correction now excludes benchmark workspaces, while Model Lab retains its source-scoped research selector.
+
+The live HTTP verifier checked eight application and health/documentation routes, rejected an unauthenticated MCP call with 401, authenticated the local user, discovered all 20 tools, executed and replayed all 11 evaluated historical model predictions and verified logout. One KKBox experiment remains withheld by its source eligibility contract. Native checks confirm 11 research prediction records, no operational predictions, accounts or outreach dispatches, and no active operational grants. An independent official MCP client connected through actual loopback HTTP, negotiated 2025-11-25 and retrieved the authorized workspaces.
+
+The final source and model audit reverified 26 audited files, ten enabled contracts and 63 evidence references with zero failures. The actual local browser verified CRM selection and its awaiting-source state, the compatibility monitor, Model Lab selection and chart loading, and login/logout. Three actual interface screenshots are preserved. Six additional browser regression scenarios and all 120 automated native regression tests passed. The [local delivery guide](phase-6-local-delivery.md) documents startup, verification and evidence. The [portfolio case study](PORTFOLIO_CASE_STUDY.md) summarizes business context, architecture, implemented features, comparative research results, skills and limitations.
+
+No public hosting or operational company-data pilot was performed. The completed scope provides a locally executable technical research and automation platform. A future remote deployment would require hosting, TLS, remote OAuth/secret management, production monitoring and source-specific release rights.
+
+**Evidence:** [Local delivery guide](phase-6-local-delivery.md) · [Actual live HTTP verification](../analysis/results/v2/local-delivery/live-http-verification.json) · [Actual local MCP SDK verification](../analysis/results/v2/local-delivery/live-sdk-verification.json) · [Portfolio documentation](PORTFOLIO_CASE_STUDY.md) · [Final verification summary](../analysis/results/v2/local-delivery/verification-summary.json).
+
 
 ## 9. Current limitations and research questions
 
@@ -485,16 +496,42 @@ Record deployment environment, automated and manual test results, usability feed
 | KKBox exact cohort mapping and time windows | Candidate cohort overlap is incomplete and prior labels may mature after the next prediction cutoff | Validate the source definition, feature windows and mature labels before supervised fitting |
 | Operational SaaS buying-intent data | CFPB complaint and SMS labels differ from sales reply intent | Collect authorized labelled business messages and evaluate the approved taxonomy |
 | Accounting revenue and cost data | Olist merchandise values do not establish net revenue, profit or actual CAC | Obtain approved financial and attribution records |
-| Operational integrations and permissions | Research prototypes cannot establish live tenant and provider behavior | Implement and verify authentication, database, integration and approval flows |
+| Operational integrations and permissions | Local permission, provider and approval controls are verified; real company source grants remain unavailable | Conduct authorized company onboarding and production-provider validation |
 | Measured business impact | Historical model performance does not establish pipeline, conversion or retention uplift | Conduct an authorized pilot and measure relevant outcome metrics |
+| Public hosting and remote MCP access | Local loopback delivery is the agreed final scope | When authorized, implement HTTPS, remote client authorization, tenant-specific credentials and production monitoring |
 
-## 10. Interim conclusions and learning outcomes
+## 10. Final conclusions and learning outcomes
 
-The work to date demonstrates a research pathway from provenance and feature eligibility to comparative model evaluation, explanations and a research UI. It has established practical experience with SQL-oriented data architecture, Python data preparation, machine learning and deep learning, time-aware and signature-disjoint evaluation, predictive ranking, forecasting, NLP and interpretable model reporting.
+### 10.1 Evaluation against the project objectives
 
-The main research lesson is that model performance is only meaningful alongside data scope, label quality, temporal availability and the business decision it supports. The native database, API, authentication and workspace foundation has been verified. The CRM and sales pipeline have now been integrated with authenticated tenant scopes. The private research models are now integrated into authenticated Model Lab. Apollo and Clay connectors now exist in the CRM; live company search and enrichment were verified. Operational source authorization remains pending.
+| Objective | Final achievement |
+|---|---|
+| 1. Tenant-scoped multi-company platform | Implemented PostgreSQL schema, migrations, nine role capabilities, workspace/brand permissions and authenticated CRM |
+| 2. Real-data provenance and feature eligibility | Audited historical sources, verified file fingerprints and reviewed source and feature contracts; default-deny operational authorization |
+| 3. Develop and evaluate predictive models | Eleven evaluated source-native experiments across segmentation, observed linkage, campaign response, purchase, churn, NLP and forecasting; KKBox withheld pending compatible cohort evidence |
+| 4. Explain predictions | Integrated model evidence, model-specific SHAP reports, compatible local individual contributions and Model Lab |
+| 5. Integrate CRM, AI and automation | Implemented Apollo/Clay, ICP/ABM, personalized drafts, retention, workflow editor, revenue intelligence and 20 authenticated MCP tools |
+| 6. Validate the system and assess usefulness | Completed independent research evaluation, public business dataset technical evaluation, 120 native automated tests, browser and live HTTP/MCP checks. Actual company usefulness, user feedback and impact remain unmeasured |
 
-The final conclusion, evaluation against project objectives, implementation walkthrough and business impact discussion will be revised as the remaining phases are verified.
+### 10.2 Answer to the research question
+
+The project demonstrates how source-authorized business records, interpretable models and human-reviewed workflows can be connected in a single local marketing platform. Source policies and tenant boundaries are integral to making a model result actionable: a historical result becomes usable only when its input contract, outcome definition, observation window and current source permissions agree with the intended decision.
+
+The comparative research shows the value of evaluating simpler baselines alongside deep learning. The Olist linkage model supported prioritization with 2.28× lift at 20% capacity, and Iranian telecom random forest achieved 0.899 average precision on its original held-out cohort. Independent evaluation also exposed substantial limitations. The SMS logistic macro F1 declined from 0.971 to 0.459 across communication channels, and a seasonal-naive retail forecast was more accurate than the refitted complex alternatives on the independent test. These results establish source-specific scientific evidence and support cautious model selection, with no inference of B2B conversion or retention improvement.
+
+The six phases and added MCP milestone produced a functional system that connects audited data, model evaluation and explanation, scoped marketing workflows, human approvals and recorded analytics. It also produced reproducible tests, documented architecture and a technical portfolio demonstrating individual project ownership.
+
+### 10.3 Limitations and future work
+
+The project lacked an authorized participating B2B company. Its evaluation therefore combines genuine historical benchmark data and disposable structural workflow probes rather than measured operational performance. The source contracts do not authorize mapping historical consumer or telecom subjects to B2B leads. Accurate accounting revenue, consent records, CRM outcomes, sales-cycle efficiency and real customer feedback require company-specific evidence. Independent validation remains incomplete for several historical model families, and the KKBox contract remains withheld.
+
+The application and MCP server are delivered locally by project-owner decision. Public availability, remote OAuth, durable provider orchestration, production monitoring and source-specific release rights are future deployment work.
+
+### 10.4 Individual learning outcomes
+
+The work integrated marketing operations and commercial KPI design with database architecture, API engineering, machine learning and deep learning, model explainability, frontend design and controlled AI automation. It demonstrates practical ownership of a multi-phase project, including refinement of the scope when real labels or compatible data were unavailable, fair model evaluation, and documentation of actual evidence and unresolved limitations.
+
+The completed portfolio is a locally executable research and automation platform, with the [portfolio case study](PORTFOLIO_CASE_STUDY.md) and [local delivery guide](phase-6-local-delivery.md) providing a concise walkthrough and reproduction steps.
 
 ## 11. Milestone history
 
@@ -538,6 +575,8 @@ This is an append-only project log. The phase narratives above are revised as re
 
 | Phase 6 MCP | Implemented 20 authenticated MCP tools using existing CRM, Model Lab, analytics and AI workflow services; verified official SDK discovery and native source/role controls; 120 regression tests and ten targeted checks passed | [MCP integration](phase-6-mcp-integration.md) |
 
+| Phase 6.4 | Completed local loopback application and MCP delivery, provisioned seven private research workspaces and one empty CRM workspace, verified all eleven evaluated model replays, final 120 regression tests, browser checks and portfolio documentation | [Final local delivery](phase-6-local-delivery.md) |
+
 ## 12. Sources, technical evidence and reproduction
 
 The detailed phase documentation throughout this report contains original dataset attribution, publisher links, licensing information, source audit findings, preprocessing, model parameters and reproduction instructions. The primary evidence is versioned within the repository.
@@ -548,4 +587,4 @@ The detailed phase documentation throughout this report contains original datase
 - [CFPB consumer complaint data](https://www.consumerfinance.gov/data-research/consumer-complaints/) and the documented [Hvitfeldt and Silge historical extract](https://smltar.com/appendixdata).
 - [Audited source inventory](../data/V2_DATA_INVENTORY.md), [aggregate evaluation reports](../analysis/results/v2/), [research model catalog](../models/v2/research-registry.json) and [repository overview](../README.md).
 
-Raw historical records, private individual example files and trained weights are excluded from Git. Any public portfolio export must respect the source-specific release rights and privacy conditions. The living report is the canonical narrative for the concluding project report, and the linked phase documents provide the deeper technical appendix.
+Raw historical records, private individual example files and trained weights are excluded from Git. Any public portfolio export must respect the source-specific release rights and privacy conditions. This final report is the canonical narrative for the completed local delivery, and the linked phase documents provide the deeper technical appendix.

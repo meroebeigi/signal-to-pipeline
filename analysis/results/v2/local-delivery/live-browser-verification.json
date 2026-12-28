@@ -1,0 +1,11 @@
+{
+  "scope": "Actual local browser with provisioned private research login",
+  "crm_workspace_selection": "passed",
+  "crm_empty_state": "passed",
+  "compatibility_monitor": "passed",
+  "model_lab_workspace_selection": "passed",
+  "model_lab_evaluation_chart": "passed",
+  "logout": "passed",
+  "browser_errors": 0,
+  "screenshots": 3
+}

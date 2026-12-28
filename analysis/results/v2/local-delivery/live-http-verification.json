@@ -1,0 +1,127 @@
+{
+  "scope": "Actual local HTTP and authenticated private benchmark serving",
+  "http": {
+    "/health/live": 200,
+    "/health/ready": 200,
+    "/crm/": 200,
+    "/model-lab/": 200,
+    "/crm/app.js": 200,
+    "/model-lab/app.js": 200,
+    "/docs": 200,
+    "/openapi.json": 200
+  },
+  "database": {
+    "server_version": 160016,
+    "migration_count": 8
+  },
+  "unauthenticated_mcp": 401,
+  "mcp": {
+    "protocol": "2025-11-25",
+    "tools_discovered": 20,
+    "prediction_replays": 11,
+    "withheld_experiments": 1
+  },
+  "workspaces": {
+    "benchmark": 7,
+    "operational": 1
+  },
+  "operational": {
+    "accounts": 0,
+    "dashboard_state": "awaiting_source",
+    "active_source_grants": 0,
+    "eligible_predictions": 0
+  },
+  "research_experiments": [
+    {
+      "experiment": "sms",
+      "state": "verified",
+      "model": "tfidf_logistic",
+      "output_kind": "text_classification",
+      "idempotent_replay": true,
+      "explanation_verified": true
+    },
+    {
+      "experiment": "kkbox",
+      "state": "withheld"
+    },
+    {
+      "experiment": "cfpb",
+      "state": "verified",
+      "model": "tfidf_logistic",
+      "output_kind": "text_classification",
+      "idempotent_replay": true,
+      "explanation_verified": true
+    },
+    {
+      "experiment": "olist_seller_segments",
+      "state": "verified",
+      "model": "kmeans",
+      "output_kind": "cluster",
+      "idempotent_replay": true
+    },
+    {
+      "experiment": "olist_customer_segments",
+      "state": "verified",
+      "model": "kmeans",
+      "output_kind": "cluster",
+      "idempotent_replay": true
+    },
+    {
+      "experiment": "olist_observed_win",
+      "state": "verified",
+      "model": "logistic",
+      "output_kind": "binary_probability",
+      "idempotent_replay": true,
+      "explanation_verified": true
+    },
+    {
+      "experiment": "olist_forecast",
+      "state": "verified",
+      "model": "holt_winters",
+      "output_kind": "forecast",
+      "idempotent_replay": true,
+      "explanation_verified": true
+    },
+    {
+      "experiment": "shoppers_arrival",
+      "state": "verified",
+      "model": "logistic",
+      "output_kind": "binary_probability",
+      "idempotent_replay": true,
+      "explanation_verified": true
+    },
+    {
+      "experiment": "shoppers_session_summary",
+      "state": "verified",
+      "model": "xgboost",
+      "output_kind": "binary_probability",
+      "idempotent_replay": true,
+      "explanation_verified": true
+    },
+    {
+      "experiment": "iranian",
+      "state": "verified",
+      "model": "random_forest",
+      "output_kind": "binary_probability",
+      "idempotent_replay": true,
+      "explanation_verified": true
+    },
+    {
+      "experiment": "bank_pre_contact",
+      "state": "verified",
+      "model": "pytorch_mlp",
+      "output_kind": "binary_probability",
+      "idempotent_replay": true,
+      "explanation_verified": true
+    },
+    {
+      "experiment": "bank_history_only",
+      "state": "verified",
+      "model": "smoothed_rule",
+      "output_kind": "binary_probability",
+      "idempotent_replay": true,
+      "explanation_verified": true
+    }
+  ],
+  "logout_verified": true
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "Actual browser assets using isolated structural API responses",
+  "scenarios": [
+    {
+      "scenario": "workflow",
+      "status": "passed"
+    },
+    {
+      "scenario": "dashboard",
+      "status": "passed"
+    },
+    {
+      "scenario": "intelligence",
+      "status": "passed"
+    },
+    {
+      "scenario": "campaign",
+      "status": "passed"
+    },
+    {
+      "scenario": "compatibility",
+      "status": "passed"
+    },
+    {
+      "scenario": "public_platform",
+      "status": "passed"
+    }
+  ]
+}

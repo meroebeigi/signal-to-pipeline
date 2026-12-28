@@ -6,7 +6,7 @@ Signal to Pipeline is a solo Copenhagen TechLabs project designed to connect mar
 
 The platform focuses on the complete customer journey, from prospect discovery and qualification to conversion, retention and revenue measurement. Each company can manage its own brands, lifecycle stages, qualification rules and approval workflows.
 
-[Living project report](docs/PROJECT_REPORT.md) · [Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Research Model Lab](prototype/model-lab.html)
+[Final project report](docs/PROJECT_REPORT.md) · [Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) · [Local delivery guide](docs/phase-6-local-delivery.md) · [Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Research Model Lab](prototype/model-lab.html)
 
 ## Core values
 
@@ -33,7 +33,7 @@ The platform focuses on the complete customer journey, from prospect discovery a
 | Revenue analytics | Funnel reporting, attribution, recorded revenue, forecasts and commercial KPIs |
 | Integrations and settings | Workspace administration, roles, credential management, synchronization and audit logs |
 
-These are product scope areas. Model Lab exists as a research prototype. The FastAPI foundation, authenticated workspace services, [local CRM](http://127.0.0.1:8000/crm/) and [authenticated Model Lab](http://127.0.0.1:8000/model-lab/) are running. Operational model and provider source approval remain pending. Both provider connections have passed bounded live tests.
+The local application includes the [CRM](http://127.0.0.1:8000/crm/), [authenticated Model Lab](http://127.0.0.1:8000/model-lab/), [API documentation](http://127.0.0.1:8000/docs) and authenticated MCP endpoint at http://127.0.0.1:8000/mcp. Seven private research workspaces and one empty operational workspace are available locally. Operational model and provider source approval remain pending. Both provider connections have passed bounded live tests.
 
 ## Implementation roadmap
 
@@ -44,7 +44,7 @@ These are product scope areas. Model Lab exists as a research prototype. The Fas
 | 3 | Core application | Completed locally; operational source approval pending |
 | 4 | AI automation | Completed locally — ICP, ABM, outreach, retention and Workflow Studio |
 | 5 | Revenue intelligence | Implemented — dashboards, churn alerts, forecasting scenarios, campaign optimization and compatibility monitoring |
-| 6 | Testing and deployment | In progress — independent validation, public dataset evaluation, safeguard verification and MCP integration completed for eligible tasks |
+| 6 | Testing and local delivery | Completed for the agreed local scope; portfolio and final report prepared |
 
 ### Phase 1 — Scope and data architecture
 
@@ -102,7 +102,7 @@ These results describe different historical outcomes and evaluation designs. Ope
 - Resolve KKBox exact cohort mapping, feature availability and label maturity before restricted academic training.
 - Collect authorized B2B SaaS buying-intent messages with verified labels.
 - Obtain authorized revenue and cost data for accounting-based forecasting.
-- Connect the research Model Lab to authenticated application services and operational model approval.
+- Obtain independent approval for operational model serving; the authenticated research Model Lab is implemented.
 
 **Model Lab and evidence**
 
@@ -135,13 +135,13 @@ These results describe different historical outcomes and evaluation designs. Ope
 - [x] Add evidence-constrained campaign optimization recommendations, audience comparison and human-reviewed internal tasks. [Implementation and verification](docs/phase-5-campaign-optimization.md).
 - [x] Implement the source and model compatibility verification and authenticated monitoring dashboard. [Implementation and verification](docs/phase-5-source-model-compatibility.md).
 
-### Phase 6 — Testing and deployment (in progress)
+### Phase 6 — Testing and local delivery (completed)
 
 - [x] Conduct independent real-data validation study, document transfer failures and outstanding model-specific compatibility requirements. [Implementation and results](docs/phase-6-independent-validation.md).
 - [x] Conduct public business dataset platform evaluation in source-authorized benchmark workspaces. [Implementation and limitations](docs/phase-6-public-platform-evaluation.md). Actual company pilots remain future validation.
 - [x] Verify permissions, integrations and workflow safeguards with native, fault-injection, live credential and browser checks. [Implementation and results](docs/phase-6-safeguard-verification.md).
 - [x] Add an authenticated MCP server exposing 20 source-scoped CRM, model, analytics and AI workflow tools. [MCP architecture and usage](docs/phase-6-mcp-integration.md).
-- [ ] Deploy the application and prepare portfolio documentation.
+- [x] Deliver the application and MCP server locally, verify runtime and UI, prepare portfolio documentation and finalize the project report. [Local delivery](docs/phase-6-local-delivery.md).
 
 All phases follow the [authoritative detailed roadmap](docs/signal-to-pipeline-v2-plan.md). The [living project report](docs/PROJECT_REPORT.md) records completed work, methods, results, limitations and milestones as development progresses.
 
@@ -159,17 +159,21 @@ flowchart LR
     G --> B
 ```
 
-This diagram represents the target architecture. The database, data contracts, historical research evidence and read-only API foundation are implemented; authenticated workspace services are implemented; operational business APIs and live integrations remain planned.
+The implemented local architecture includes PostgreSQL, FastAPI, authenticated CRM, Model Lab, analytics, AI workflows and the authenticated MCP tool layer. Source contracts, user permissions and human review govern operational actions.
 
 **Technology stack**
 
-| Layer | Implemented research or design | Planned application stack |
-|---|---|---|
-| Data | Python, Pandas, audited CSV/archive inputs, native PostgreSQL 16, migrations and contracts | Tenant-aware persistence and ORM integration |
-| ML and forecasting | Scikit-learn, XGBoost, PyTorch, SciPy, native TreeSHAP | Model serving and tenant-aware registry integration |
-| Visualization and UI | Matplotlib, HTML, CSS, JavaScript research prototype | React, TypeScript, Tailwind, React Flow, Plotly or Recharts |
-| APIs and automation | FastAPI, Uvicorn, psycopg, local authentication, workspace roles, executable eligibility interfaces | Authenticated CRM APIs, Apollo, Clay, LLM services, Celery/Redis |
-| Testing and delivery | Python regression and native PostgreSQL/API tests, reproducible fingerprints, Compose configuration, GitHub | GitHub Actions, broader integration and deployment testing |
+| Layer | Implemented local stack |
+|---|---|
+| Data and persistence | Python, Pandas, native PostgreSQL 16, psycopg, reviewed SQL migrations and Pydantic contracts |
+| ML and forecasting | Scikit-learn, XGBoost, PyTorch, SciPy, model-specific SHAP explanations |
+| Visualization and UI | Matplotlib, HTML, CSS and JavaScript with authenticated interactive CRM and Model Lab |
+| APIs and AI automation | FastAPI, Uvicorn, Apollo, Clay, Groq and stateless Streamable HTTP MCP |
+| Testing and delivery | Python unittest, native PostgreSQL integration, Playwright/Chrome, official MCP SDK, Compose and GitHub |
+
+**Local access:** Run the [local launcher](scripts/Start-Local.ps1) using the configured Python environment. See the [delivery guide](docs/phase-6-local-delivery.md) for private credential and source setup.
+
+![Local Model Lab](analysis/results/v2/local-delivery/local-model-lab.png)
 
 ## Repository guide
 
@@ -184,12 +188,13 @@ database/v2/             PostgreSQL migrations and data contracts
 docs/                    Phase-by-phase methodology and roadmap
 models/v2/               Research and active model registries
 prototype/               UI prototype and Model Lab
-tests/                   Eligibility, database and Model Lab regression checks
+tests/                   Eligibility, database, CRM, MCP and Model Lab regression checks
+scripts/                 Local launcher and delivery verification
 ```
 
 To explore the interactive research interface, open [Model Lab](prototype/model-lab.html). For individuals with local trained artifacts and explanations, load the verified local explanation bundle as described in the [Model Lab reproduction guide](docs/phase-2-model-lab.md#5-reproduce).
 
-The latest completed milestone has 65 passing regression tests, including native PostgreSQL, authentication, CRM, model serving, research provenance and source isolation. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
+Final verification includes 120 passing regression tests, six structural browser scenarios, actual local browser verification and live MCP checks across all 11 evaluated experiments. The standalone model pipelines and exact reproduction instructions are documented in their respective phase reports.
 
 ## Data governance and legacy work
 

@@ -126,13 +126,13 @@ The user-provided 28-item plan is the authoritative roadmap. The [living project
 - [x] Add campaign optimization recommendations, aggregate audience analysis and reviewed internal tasks. [Implementation and verification](phase-5-campaign-optimization.md).
 - [x] Implement source and model compatibility checks. [Implementation and verification](phase-5-source-model-compatibility.md).
 
-### Phase 6 — Testing and deployment
+### Phase 6 — Testing and local delivery
 
 - [x] Conduct independent eligible real-data evaluation and document incompatible or pending model populations. [Results](phase-6-independent-validation.md).
 - [x] Evaluate the platform on audited public business datasets in benchmark mode. [Results and limitations](phase-6-public-platform-evaluation.md). Authorized company pilot validation remains outside the completed benchmark milestone.
 - [x] Test permissions, integrations and workflow safeguards. [Verification results and limitations](phase-6-safeguard-verification.md).
 - [x] Add authenticated MCP server integration for CRM, source-native models and AI workflows before deployment. [Implementation and verification](phase-6-mcp-integration.md).
-- [ ] Deploy application and prepare portfolio documentation.
+- [x] Deliver application and MCP server locally, verify the live environment, prepare portfolio documentation and finalize the report. [Local delivery results](phase-6-local-delivery.md). Public deployment is deferred by project-owner decision.
 
 First complete vertical integration: Apollo prospect discovery → Clay enrichment → qualification using verified signals and compatible models/rules → AI outreach draft → human approval → authorized manual outreach → recorded campaign activity and analytics. Progress must remain demonstrable without inventing results. The application can operate on permitted imported records, including authorized campaign outcomes when available.
 
@@ -142,4 +142,4 @@ First complete vertical integration: Apollo prospect discovery → Clay enrichme
 2. Restricted integration workspace: authorized API access, credential handling, credit budgets, explicit approval, deduplication, retries, provider event verification.
 3. Authorized real-company pilots: business-specific permission, compatible input data, observed outcomes, audit logs, impact evaluation.
 
-Still outstanding: full source/license eligibility audit, X Education origin verification, KKBox access and terms, authorized real NLP labels/GA4 exports, approved Apollo/Clay operational permissions, and real-company pilot access. Public release rights must be checked for each benchmark or derived artifact.
+Future validation includes KKBox-compatible feature/outcome coverage, authorized business NLP and analytics records, approved operational Apollo/Clay source permissions and real company pilots. Excluded and unverified sources retain their documented status. Public release rights must be checked for each benchmark or derived artifact.

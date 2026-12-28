@@ -1,0 +1,29 @@
+{
+  "scope": "Final local application and private research portfolio delivery",
+  "full_native_regression": {"passed": 120, "failed": 0, "skipped": 0},
+  "structural_browser_scenarios": {"passed": 6, "failed": 0},
+  "actual_browser_verification": "passed",
+  "actual_http_routes": {"passed": 8, "failed": 0},
+  "official_mcp_sdk_live": "passed",
+  "mcp_tools_discovered": 20,
+  "research_experiments_verified": 11,
+  "research_experiments_withheld": 1,
+  "source_registry_check": {"files_verified": 26, "contracts_verified": 10, "references_verified": 63, "failures": 0},
+  "local_portfolio_provisioning": {"idempotent": true, "benchmark_workspaces": 7, "operational_workspaces": 1},
+  "database": {
+    "local_users": 1,
+    "organizations": 1,
+    "workspaces": 8,
+    "brands": 1,
+    "benchmark_source_grants": 8,
+    "operational_accounts": 0,
+    "operational_predictions": 0,
+    "research_prediction_runs": 11,
+    "outreach_dispatches": 0
+  },
+  "loopback_database_address": "127.0.0.1:55432",
+  "loopback_application_address": "127.0.0.1:8000",
+  "loopback_dsn_validation": "passed",
+  "public_deployment": "deferred",
+  "operational_company_pilot": "pending"
+}

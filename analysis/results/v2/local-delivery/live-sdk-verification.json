@@ -1,0 +1,8 @@
+{
+  "client": "official MCP Python SDK 1.26.0",
+  "transport": "actual local HTTP",
+  "protocol": "2025-11-25",
+  "tools_discovered": 20,
+  "authorized_workspaces": 8,
+  "status": "passed"
+}
