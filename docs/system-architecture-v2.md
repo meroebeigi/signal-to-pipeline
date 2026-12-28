@@ -40,6 +40,10 @@ Models predict only compatible outcomes and input schema/time window. SHAP expla
 - Outreach: selected recipient, verified channel eligibility, source facts, content revision, approval and recorded activity.
 - Workflow: approved graph/version, allowed operations, run ID, side effects enabled only for actual authorized execution, append-only execution history.
 
+## Implemented MCP access layer
+
+The FastAPI application exposes an authenticated stateless Streamable HTTP endpoint at /mcp. Twenty generated-schema tools reuse the existing workspace-scoped CRM, analytics, Model Lab, AI draft and Workflow Studio services. The same bearer session, PostgreSQL row-level policy, data eligibility and model artifact checks protect each tool. AI transfer requires confirmation and approvals remain in the application. See [MCP integration, architecture and test evidence](phase-6-mcp-integration.md).
+
 ## Reference implementation history
 
 The existing FastAPI/SQLite schema design, legacy UI and model notebooks remain in the repository as research history. They are not active 2.0 interfaces. See [legacy experiments](legacy-experiments.md) and [source registry](../data/dataset-registry-v2.json).

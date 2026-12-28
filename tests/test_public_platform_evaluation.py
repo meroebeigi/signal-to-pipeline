@@ -70,6 +70,10 @@ class PublicPlatformEvaluation(unittest.TestCase):
                 cards={c["id"]:c for c in catalog.json()["experiments"]}
                 self.assertEqual(set(cards),set(experiments))
                 checks={"source_id":source,"experiments":[]}
+                from test_mcp_protocol import call
+                mcp_headers={**headers,"MCP-Protocol-Version":"2025-11-25"}
+                tools=call(client,mcp_headers,"model_list",{"workspace_id":str(workspace)})
+                self.assertEqual({row["id"] for row in tools["structuredContent"]["data"]["experiments"]},set(experiments))
                 for experiment in experiments:
                     base=root+"/experiments/"+experiment
                     self.assertEqual(client.get(base+"/chart",headers=headers).status_code,200)
@@ -82,6 +86,12 @@ class PublicPlatformEvaluation(unittest.TestCase):
                     self.assertIn("kind",response.json()["result"])
                     checks["experiments"].append({"experiment_id":experiment,"model":payload["model"],
                                                    "chart":200,"prediction":201,"idempotent_replay":True})
+                    prediction=call(client,mcp_headers,"model_predict",{"workspace_id":str(workspace),"experiment_id":experiment,**payload})
+                    self.assertFalse(prediction["isError"],prediction)
+                    self.assertEqual(prediction["structuredContent"]["data"]["id"],payload["request_id"])
+                    if cards[experiment]["explanations"]:
+                        explanation=call(client,mcp_headers,"model_explain",{"workspace_id":str(workspace),"experiment_id":experiment,"explanation_id":cards[experiment]["explanations"][0]["id"]})
+                        self.assertFalse(explanation["isError"],explanation)
                 history=client.get(root+"/runs",headers=headers)
                 self.assertEqual(len(history.json()),len(experiments))
                 checks["history_count"]=len(history.json())

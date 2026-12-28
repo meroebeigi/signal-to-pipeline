@@ -115,7 +115,14 @@ def triggers(dsn,token,w,b):
            FROM stp.activity_events e JOIN stp.accounts a ON (e.workspace_id,e.brand_id,e.account_id)=(a.workspace_id,a.brand_id,a.id)
            WHERE e.workspace_id=%s AND e.brand_id=%s AND e.event_type=ANY(%s) AND e.occurred_at<=clock_timestamp() AND a.archived_at IS NULL
            ORDER BY e.occurred_at DESC,e.id LIMIT 200""",(w,b,list(wg.TRIGGERS))).fetchall()
-        return ce.active_rows(conn,w,b,rows)
+        visible=[]
+        for row in ce.active_rows(conn,w,b,rows):
+            try:
+                ce.account(conn,w,b,row["account_id"])
+            except (Forbidden,EligibilityError,crm.Conflict,crm.Missing):
+                continue
+            visible.append(row)
+        return visible
 
 
 def context(conn,w,b,event):

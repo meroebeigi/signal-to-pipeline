@@ -1,0 +1,11 @@
+{
+  "tool_count": 20,
+  "read_only_tools": 14,
+  "recorded_action_tools": 6,
+  "external_ai_draft_tools": 4,
+  "full_regression": {"passed": 120, "failed": 0, "skipped": 0},
+  "final_targeted_protocol_and_native": {"passed": 10, "failed": 0, "skipped": 0},
+  "final_all_experiments_mcp_replay": {"passed": true, "benchmark_workspaces": 5, "distinct_research_predictions": 9, "operational_predictions": 0},
+  "official_sdk_interoperability": "passed",
+  "public_deployment": "pending"
+}

@@ -1,0 +1,8 @@
+{
+  "client": "official MCP Python SDK 1.26.0",
+  "negotiated_version": "2025-11-25",
+  "tools_discovered": 20,
+  "typed_tool_call": "passed",
+  "invalid_arguments": "rejected",
+  "scope": "Real ASGI protocol with isolated identity and service fixture"
+}

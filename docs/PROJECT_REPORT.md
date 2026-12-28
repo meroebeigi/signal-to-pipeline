@@ -3,7 +3,7 @@
 **Project:** AI-powered B2B marketing automation and revenue intelligence  
 **Programme:** Copenhagen TechLabs  
 **Project format:** Individual project  
-**Report status:** Working report, updated through Phase 6 Step 3<br>
+**Report status:** Working report, updated through Phase 6 Step 3 and MCP integration<br>
 **Next milestone:** Phase 6, Step 4 — application deployment and portfolio documentation<br>
 **Repository:** [Signal to Pipeline](https://github.com/meroebeigi/signal-to-pipeline)
 
@@ -11,7 +11,7 @@
 
 Signal to Pipeline investigates how data science, deep learning, explainable AI and workflow automation can improve the coordination of marketing, sales and customer success in B2B organizations. The proposed platform brings customer segmentation, lead prioritization, conversion prediction, churn risk, message classification and commercial forecasting into a multi-company workspace.
 
-Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Step 3 implemented evidence-backed follow-up and descriptive customer retention recommendations with reviewed internal tasks. Step 4 implemented a visual workflow editor, validated AI graph generation, version review and side-effect-free run traces. Phase 5 Step 1 implements revenue intelligence dashboards over eligible operational facts. Step 2 implemented evidence-based observed customer alerts and transparent recorded-value scenarios with historical research links. Step 3 implemented evidence-constrained campaign analysis, AI optimization recommendations and reviewed campaign-level internal tasks. Phase 5 Step 4 implemented source and model compatibility auditing and brand-scoped lineage monitoring. Phase 6 Step 1 evaluated frozen SMS models on independent YouTube spam and reproduced RFM and forecasting methods on UCI Online Retail. Phase 6 Step 2 evaluates the platform with audited public datasets and authenticated benchmark workspaces because company pilot access is unavailable. Phase 6 Step 3 verifies permission, provider and workflow safety boundaries and corrects malformed provider handling and stale workflow release evidence. Subsequent work develops deployment and portfolio documentation. Campaign activity can be recorded through authorized inputs.
+Phase 1 established requirements, real-data source audits, enforceable data eligibility rules and a multi-company database design. Phase 2 developed and evaluated independent predictive and analytical models on audited historical research data. The research Model Lab presents the evaluations and source-compatible explanations. Phase 3 Step 1 deployed and verified the PostgreSQL and FastAPI foundation. Step 2 implemented authentication, multi-company and brand scopes, and role-based permissions. Step 3 implemented the authenticated CRM, account CSV import, sales pipeline and handoff interfaces. Step 4 integrated source-compatible research prediction serving and the authenticated Model Lab. Step 5 implemented company discovery and enrichment interfaces and verified live Apollo search and Clay enrichment. Operational source authorization remains a prerequisite; Phase 4 Step 1 implemented AI-generated evidence-constrained ICP suggestions and reviewed ABM account ranking. Step 2 implemented individualized AI outreach, channel permission evidence, versioned copy and human review. Step 3 implemented evidence-backed follow-up and descriptive customer retention recommendations with reviewed internal tasks. Step 4 implemented a visual workflow editor, validated AI graph generation, version review and side-effect-free run traces. Phase 5 Step 1 implements revenue intelligence dashboards over eligible operational facts. Step 2 implemented evidence-based observed customer alerts and transparent recorded-value scenarios with historical research links. Step 3 implemented evidence-constrained campaign analysis, AI optimization recommendations and reviewed campaign-level internal tasks. Phase 5 Step 4 implemented source and model compatibility auditing and brand-scoped lineage monitoring. Phase 6 Step 1 evaluated frozen SMS models on independent YouTube spam and reproduced RFM and forecasting methods on UCI Online Retail. Phase 6 Step 2 evaluates the platform with audited public datasets and authenticated benchmark workspaces because company pilot access is unavailable. Phase 6 Step 3 verifies permission, provider and workflow safety boundaries and corrects malformed provider handling and stale workflow release evidence. An additional pre-deployment milestone adds an authenticated MCP server with source-scoped CRM, model, analytics and AI workflow tools. Subsequent work develops deployment and portfolio documentation. Campaign activity can be recorded through authorized inputs.
 
 The current results demonstrate individual historical research capabilities. Operational B2B performance, financial outcomes and actual outreach effectiveness remain to be established through compatible, authorized company data and evaluation.
 
@@ -53,7 +53,7 @@ See the [requirements and six-phase roadmap](signal-to-pipeline-v2-plan.md) and 
 | 3. Core application | Database deployment, APIs, authentication, company workspaces and CRM | In progress; database, API, authentication, CRM and research model integration complete |
 | 4. AI automation | ICP, ABM, outreach approval, follow-up, retention and visual workflows | Completed locally |
 | 5. Revenue intelligence | Funnel analytics, churn alerts, forecasts, campaign optimization and compatibility checks | Implemented; pilot validation pending |
-| 6. Testing and deployment | Independent validation, public business dataset evaluation, integration testing and deployment | In progress |
+| 6. Testing and deployment | Independent validation, public business dataset evaluation, integration testing, MCP and deployment | In progress |
 
 Research benchmarks are evaluated independently within their original source, target and observation-window context. The project requires traceable data, appropriate held-out evaluation and documented limitations. Synthetic customer records, generated training examples and fabricated outcomes are excluded.
 
@@ -436,13 +436,14 @@ Record forecast accuracy, campaign recommendations and business validation evide
 
 ## 8. Phase 6 — Testing and deployment
 
-**Status:** Independent research, public business dataset evaluation and safeguard verification completed for eligible tasks; deployment, remaining model-specific validation and actual company pilots pending.
+**Status:** Independent research, public business dataset evaluation, safeguard verification and MCP integration completed for eligible tasks; deployment, remaining model-specific validation and actual company pilots pending.
 
 | Step | Planned deliverable | Status |
 |---|---|---|
 | 1 | Independent eligible real-data evaluation | Study completed for eligible tasks; remaining contracts documented |
 | 2 | Public business dataset platform evaluation (revised) | Completed in benchmark mode; actual company pilot pending |
 | 3 | Permission, integration and workflow testing | Completed for reviewed native, fault-injection, credential and browser checks |
+| MCP | Authenticated MCP server integration before deployment | Implemented and verified |
 | 4 | Application deployment and portfolio documentation | Pending |
 
 ### Step 1. Independent real-world validation
@@ -467,6 +468,13 @@ The native test suite exercises nine workspace roles, authenticated company/bran
 The implementation adds stricter provider and AI response-envelope validation and rechecks account source authority during provider linkage/enrichment. Workflow release approval now requires a successful, side-effect-free preview with current evidence; changed permissions and revoked trigger/source evidence prevent approval and replay, and revoked-source history is withheld. The full regression suite passed 115 cases (24 permissions, 9 integration, 23 workflow, 48 data/model and 11 business regression), with no failures or skips. All six final targeted fault/native cases passed again. Browser verification covers six existing CRM and Model Lab scenarios. These are isolated functional and boundary tests, with no external delivery or actual company data processed.
 
 **Evidence:** [Safeguard verification and limitations](phase-6-safeguard-verification.md) · [Regression results](../analysis/results/v2/safeguard-verification/regression-verification.json) · [Live credential results](../analysis/results/v2/safeguard-verification/live-provider-health.json) · [Browser results](../analysis/results/v2/safeguard-verification/browser-verification.json).
+### Additional pre-deployment milestone. MCP server integration
+
+The FastAPI application provides stateless Streamable HTTP MCP access at /mcp, with 20 schema-defined tools spanning company/brand discovery, CRM and source lookup, recorded analytics, model experiments and predictions, AI proposals and workflow dry runs. It negotiates the 2025 protocol lifecycle, verifies the existing expiring bearer session on every request and delegates to reviewed application services subject to tenant, role, source, permission and model compatibility checks. Draft transfer requires explicit confirmation, approvals remain in the application, and operational model or source activation is outside the tool surface.
+
+Native disposable database tests exercise scoped CRM searches, revenue intelligence, AI drafting, workflow graph generation and dry-run traces, and source-native benchmark model prediction and explanation retrieval. The official Python MCP SDK independently negotiated version 2025-11-25, discovered all 20 tools, decoded structured results and verified controlled invalid-argument responses. All 120 full regression tests and ten final targeted protocol/native cases passed. A final five-workspace benchmark check verified all nine MCP prediction replays with no duplicate research records or operational predictions. The server currently uses the existing bearer authentication scheme; remote OAuth discovery and public deployment remain open.
+
+**Evidence:** [MCP architecture, catalog and usage](phase-6-mcp-integration.md) · [Protocol test suite](../tests/test_mcp_protocol.py) · [Official SDK interoperability evidence](../analysis/results/v2/mcp-integration/sdk-verification.json).
 Record deployment environment, automated and manual test results, usability feedback and remaining limitations; actual company pilot outcomes remain future evidence. The final project conclusion will be written after these results are available.
 
 ## 9. Current limitations and research questions
@@ -527,6 +535,8 @@ This is an append-only project log. The phase narratives above are revised as re
 | Phase 6.2 | Revised company pilot to public-source evaluation; verified six datasets, five benchmark workspaces, nine source-authorized research predictions and all six operational source denials; 111 regression tests and browser check passed | [Evaluation and limitations](phase-6-public-platform-evaluation.md) |
 
 | Phase 6.3 | Verified permissions, provider integration and workflow safeguards; hardened malformed responses, account source checks, stale workflow preview approval and revoked history; 115 full regression checks, six final targeted checks, three live credentials and six browser scenarios verified | [Safeguard verification](phase-6-safeguard-verification.md) |
+
+| Phase 6 MCP | Implemented 20 authenticated MCP tools using existing CRM, Model Lab, analytics and AI workflow services; verified official SDK discovery and native source/role controls; 120 regression tests and ten targeted checks passed | [MCP integration](phase-6-mcp-integration.md) |
 
 ## 12. Sources, technical evidence and reproduction
 

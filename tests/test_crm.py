@@ -105,6 +105,66 @@ class CRMIntegrationTests(unittest.TestCase):
             self.assertEqual(report.headers["cache-control"],"no-store")
         self.assertEqual(self.client.get(endpoint,headers=owner).json()["state"],"awaiting_source")
 
+    def test_00_mcp_crm_and_workflow(self):
+        from backend import ai_workflow
+        from test_mcp_protocol import call
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            with psycopg.connect(self.owner) as conn:
+                brand=create_brand(conn,self.work,"MCP test","EUR")
+                for role in ("sales","viewer"):
+                    grant_membership(conn,self.work,f"{role}@example.test",role,[self.brand,brand])
+                source=authorize_operational_source(conn,self.work,brand,TEST_SOURCE,"owner@example.test","MCP test","isolated test")
+                account=conn.execute("INSERT INTO stp.accounts(workspace_id,brand_id,source_authorization_id,name) VALUES (%s,%s,%s,'MCP company') RETURNING id",(self.work,brand,source)).fetchone()[0]
+            args={"workspace_id":str(self.work),"brand_id":str(brand)}
+            owner=self.login("owner"); viewer=self.login("viewer"); foreign=self.login("other")
+            owner["MCP-Protocol-Version"]="2025-11-25"; viewer["MCP-Protocol-Version"]="2025-11-25"; foreign["MCP-Protocol-Version"]="2025-11-25"
+            for tool,parameters in [
+                ("list_workspaces",{}),("list_brands",{"workspace_id":str(self.work)}),
+                ("crm_list_sources",args),("compatibility_report",args),("customer_health",args),
+                ("revenue_forecast",args),("workflow_configuration",args),("workflow_triggers",args),
+                ("campaign_overview",{**args,"start":"2018-01-01","end":"2018-12-31"})]:
+                self.assertFalse(call(self.client,owner,tool,parameters)["isError"],tool)
+            result=call(self.client,owner,"crm_search_accounts",{**args,"query":"MCP"})
+            self.assertEqual(result["structuredContent"]["data"][0]["id"],str(account))
+            self.assertTrue(call(self.client,foreign,"crm_search_accounts",args)["isError"])
+            result=call(self.client,owner,"revenue_dashboard",{**args,"start":"2018-01-01","end":"2018-12-31"})
+            self.assertFalse(result["isError"])
+            self.assertTrue(call(self.client,owner,"model_list",{"workspace_id":str(self.work)})["isError"])
+            generation={**args,"request_id":str(uuid4()),"source_authorization_id":str(source),"name":"MCP draft",
+                        "instruction":"Prepare an internal follow-up workflow","confirm_instruction_transfer":True}
+            graph={"nodes":[{"id":"start","kind":"trigger","event_type":"meeting_held"},{"id":"end","kind":"end"}],
+                   "edges":[{"source":"start","target":"end"}]}
+            with patch.object(ai_workflow,"generate",return_value=graph) as generate:
+                self.assertTrue(call(self.client,viewer,"workflow_generate_draft",generation)["isError"])
+                self.assertTrue(call(self.client,owner,"workflow_generate_draft",{**generation,"confirm_instruction_transfer":False})["isError"])
+                generate.assert_not_called()
+                first=call(self.client,owner,"workflow_generate_draft",generation)
+                self.assertFalse(first["isError"],first)
+                self.assertEqual(first["structuredContent"]["data"]["status"],"completed")
+                second=call(self.client,owner,"workflow_generate_draft",generation)
+                self.assertEqual(second["structuredContent"],first["structuredContent"])
+                self.assertEqual(generate.call_count,1)
+            from datetime import datetime,timezone,timedelta
+            with psycopg.connect(self.owner) as conn:
+                contact=conn.execute("INSERT INTO stp.contacts(workspace_id,brand_id,source_authorization_id,account_id,name) VALUES (%s,%s,%s,%s,'MCP structural contact') RETURNING id",(self.work,brand,source,account)).fetchone()[0]
+            trigger={"request_id":str(uuid4()),"source_authorization_id":str(source),"account_id":str(account),
+                     "contact_id":str(contact),"event_type":"meeting_held","occurred_at":(datetime.now(timezone.utc)-timedelta(days=1)).isoformat(),
+                     "evidence_ref":"isolated MCP trigger"}
+            base=f"/api/v2/workspaces/{self.work}/brands/{brand}"
+            self.assertEqual(self.client.post(base+"/customer-success/interactions",json=trigger,headers=owner).status_code,200)
+            run_args={**args,"version_id":generation["request_id"],"request_id":str(uuid4()),"trigger_event_id":trigger["request_id"]}
+            preview=call(self.client,owner,"workflow_dry_run",run_args)
+            self.assertFalse(preview["isError"],preview)
+            self.assertTrue(all(not step["side_effect"] for step in preview["structuredContent"]["data"]["steps"]))
+            history=call(self.client,owner,"workflow_run_history",{**args,"version_id":generation["request_id"]})
+            self.assertEqual(len(history["structuredContent"]["data"]),1)
+            with psycopg.connect(self.owner) as conn:
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.workflow_releases WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],0)
+                conn.execute("UPDATE stp.source_authorizations SET status='revoked' WHERE id=%s",(source,))
+            self.assertEqual(call(self.client,owner,"crm_search_accounts",args)["structuredContent"]["data"],[])
+            self.assertEqual(call(self.client,owner,"workflow_triggers",args)["structuredContent"]["data"],[])
+            self.assertTrue(call(self.client,owner,"workflow_generate_draft",generation)["isError"])
+
     def test_00_provider_crm_flow(self):
         from backend import providers
         from backend.register_provider import register
@@ -185,6 +245,12 @@ class CRMIntegrationTests(unittest.TestCase):
                 self.assertEqual(generator.call_args.args[0]["won_accounts"],3)
                 self.assertEqual(self.client.post(root+"/drafts",json=body,headers=sales).status_code,200)
                 self.assertEqual(generator.call_count,1)
+                from test_mcp_protocol import call
+                mcp_headers={**sales,"MCP-Protocol-Version":"2025-11-25"}
+                via_mcp=call(self.client,mcp_headers,"icp_generate_draft",{"workspace_id":str(self.work),"brand_id":str(brand),**body})
+                self.assertFalse(via_mcp["isError"],via_mcp)
+                self.assertEqual(via_mcp["structuredContent"]["data"]["status"],"completed")
+                self.assertEqual(generator.call_count,1)
             draft=result.json()["id"]
             self.assertEqual(self.client.post(root+f"/drafts/{draft}/approve",json={},headers=viewer).status_code,403)
             approved=self.client.post(root+f"/drafts/{draft}/approve",json={},headers=sales)
@@ -242,6 +308,12 @@ class CRMIntegrationTests(unittest.TestCase):
                 self.assertNotIn("Structural contact",str(generator.call_args.args[0]))
                 self.assertNotIn("structural@example.test",str(generator.call_args.args[0]))
                 self.assertEqual(self.client.post(root+"/drafts",json=body,headers=sales).status_code,200)
+                self.assertEqual(generator.call_count,1)
+                from test_mcp_protocol import call
+                mcp_headers={**sales,"MCP-Protocol-Version":"2025-11-25"}
+                via_mcp=call(self.client,mcp_headers,"outreach_generate_draft",{"workspace_id":str(self.work),"brand_id":str(brand),**body})
+                self.assertFalse(via_mcp["isError"],via_mcp)
+                self.assertEqual(via_mcp["structuredContent"]["data"]["status"],"completed")
                 self.assertEqual(generator.call_count,1)
             key=first.json()["draft"]["id"]
             self.assertIn("Structural contact",first.json()["draft"]["body"])
@@ -332,6 +404,12 @@ class CRMIntegrationTests(unittest.TestCase):
                 self.assertEqual(generated.json()["status"],"completed",generated.text)
                 self.assertNotIn("Retention structural",str(model.call_args.args[0]))
                 self.assertEqual(self.client.post(root+"/recommendations",json=request,headers=sales).status_code,200)
+                self.assertEqual(model.call_count,1)
+                from test_mcp_protocol import call
+                mcp_headers={**sales,"MCP-Protocol-Version":"2025-11-25"}
+                via_mcp=call(self.client,mcp_headers,"retention_generate_draft",{"workspace_id":str(self.work),"brand_id":str(brand),**request})
+                self.assertFalse(via_mcp["isError"],via_mcp)
+                self.assertEqual(via_mcp["structuredContent"]["data"]["status"],"completed")
                 self.assertEqual(model.call_count,1)
             recommendation=generated.json()["id"]
             review={"decision":"approved","reason":"Reviewed observed pause"}
