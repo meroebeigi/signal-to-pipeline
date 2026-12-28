@@ -6,7 +6,7 @@ Signal to Pipeline is a solo Copenhagen TechLabs project designed to connect mar
 
 The platform focuses on the complete customer journey, from prospect discovery and qualification to conversion, retention and revenue measurement. Each company can manage its own brands, lifecycle stages, qualification rules and approval workflows.
 
-[Final project report](docs/PROJECT_REPORT.md) · [Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) · [Local delivery guide](docs/phase-6-local-delivery.md) · [Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Research Model Lab](prototype/model-lab.html)
+[Final project report (PDF)](docs/Signal-to-Pipeline-2.0-Final-Report.pdf) · [Editable report](docs/PROJECT_REPORT.md) · [Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) · [Local delivery guide](docs/phase-6-local-delivery.md) · [Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Research Model Lab](prototype/model-lab.html)
 
 ## Core values
 
@@ -171,6 +171,31 @@ The implemented local architecture includes PostgreSQL, FastAPI, authenticated C
 | APIs and AI automation | FastAPI, Uvicorn, Apollo, Clay, Groq and stateless Streamable HTTP MCP |
 | Testing and delivery | Python unittest, native PostgreSQL integration, Playwright/Chrome, official MCP SDK, Compose and GitHub |
 
+### Languages and implementation responsibilities
+
+| Language or format | Where it is used | What it implements |
+|---|---|---|
+| Python | [backend/](backend/), [analysis/v2/](analysis/v2/), [database/v2/contracts.py](database/v2/contracts.py), [tests/](tests/) | FastAPI routes and business services, authentication, integrations, evidence validation, analytics, data preparation, model training and inference, explainability, MCP tools and automated tests |
+| SQL and PL/pgSQL (PostgreSQL) | [database/v2/](database/v2/) | Eight versioned migrations, data tables, keys and relationships, transactional constraints, indexes, functions, grants and row-level security |
+| HTML | [frontend/crm/index.html](frontend/crm/index.html), [frontend/model-lab/index.html](frontend/model-lab/index.html) | Page structure, forms, navigation, workspace selectors and accessibility labels |
+| CSS | [CRM styles](frontend/crm/style.css), [Model Lab styles](frontend/model-lab/style.css) | Responsive layouts, visual design, cards, tables, dashboards and the purple, black and white interface |
+| JavaScript | [frontend/crm/](frontend/crm/), [frontend/model-lab/app.js](frontend/model-lab/app.js), [tests/](tests/) | Browser state, authenticated HTTP requests, forms, dynamic tables and charts, visual workflow editor and Playwright browser verification |
+| JSON | [source registry](data/dataset-registry-v2.json), [model registry](models/v2/research-registry.json), [data contract schema](database/v2/data-contracts-v2.schema.json), [results](analysis/results/v2/) | Data and model provenance, schema validation, structured AI outputs, REST/MCP messages and reproducible aggregate evaluation records |
+| PowerShell | [scripts/Start-Local.ps1](scripts/Start-Local.ps1) | Local loopback startup, environment loading, PostgreSQL readiness and API process lifecycle |
+| YAML | [compose.yaml](compose.yaml) | Portable PostgreSQL container configuration and local persistent storage |
+| Markdown and Mermaid | [docs/](docs/), [README](README.md) | Methodology, architecture diagrams, test evidence, operating instructions and portfolio documentation |
+
+The browser frontend uses native HTML, CSS and JavaScript. Python is the server and research implementation language. SQL is the relational data and permission layer. React, TypeScript, SQLAlchemy and an external workflow queue were considered in planning and are future implementation options.
+
+### How the application components connect
+
+1. **Frontend.** FastAPI mounts the two static applications at `/crm/` and `/model-lab/`. JavaScript calls scoped JSON REST endpoints using the browser's expiring bearer session token. The CRM uses separate modules for revenue dashboards, customer intelligence, campaign optimization, compatibility monitoring and the visual workflow editor. Model Lab renders source-specific experiment metadata, charts and authorized prediction results.
+2. **Backend.** [main.py](backend/main.py) starts FastAPI and registers domain-specific routers. Route modules validate Pydantic inputs and delegate to Python services, including [crm.py](backend/crm.py), [integrations.py](backend/integrations.py), [dashboard.py](backend/dashboard.py), [workflows.py](backend/workflows.py) and [retention.py](backend/retention.py). The services enforce role and source eligibility, record audit events and handle transactional commands.
+3. **Database.** [database.py](backend/database.py) connects through psycopg using a restricted PostgreSQL login. Each authenticated request applies transaction-local identity and workspace scope. SQL migrations establish organizations, brands, CRM facts, source authorization, prediction provenance, workflow versions and permission controls. RLS and composite foreign keys enforce boundaries at the database layer.
+4. **Machine learning.** [analysis/v2/](analysis/v2/) contains distinct data audits, feature builders and training/evaluation scripts using Pandas, Scikit-learn, XGBoost, PyTorch and SciPy. [eligibility.py](analysis/v2/eligibility.py) verifies registered source and feature contracts. [research_models.py](backend/research_models.py) loads verified fitted artifacts and serves only compatible, source-native research observations. Matplotlib produces reproducible evaluation charts; Model Lab displays them and model-specific explanations.
+5. **AI and external integrations.** Apollo and Clay services use server-side HTTP clients to submit authorized discovery or enrichment requests. Groq services generate structured ICP, outreach, retention, workflow and campaign recommendation proposals. Source checks, typed schemas, request idempotency, evidence fingerprints and human approval govern their use.
+6. **MCP.** [mcp_routes.py](backend/mcp_routes.py) implements authenticated Streamable HTTP JSON-RPC at `/mcp`, while [mcp_tools.py](backend/mcp_tools.py) exposes 20 schema-defined tools that reuse the same CRM, model, analytics and workflow services. The same database and permission policies apply to MCP calls.
+7. **Verification and delivery.** Python unittest exercises the native database, API services, permissions, model contracts and provider faults. Node.js and Playwright test the browser interfaces. The official MCP SDK independently verifies protocol interoperability. PowerShell starts the local environment, and separate delivery scripts verify the running application.
 **Local access:** Run the [local launcher](scripts/Start-Local.ps1) using the configured Python environment. See the [delivery guide](docs/phase-6-local-delivery.md) for private credential and source setup.
 
 ![Local Model Lab](analysis/results/v2/local-delivery/local-model-lab.png)
