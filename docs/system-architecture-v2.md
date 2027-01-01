@@ -6,9 +6,9 @@ The delivered local stack uses authenticated HTML/CSS/JavaScript interfaces, Fas
 
 ## Workspace design
 
-A workspace has an organization, one or more brands, membership roles and allowed sources. Historical dataset workspaces are scoped by source and read-only; a user cannot combine identities across those workspaces. Live integration and company pilots have explicit owner/authorization and event provenance. Public views use authorized aggregate data or a genuine empty state and never automatically show restricted operational records. Each data query, model prediction, workflow run and integration credential is scoped by workspace ID; brand access is checked where relevant.
+A workspace has an organization, one or more brands, membership roles and allowed sources. Historical dataset workspaces are scoped by source; authorized users can record research prediction runs, but cannot use benchmark grants for operational CRM imports or combine identities across independent contexts. Live integration and company pilots have explicit owner/authorization and event provenance. Public views use authorized aggregate data or a genuine empty state and never automatically show restricted operational records. Each data query, model prediction, workflow run and integration credential is scoped by workspace ID; brand access is checked where relevant.
 
-## Proposed bounded stores
+## Bounded stores and planned extensions
 
 | Store / entity group | Contents and controls |
 |---|---|
@@ -24,7 +24,7 @@ A workspace has an organization, one or more brands, membership roles and allowe
 | Workflow definitions and runs | Versioned structured graph, typed node contracts, execution/step status, error, idempotency, dry-run side-effect flag |
 | Customer health and analytics | Observed retention events, risk/forecast model scope, workflow recommendation and recorded action, source-level metrics and units |
 
-The [implemented multi-company schema and data contracts](phase-1-multi-company-database.md) specify composite keys, foreign keys, PostgreSQL constraints, row-level policies, versioned request contracts and migrations. The migration and catalog were validated in an isolated embedded PostgreSQL engine; native database deployment and API integration remain Phase 3. The [implemented eligibility guard](phase-1-eligibility-guard.md) default-denies unapproved source, feature-contract, mode and model selections in the current research interfaces. Database/API services must invoke the same guard and enforce workspace authorization during the future application integration phase. Benchmarks and operational data use distinct stores or enforced source/workspace scopes.
+The [implemented multi-company schema and data contracts](phase-1-multi-company-database.md) specify composite keys, foreign keys, PostgreSQL constraints, row-level policies, versioned request contracts and migrations. The initial migration and catalog were validated in an isolated embedded PostgreSQL engine; native PostgreSQL deployment and FastAPI integration were completed in Phase 3. The [implemented eligibility guard](phase-1-eligibility-guard.md) default-denies unapproved source, feature-contract, mode and model selections in the current research interfaces. Implemented database/API services enforce scoped authorization and applicable source/model guard checks; operational model registration remains pending. Benchmarks and operational data use distinct stores or enforced source/workspace scopes.
 
 ## Tool and workflow boundaries
 
@@ -43,6 +43,10 @@ Models predict only compatible outcomes and input schema/time window. SHAP expla
 ## Implemented MCP access layer
 
 The FastAPI application exposes an authenticated stateless Streamable HTTP endpoint at /mcp. Twenty generated-schema tools reuse the existing workspace-scoped CRM, analytics, Model Lab, AI draft and Workflow Studio services. The same bearer session, PostgreSQL row-level policy, data eligibility and model artifact checks protect each tool. AI transfer requires confirmation and approvals remain in the application. See [MCP integration, architecture and test evidence](phase-6-mcp-integration.md).
+
+## Mentor-aligned seven-module view
+
+The [core MVP](core-mvp.md) maps M1–M7 to the existing routers and separates research evidence from authorized operational workflow. The [blueprint alignment review](blueprint-alignment.md) cross-references the existing database relationship groups, REST contracts and validation gaps. The application preserves versioned approvals, research prediction history and explicit handoff decisions: draft approval is not automatically an opportunity handoff, and workflow previews do not execute external actions.
 
 ## Reference implementation history
 
