@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Response, Query
 from pydantic import BaseModel, ConfigDict, Field
 from analysis.v2.eligibility import EligibilityError
-from backend import crm, auth
+from backend import crm, auth, reviewed_handoff
 from backend.auth_routes import token, unauthorized
 from backend.database import DatabaseUnavailable
 
@@ -65,6 +65,11 @@ class Handoff(Strict):
     assigned_to: UUID
     team: Literal["sales","partnerships"]
     sla_minutes: int=Field(gt=0,le=43200)
+
+
+class ReviewedHandoff(Handoff):
+    approved_draft_id: UUID
+    confirm_link: Literal[True]
 
 
 class AccountImport(Strict):
@@ -153,6 +158,11 @@ def router(dsn):
     def handoff(workspace_id: UUID,brand_id: UUID,record_id: UUID,payload: Handoff,response: Response,access: str=Depends(token)):
         response.headers["Cache-Control"]="no-store"
         return run(crm.request_handoff,dsn,access,workspace_id,brand_id,record_id,payload)
+
+    @api.post("/opportunities/{record_id}/reviewed-handoffs",status_code=201)
+    def reviewed_request(workspace_id: UUID,brand_id: UUID,record_id: UUID,payload: ReviewedHandoff,response: Response,access: str=Depends(token)):
+        response.headers["Cache-Control"]="no-store"
+        return run(reviewed_handoff.request,dsn,access,workspace_id,brand_id,record_id,payload)
 
     @api.post("/handoffs/{record_id}/decision")
     def decision(workspace_id: UUID,brand_id: UUID,record_id: UUID,payload: Decision,response: Response,access: str=Depends(token)):
