@@ -46,7 +46,7 @@ The FastAPI application exposes an authenticated stateless Streamable HTTP endpo
 
 ## Mentor-aligned seven-module view
 
-The [core MVP](core-mvp.md) maps M1–M7 to the existing routers and separates research evidence from authorized operational workflow. The [blueprint alignment review](blueprint-alignment.md) cross-references the existing database relationship groups, REST contracts and validation gaps. The application preserves versioned approvals, research prediction history and explicit handoff decisions: draft approval is not automatically an opportunity handoff, and workflow previews do not execute external actions.
+The [core MVP](core-mvp.md) maps M1–M7 to the existing routers and separates research evidence from authorized operational workflow. The [blueprint alignment review](blueprint-alignment.md) cross-references the existing database relationship groups, REST contracts and validation gaps. The application preserves versioned approvals, research prediction history and explicit handoff decisions: draft approval is not automatically an opportunity handoff. The explicit reviewed-handoff route binds exact approval/permission and opportunity identities in the existing scoped trigger event, rechecks them on acceptance, and preserves separate manual handoffs. Workflow previews do not execute external actions. See [operational readiness](operational-pilot-readiness.md) for native validation and pilot gates.
 
 ## Reference implementation history
 
