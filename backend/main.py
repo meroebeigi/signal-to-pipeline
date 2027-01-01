@@ -104,6 +104,10 @@ def create_app(database_url=None):
     def workspace_entry():
         return FileResponse(ROOT / "prototype/index.html")
 
+    @api.get("/prototype/core-mvp/", include_in_schema=False)
+    def core_mvp_walkthrough():
+        return FileResponse(ROOT / "prototype/core-mvp.html")
+
     api.mount("/crm",StaticFiles(directory=ROOT/"frontend/crm",html=True),name="crm")
     api.mount("/model-lab",StaticFiles(directory=ROOT/"frontend/model-lab",html=True),name="model-lab")
     return api
