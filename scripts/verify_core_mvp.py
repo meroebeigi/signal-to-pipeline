@@ -38,6 +38,7 @@ MODULES = {
 }
 CROSS_MODULE = {
     "backend/crm_routes.py": [("POST", CRM + "/opportunities/{record_id}/handoffs"),
+        ("POST", CRM + "/opportunities/{record_id}/reviewed-handoffs"),
         ("POST", CRM + "/handoffs/{record_id}/decision")],
     "backend/compatibility_routes.py": [("GET", B + "/compatibility")],
     "backend/model_routes.py": [("GET", MODEL + "/runs")],
