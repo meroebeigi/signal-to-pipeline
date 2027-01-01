@@ -7,7 +7,7 @@ A concise eight-minute presentation outline, with the working application shown 
 | 0:00–0:45 | 1. From signal to reviewed sales action | One diagram: prospect/CRM → prioritize → draft & approve → handoff → measure. Marketing and sales work across disconnected systems; this platform connects them with traceable AI. |
 | 0:45–1:35 | 2. Architecture with data boundaries | Show audited benchmark vs operational workspace in separate lanes, PostgreSQL + FastAPI and authenticated UI. Explain why real datasets, why scope separation. |
 | 1:35–2:55 | 3. Evidence-driven prioritization | Model Lab: Olist sellers (2,944; 2 clusters, silhouette 0.408); observed-win ranking 2.28x vs 2.17x baseline top-20% lift. Say recorded win within 90 days, not actual conversion probability. |
-| 2:55–4:55 | 4. Core workflow demonstration | Follow M1 → M2/M3 → M4 → M5 → M6 through M7 using the [runbook](core-mvp.md). Show honest awaiting-source CRM, draft queue, workflow editor and handoff controls. Do not invent/send/approve anything without authorized real data. |
+| 2:55–4:55 | 4. Core workflow demonstration | Follow M1 → M2/M3 → M4 → M5 → M6 through M7 using the [runbook](core-mvp.md). Show honest awaiting-source CRM, draft queue, workflow editor and explicit reviewed-handoff/acceptance controls when permitted. Do not invent/send/approve anything without authorized real data. |
 | 4:55–5:45 | 5. Intelligence and trustworthy decisions | Revenue dashboard and compatibility monitor; forecasting/churn available as research, not verified accounting revenue. Use SMS macro F1 0.971 → 0.459 as concrete domain-shift evidence. |
 | 5:45–6:40 | 6. Engineering and evaluation | Show recorded 120 native regression passes, 11 evaluated experiments and 20 authenticated MCP tools; explain the new verification command and its limits. Optional extensions: Apollo/Clay, ICP/ABM, SHAP, Workflow Studio, customer health. |
 | 6:40–8:00 | 7. Conclusion and next validation | Working local platform; no authorized operational accounts or company pilot in recorded delivery. Next: permitted source, model compatibility, approved draft/manual handoff and reconciled metrics. Ask mentor to agree on core demonstration and pilot requirements. |
@@ -24,7 +24,7 @@ flowchart LR
   R[Separate source-native Model Lab] -. research findings only .-> B
 ```
 
-The solid arrows represent an intended human-guided operational sequence, not a demonstrated automatic linked transaction. Historical benchmark identities never enter the CRM.
+The solid arrows represent a human-guided operational sequence with an implemented explicit reviewed-handoff gate; configured native/live and actual company-pilot validation are still pending, not an automatic commercial transaction. Historical benchmark identities never enter the CRM.
 
 ## Decisions to defend in Q&A
 
