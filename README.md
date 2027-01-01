@@ -15,8 +15,11 @@ Open the **Core MVP walkthrough** at `http://127.0.0.1:8000/prototype/core-mvp/`
 - [Seven-module core MVP, demo and pilot runbook](docs/core-mvp.md)
 - [Technical blueprint alignment: database, APIs, evaluation and validation gates](docs/blueprint-alignment.md)
 - [Eight-minute presentation and Q&A outline](docs/core-mvp-presentation.md)
+- [Reviewed handoff implementation and operational readiness milestones](docs/operational-pilot-readiness.md)
 
 Run `python scripts/verify_core_mvp.py` from the repository root to verify route definitions and reconcile recorded evidence without credentials or raw data. With the existing local portfolio running, `python scripts/verify_core_mvp.py --live` additionally checks the authenticated read paths and current OpenAPI, without creating business records or sending outreach. These checks do not replace the original native regression suite or establish end-to-end operational validation.
+
+The Outreach & approval queue implements an explicit **reviewed sales handoff** for a matching open opportunity, with exact approval and permission rechecks at request and acceptance. No message is sent. The existing independent manual handoff remains available. Run `python -m scripts.check_operational_readiness` (optionally `--live`) for separate pilot gates. Offline policy/contract tests have been executed; the new native integration test, live browser verification and real company pilot remain pending.
 
 ## Core values
 
