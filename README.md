@@ -8,6 +8,16 @@ The platform focuses on the complete customer journey, from prospect discovery a
 
 [Final project report (PDF)](docs/Signal-to-Pipeline-2.0-Final-Report.pdf) · [Plain-language report source](docs/FINAL_REPORT.md) · [Detailed living report](docs/PROJECT_REPORT.md) · [Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) · [Local delivery guide](docs/phase-6-local-delivery.md) · [Project roadmap](docs/signal-to-pipeline-v2-plan.md) · [System architecture](docs/system-architecture-v2.md) · [Connected workspace](prototype/index.html) · [Research Model Lab](http://127.0.0.1:8000/model-lab/)
 
+## Mentor-aligned core MVP
+
+Open the **Core MVP walkthrough** at `http://127.0.0.1:8000/prototype/core-mvp/` after starting the local app (or open [the guide HTML](prototype/core-mvp.html) directly). The seven-module core demonstration is deliberately narrower than the full 2.0 platform. It preserves the current PostgreSQL/FastAPI architecture, source-native research, human review and additional features. **The local technical scope is implemented; an authorized operational company pilot remains pending.**
+
+- [Seven-module core MVP, demo and pilot runbook](docs/core-mvp.md)
+- [Technical blueprint alignment: database, APIs, evaluation and validation gates](docs/blueprint-alignment.md)
+- [Eight-minute presentation and Q&A outline](docs/core-mvp-presentation.md)
+
+Run `python scripts/verify_core_mvp.py` from the repository root to verify route definitions and reconcile recorded evidence without credentials or raw data. With the existing local portfolio running, `python scripts/verify_core_mvp.py --live` additionally checks the authenticated read paths and current OpenAPI, without creating business records or sending outreach. These checks do not replace the original native regression suite or establish end-to-end operational validation.
+
 ## Core values
 
 | Value | What it means in practice |
