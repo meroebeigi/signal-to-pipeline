@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal to Pipeline | Core MVP walkthrough</title>
+<style>
+:root{color-scheme:light;--ink:#191723;--muted:#625b70;--accent:#5425a8;--line:#ded9e8;--bg:#f7f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 20px 56px}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:32px}a{color:var(--accent);font-weight:600}a:hover,a:focus-visible{outline:2px solid #6941c6;outline-offset:3px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0 0 12px}h2{font-size:1.25rem;margin:0 0 10px}p{margin:0 0 12px}header{margin-bottom:24px}.intro{max-width:740px;color:var(--muted)}.notice{border-left:4px solid #a87b38;background:#fff9ec;padding:16px 18px;border-radius:6px;margin:20px 0 24px}.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:24px}.lane{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}.lane small{color:var(--muted)}.flow{list-style:none;padding:0;display:grid;gap:12px}.flow li{display:grid;grid-template-columns:48px 1fr;gap:14px;background:white;border:1px solid var(--line);border-radius:12px;padding:18px}.number{font-weight:700;color:var(--accent);align-self:start;padding:5px 8px;background:#efe9fa;border-radius:8px;text-align:center}.flow p{color:var(--muted);margin:0 0 8px}footer{margin-top:24px;color:var(--muted)}code{overflow-wrap:anywhere}nav .back{margin-right:auto}@media(max-width:480px){main{padding:20px 12px}.flow li{grid-template-columns:1fr}.number{justify-self:start}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Workspace navigation"><a class="back" href="index.html" data-local="/prototype/">Workspace home</a><a href="http://127.0.0.1:8000/crm/" data-local="/crm/">CRM</a><a href="http://127.0.0.1:8000/model-lab/" data-local="/model-lab/">Model Lab</a></nav>
+<header><h1>From prospect signals to reviewed sales actions</h1><p class="intro">Seven-module core demonstration of the existing platform. Start with the CRM boundary, inspect source-native research, then walk through the human-reviewed operational workflow and analytics.</p></header>
+<div class="lanes">
+<section class="lane"><h2>Historical research</h2><p>Explore Olist seller segmentation and observed-win ranking in independently authorized Model Lab workspaces.</p><small>Research outcomes are not operational company predictions.</small></section>
+<section class="lane"><h2>Operational CRM</h2><p>Inspect scoped accounts, pipeline, outreach queue, workflow previews, handoffs and recorded metrics.</p><small>Real company sources and permissions are required.</small></section>
+</div>
+<aside class="notice"><strong>Authorization gate:</strong> The recorded local delivery had no authorized operational accounts or company pilot. Review the current CRM status after signing in. This is a navigation guide, not a live health report, and it does not create records or execute actions.</aside>
+<ol class="flow">
+<li><div class="number">M1</div><div><h2>Lead management</h2><p>Review the operational workspace and brand, source authorization, accounts and opportunities. Leave the workspace empty if an authorized source is unavailable.</p><a href="http://127.0.0.1:8000/crm/" data-local="/crm/">Open CRM</a></div></li>
+<li><div class="number">M2</div><div><h2>Customer segmentation</h2><p>Open the Olist marketplace benchmark; inspect seller RFM clusters, validation metrics and source-specific limitations.</p><a href="http://127.0.0.1:8000/model-lab/" data-local="/model-lab/">Open Model Lab</a></div></li>
+<li><div class="number">M3</div><div><h2>Opportunity prioritization</h2><p>Compare the observed-win ranking with its rule baseline. Unknown outcomes are not confirmed losses. Check compatibility before operational scoring.</p><a href="http://127.0.0.1:8000/model-lab/" data-local="/model-lab/">Review benchmark</a></div></li>
+<li><div class="number">M4</div><div><h2>AI outbound and review</h2><p>Inspect the outreach approval queue. In a permitted pilot, a human must verify channel eligibility and approve the exact draft revision; no dispatch is needed.</p><a href="http://127.0.0.1:8000/crm/" data-local="/crm/">Review outreach controls</a></div></li>
+<li><div class="number">M5</div><div><h2>Marketing automation and sales handoff</h2><p>Inspect Workflow Studio and its dry-run logic. A human must check the approved draft against the opportunity before requesting a separate handoff. Preview is not live execution.</p><a href="http://127.0.0.1:8000/crm/" data-local="/crm/">Review workflows and handoffs</a></div></li>
+<li><div class="number">M6</div><div><h2>Revenue analytics</h2><p>Review available date, brand and currency filters. Historical research metrics and workflow activities are not accounting revenue or commercial uplift.</p><a href="http://127.0.0.1:8000/crm/" data-local="/crm/">Open revenue dashboard</a></div></li>
+<li><div class="number">M7</div><div><h2>Integrated user interface and verification</h2><p>Inspect the two authenticated workspaces and run the core verification from the repository root.</p><code>python scripts/verify_core_mvp.py</code></div></li>
+</ol>
+<footer>Optional local read check: <code>python scripts/verify_core_mvp.py --live</code>. It verifies scoped routes without performing business mutations. A real, approved pilot is required to validate the full operational sequence.</footer>
+</main><script>if(location.protocol!=="file:"){document.querySelectorAll("[data-local]").forEach(link=>{link.href=link.dataset.local;});}</script></body>
+</html>
