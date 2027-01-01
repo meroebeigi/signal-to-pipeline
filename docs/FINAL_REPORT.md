@@ -12,6 +12,8 @@ This report summarizes all six phases, the results and the limitations. The [det
 
 The [seven-module core MVP](core-mvp.md) organizes the current application into a focused demonstration, including a separate source-native research lane and an operational CRM lane. The [technical blueprint review](blueprint-alignment.md) documents database/API differences, model-validation requirements and the still-pending operational pilot. The [presentation outline](core-mvp-presentation.md) summarizes the core business value, and `python scripts/verify_core_mvp.py` checks recorded evidence and module contracts without claiming new runtime validation.
 
+The follow-on [operational readiness milestone](operational-pilot-readiness.md) adds explicit reviewed outreach-to-opportunity handoff evidence with revalidation at acceptance, a dedicated readiness verifier and offline tests. The configured native integration rerun and real authorized company pilot remain pending; the prior local verification results must not be interpreted as verification of this new workflow.
+
 ## 1. Phase 1 — Planning, data and design
 
 The project began with a customer journey from lead discovery to qualification, sales handoff, retention and reporting. Requirements included multiple companies and brands, distinct user roles, approval steps, data privacy and traceable predictions.
