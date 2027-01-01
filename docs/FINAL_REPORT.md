@@ -8,6 +8,10 @@ The project includes a database, a backend API, a browser interface, machine lea
 
 This report summarizes all six phases, the results and the limitations. The [detailed living report](PROJECT_REPORT.md) contains the full methods and reproducibility evidence.
 
+## Mentor-aligned core delivery
+
+The [seven-module core MVP](core-mvp.md) organizes the current application into a focused demonstration, including a separate source-native research lane and an operational CRM lane. The [technical blueprint review](blueprint-alignment.md) documents database/API differences, model-validation requirements and the still-pending operational pilot. The [presentation outline](core-mvp-presentation.md) summarizes the core business value, and `python scripts/verify_core_mvp.py` checks recorded evidence and module contracts without claiming new runtime validation.
+
 ## 1. Phase 1 — Planning, data and design
 
 The project began with a customer journey from lead discovery to qualification, sales handoff, retention and reporting. Requirements included multiple companies and brands, distinct user roles, approval steps, data privacy and traceable predictions.
