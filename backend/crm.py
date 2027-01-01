@@ -105,6 +105,14 @@ def list_view(dsn, token, workspace, brand, resource, limit=100, offset=0):
             return eligible
         if resource=="assignees":
             return conn.execute("SELECT * FROM stp.crm_assignees(%s,%s)",(workspace,brand)).fetchall()
+        if resource=="handoffs":
+            return conn.execute("""SELECT h.*, COALESCE(e.facts->>'handoff_kind','manual') AS handoff_kind,
+                e.facts->>'approved_draft_id' AS approved_draft_id,
+                e.facts->>'review_id' AS review_id
+                FROM stp.handoffs h JOIN stp.activity_events e ON (e.workspace_id,e.brand_id,e.id)=
+                    (h.workspace_id,h.brand_id,h.trigger_event_id)
+                WHERE h.workspace_id=%s AND h.brand_id=%s ORDER BY h.assigned_at DESC,h.id LIMIT %s OFFSET %s""",
+                (workspace,brand,limit,offset)).fetchall()
         table=choices[resource]
         order={"stages":"ordinal, id","activity":"occurred_at DESC, id","history":"changed_at DESC, id",
                "handoffs":"assigned_at DESC, id"}.get(resource,"created_at DESC, id")
@@ -203,24 +211,28 @@ def transition(dsn,token,workspace,brand,key,payload):
         return row
 
 
+def create_handoff_in_scope(conn,workspace,brand,actor,current,source,payload,facts):
+    """Persist the trigger event and handoff in the same scoped transaction."""
+    if current["outcome"]!="open": raise Conflict("Opportunity closed")
+    now=datetime.now(timezone.utc)
+    event_fields={"source_authorization_id":current["source_authorization_id"],"account_id":current["account_id"],
+      "contact_id":current["contact_id"],"opportunity_id":current["id"],"event_type":"handoff_requested","external_key":str(payload.request_id),
+      "occurred_at":now,"received_at":now,"facts":facts}
+    command("activity_event",workspace,brand,actor,{"source_id":source,**event_fields})
+    event=insert(conn,"activity_events",{"workspace_id":workspace,"brand_id":brand,**{k:v for k,v in event_fields.items() if k!="facts"},"facts":Jsonb(event_fields["facts"])})
+    due=now+timedelta(minutes=payload.sla_minutes)
+    fields={"opportunity_id":current["id"],"trigger_event_id":event["id"],"assigned_to":payload.assigned_to,
+            "team":payload.team,"assigned_at":now,"due_at":due}
+    command("handoff_request",workspace,brand,actor,fields)
+    row=insert(conn,"handoffs",{"workspace_id":workspace,"brand_id":brand,"id":payload.request_id,"state":"open",**fields})
+    audit(conn,workspace,brand,actor,"request","handoff",row["id"])
+    return row
+
 def request_handoff(dsn,token,workspace,brand,key,payload):
     with scope(dsn,token,workspace,brand,True) as (conn,actor,_):
         current=one(conn,"opportunities",workspace,brand,key,True)
-        if current["outcome"]!="open": raise Conflict("Opportunity closed")
         source=source_for(conn,workspace,brand,current["source_authorization_id"])
-        now=datetime.now(timezone.utc)
-        event_fields={"source_authorization_id":current["source_authorization_id"],"account_id":current["account_id"],
-          "contact_id":current["contact_id"],"opportunity_id":key,"event_type":"handoff_requested","external_key":str(payload.request_id),
-          "occurred_at":now,"received_at":now,"facts":{"team":payload.team}}
-        command("activity_event",workspace,brand,actor,{"source_id":source,**event_fields})
-        event=insert(conn,"activity_events",{"workspace_id":workspace,"brand_id":brand,**{k:v for k,v in event_fields.items() if k!="facts"},"facts":Jsonb(event_fields["facts"])})
-        due=now+timedelta(minutes=payload.sla_minutes)
-        fields={"opportunity_id":key,"trigger_event_id":event["id"],"assigned_to":payload.assigned_to,
-                "team":payload.team,"assigned_at":now,"due_at":due}
-        command("handoff_request",workspace,brand,actor,fields)
-        row=insert(conn,"handoffs",{"workspace_id":workspace,"brand_id":brand,"id":payload.request_id,"state":"open",**fields})
-        audit(conn,workspace,brand,actor,"request","handoff",row["id"])
-        return row
+        return create_handoff_in_scope(conn,workspace,brand,actor,current,source,payload,{"team":payload.team})
 
 
 def decide_handoff(dsn,token,workspace,brand,key,payload):
@@ -233,6 +245,9 @@ def decide_handoff(dsn,token,workspace,brand,key,payload):
         source_for(conn,workspace,brand,opportunity["source_authorization_id"])
         if payload.decision=="accepted" and opportunity["outcome"]!="open":
             raise Conflict("Cannot accept a handoff for a closed opportunity")
+        if payload.decision=="accepted":
+            from backend import reviewed_handoff
+            reviewed_handoff.revalidate_for_acceptance(conn,workspace,brand,handoff,opportunity)
         now=datetime.now(timezone.utc)
         command("handoff_decision",workspace,brand,actor,{"handoff_id":key,"decision":payload.decision,"decided_at":now,"reason":payload.reason})
         row=update(conn,"handoffs",workspace,brand,key,{"state":payload.decision,"decided_by":actor,"decided_at":now,"decision_reason":payload.reason})
