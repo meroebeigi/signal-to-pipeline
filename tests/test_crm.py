@@ -365,6 +365,91 @@ class CRMIntegrationTests(unittest.TestCase):
             with psycopg.connect(self.owner) as conn:
                 self.assertEqual(conn.execute("SELECT count(*) FROM stp.outreach_dispatches WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],0)
 
+    def test_00_reviewed_handoff_flow(self):
+        # Disposable DB structural records and controlled authorization only.
+        # No model training, provider call, dispatch, or real company contact occurs.
+        with patch.object(EligibilityGuard,"authorize_source",temporary_source):
+            with psycopg.connect(self.owner) as conn:
+                brand=create_brand(conn,self.work,"Reviewed handoff structural","EUR")
+                for role in ("sales","viewer"):
+                    grant_membership(conn,self.work,f"{role}@example.test",role,[self.brand,brand])
+                source=authorize_operational_source(conn,self.work,brand,TEST_SOURCE,"owner@example.test","reviewed handoff test","isolated test")
+                account=conn.execute("INSERT INTO stp.accounts(workspace_id,brand_id,source_authorization_id,name) VALUES (%s,%s,%s,'Structural account') RETURNING id",(self.work,brand,source)).fetchone()[0]
+                contact=conn.execute("INSERT INTO stp.contacts(workspace_id,brand_id,source_authorization_id,account_id,name) VALUES (%s,%s,%s,%s,'Structural contact') RETURNING id",(self.work,brand,source,account)).fetchone()[0]
+                different=conn.execute("INSERT INTO stp.contacts(workspace_id,brand_id,source_authorization_id,account_id,name) VALUES (%s,%s,%s,%s,'Different structural contact') RETURNING id",(self.work,brand,source,account)).fetchone()[0]
+
+                def draft(conn):
+                    return conn.execute("""INSERT INTO stp.outreach_drafts(workspace_id,brand_id,draft_group,revision,contact_id,channel,body,
+                         supporting_evidence_ref,author_kind,created_by) VALUES (%s,%s,%s,1,%s,'email',%s,'structural-only','human',%s) RETURNING id""",
+                         (self.work,brand,uuid4(),contact,"Subject: Structural review\n\nHello, may we connect? Marketing Team",self.members["owner"])).fetchone()[0]
+                first,second=draft(conn),draft(conn)
+            base=f"/api/v2/workspaces/{self.work}/brands/{brand}"
+            root=base+"/crm"; outbound=base+"/outreach"
+            owner,sales,viewer=self.login("owner"),self.login("sales"),self.login("viewer")
+            stage=self.client.post(root+"/stages",headers=owner,json={"request_id":str(uuid4()),"code":"lead","name":"Lead","lifecycle":"lead","outcome":"open","ordinal":1})
+            self.assertEqual(stage.status_code,201,stage.text)
+            def opportunity(contact_id):
+                result=self.client.post(root+"/opportunities",headers=owner,json={"request_id":str(uuid4()),
+                    "source_authorization_id":str(source),"account_id":str(account),"contact_id":str(contact_id),
+                    "stage_id":stage.json()["id"],"currency":"EUR"})
+                self.assertEqual(result.status_code,201,result.text)
+                return result.json()["id"]
+            first_opportunity=opportunity(contact); other_opportunity=opportunity(contact)
+            wrong_opportunity=opportunity(different)
+            def endpoint(opp):
+                return root+f"/opportunities/{opp}/reviewed-handoffs"
+            permission={"request_id":str(uuid4()),"contact_id":str(contact),"channel":"email","state":"eligible",
+                "source_authorization_id":str(source),"evidence_ref":"isolated structural permission"}
+            self.assertEqual(self.client.post(outbound+"/permissions",headers=sales,json=permission).status_code,200)
+            body={"request_id":str(uuid4()),"approved_draft_id":str(first),"confirm_link":True,
+                  "assigned_to":str(self.members["sales"]),"team":"sales","sla_minutes":60}
+            self.assertEqual(self.client.post(endpoint(first_opportunity),json=body).status_code,401)
+            self.assertEqual(self.client.post(endpoint(first_opportunity),headers=sales,json=body).status_code,409)
+            review={"decision":"approved","reason":"Structural review only"}
+            reviewed=self.client.post(outbound+f"/drafts/{first}/review",headers=sales,json=review)
+            self.assertEqual(reviewed.status_code,200,reviewed.text)
+            self.assertEqual(self.client.post(endpoint(first_opportunity),headers=viewer,json=body).status_code,403)
+            self.assertEqual(self.client.post(endpoint(first_opportunity),headers=sales,json={**body,"confirm_link":False}).status_code,422)
+            self.assertEqual(self.client.post(endpoint(wrong_opportunity),headers=sales,json=body).status_code,409)
+            requested=self.client.post(endpoint(first_opportunity),headers=sales,json=body)
+            self.assertEqual(requested.status_code,201,requested.text)
+            handoff=requested.json()
+            retry=self.client.post(endpoint(first_opportunity),headers=sales,json=body)
+            self.assertEqual(retry.status_code,201,retry.text)
+            self.assertEqual(retry.json()["id"],handoff["id"])
+            self.assertEqual(self.client.post(endpoint(first_opportunity),headers=sales,json={**body,"sla_minutes":120}).status_code,409)
+            self.assertEqual(self.client.post(endpoint(other_opportunity),headers=sales,json={**body,"request_id":str(uuid4())}).status_code,409)
+            decision={"decision":"accepted","reason":"Structural acceptance"}
+            decision_url=root+f"/handoffs/{handoff['id']}/decision"
+            self.assertEqual(self.client.post(decision_url,headers=viewer,json=decision).status_code,403)
+            accepted=self.client.post(decision_url,headers=sales,json=decision)
+            self.assertEqual(accepted.status_code,200,accepted.text)
+            self.assertEqual(accepted.json()["state"],"accepted")
+            rows=self.client.get(root+"/handoffs",headers=sales).json()
+            self.assertEqual(rows[0]["approved_draft_id"],str(first))
+            self.assertEqual(rows[0]["review_id"],reviewed.json()["id"])
+            # New draft, same authorized contact: revocation, reissuance and supersession block acceptance.
+            self.assertEqual(self.client.post(outbound+f"/drafts/{second}/review",headers=sales,json=review).status_code,200)
+            second_body={**body,"request_id":str(uuid4()),"approved_draft_id":str(second)}
+            next_handoff=self.client.post(endpoint(other_opportunity),headers=sales,json=second_body)
+            self.assertEqual(next_handoff.status_code,201,next_handoff.text)
+            next_url=root+f"/handoffs/{next_handoff.json()['id']}/decision"
+            self.assertEqual(self.client.post(outbound+"/permissions",headers=sales,
+                json={**permission,"request_id":str(uuid4()),"state":"revoked"}).status_code,200)
+            self.assertEqual(self.client.post(next_url,headers=sales,json=decision).status_code,409)
+            self.assertEqual(self.client.post(outbound+"/permissions",headers=sales,
+                json={**permission,"request_id":str(uuid4())}).status_code,200)
+            self.assertEqual(self.client.post(next_url,headers=sales,json=decision).status_code,409)
+            revised=self.client.post(outbound+f"/drafts/{second}/edit",headers=sales,
+                 json={"request_id":str(uuid4()),"body":"Subject: Updated structural review\n\nHello, may we connect? Marketing Team"})
+            self.assertEqual(revised.status_code,200,revised.text)
+            self.assertEqual(self.client.post(next_url,headers=sales,json=decision).status_code,409)
+            self.assertEqual(self.client.post(next_url,headers=sales,json={"decision":"cancelled","reason":"Evidence changed"}).status_code,200)
+            with psycopg.connect(self.owner) as conn:
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.handoffs WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],2)
+                self.assertEqual(conn.execute("SELECT count(*) FROM stp.outreach_dispatches WHERE workspace_id=%s AND brand_id=%s",(self.work,brand)).fetchone()[0],0)
+                self.assertEqual(conn.execute("SELECT owner_id FROM stp.opportunities WHERE workspace_id=%s AND brand_id=%s AND id=%s",(self.work,brand,first_opportunity)).fetchone()[0],self.members["sales"])
+
     def test_00_retention_and_followup_flow(self):
         from datetime import datetime,timezone,timedelta
         from backend import ai_retention,ai_outreach,ai_icp
